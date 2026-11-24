@@ -1,0 +1,10 @@
+.\objects\fsmc.o: fsmc.c
+.\objects\fsmc.o: stm32f4xx.h
+.\objects\fsmc.o: D:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include\core_cm4.h
+.\objects\fsmc.o: D:\software\installed\KEILC\keilc_core\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\fsmc.o: D:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include\cmsis_version.h
+.\objects\fsmc.o: D:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include\cmsis_compiler.h
+.\objects\fsmc.o: D:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include\cmsis_armcc.h
+.\objects\fsmc.o: D:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include\mpu_armv7.h
+.\objects\fsmc.o: system_stm32f4xx.h
+.\objects\fsmc.o: fsmc.h

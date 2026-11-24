@@ -1,0 +1,165 @@
+Quartus II
+Version 9.1 Build 350 03/24/2010 Service Pack 2 SJ Web Edition
+45
+3366
+OFF
+OFF
+OFF
+ON
+ON
+OFF
+FV_OFF
+Level2
+0
+0
+VRSM_ON
+VHSM_ON
+0
+-- Start Library Paths --
+-- End Library Paths --
+-- Start VHDL Libraries --
+-- End VHDL Libraries --
+# entity
+FPGA
+# storage
+db|FPGA.(0).cnf
+db|FPGA.(0).cnf
+# case_insensitive
+# source_file
+fpga.bdf
+c6e693f2fbb1353ebfc9d38b953b5
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+|
+}
+# macro_sequence
+
+# end
+# entity
+pwm_generator
+# storage
+db|FPGA.(1).cnf
+db|FPGA.(1).cnf
+# logic_option {
+AUTO_RAM_RECOGNITION
+ON
+}
+# case_sensitive
+# source_file
+pwm_generator.v
+5e8bbf126df5f2d3e787c42c21e1c1d
+8
+# internal_option {
+HDL_INITIAL_FANOUT_LIMIT
+OFF
+AUTO_RESOURCE_SHARING
+OFF
+AUTO_RAM_RECOGNITION
+ON
+AUTO_ROM_RECOGNITION
+ON
+IGNORE_VERILOG_INITIAL_CONSTRUCTS
+OFF
+VERILOG_CONSTANT_LOOP_LIMIT
+5000
+VERILOG_NON_CONSTANT_LOOP_LIMIT
+250
+}
+# user_parameter {
+PERIOD
+1000
+PARAMETER_SIGNED_DEC
+USR
+}
+# hierarchies {
+pwm_generator:inst2
+pwm_generator:inst3
+}
+# macro_sequence
+
+# end
+# entity
+encoder_1ch
+# storage
+db|FPGA.(4).cnf
+db|FPGA.(4).cnf
+# logic_option {
+AUTO_RAM_RECOGNITION
+ON
+}
+# case_sensitive
+# source_file
+encoder_1ch.v
+591deb1f1f71a1303c42d6ad61a1eafc
+8
+# internal_option {
+HDL_INITIAL_FANOUT_LIMIT
+OFF
+AUTO_RESOURCE_SHARING
+OFF
+AUTO_RAM_RECOGNITION
+ON
+AUTO_ROM_RECOGNITION
+ON
+IGNORE_VERILOG_INITIAL_CONSTRUCTS
+OFF
+VERILOG_CONSTANT_LOOP_LIMIT
+5000
+VERILOG_NON_CONSTANT_LOOP_LIMIT
+250
+}
+# hierarchies {
+encoder_1ch:inst
+encoder_1ch:inst1
+}
+# macro_sequence
+
+# end
+# entity
+74138
+# storage
+db|FPGA.(2).cnf
+db|FPGA.(2).cnf
+# case_insensitive
+# source_file
+|software|installed|quartus|quartus|libraries|others|maxplus2|74138.bdf
+32dc8fd1db23180dae8214abe35379
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+74138:inst9
+74138:inst6
+74138:inst8
+}
+# macro_sequence
+
+# end
+# entity
+74373b
+# storage
+db|FPGA.(3).cnf
+db|FPGA.(3).cnf
+# case_insensitive
+# source_file
+|software|installed|quartus|quartus|libraries|others|maxplus2|74373b.bdf
+d7cf7a2eb6287c239633702b398a51cd
+26
+# internal_option {
+BLOCK_DESIGN_NAMING
+AUTO
+}
+# hierarchies {
+74373b:inst12
+}
+# macro_sequence
+
+# end
+# complete
+

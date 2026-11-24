@@ -1,0 +1,67 @@
+Dependencies for Project 'MotorVelControl', Target 'Target 1': (DO NOT MODIFY !)
+CompilerVersion: 5060750::V5.06 update 6 (build 750)::ARMCC
+F (.\system_stm32f4xx.c)(0x6B04D79E)(--c99 --gnu -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections-I.\RTE\_Target_1-ID:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include-ID:\software\installed\KEILC\keilc_packs\Keil\STM32F4xx_DFP\2.17.1\Drivers\CMSIS\Device\ST\STM32F4xx\Include-D__UVISION_VERSION="529" -D_RTE_ -DSTM32F407xx -DSTM32F40_41xxx -DHSE_VALUE="8000000U"-o .\objects\system_stm32f4xx.o --omf_browse .\objects\system_stm32f4xx.crf --depend .\objects\system_stm32f4xx.d)
+I (stm32f4xx.h)(0x527CFAEA)
+I (D:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include\core_cm4.h)(0x5D259EC6)
+I (D:\software\installed\KEILC\keilc_core\ARM\ARMCC\include\stdint.h)(0x5D9AE028)
+I (D:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include\cmsis_version.h)(0x5D259EC6)
+I (D:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include\cmsis_compiler.h)(0x5D259EC6)
+I (D:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include\cmsis_armcc.h)(0x5D259EC6)
+I (D:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include\mpu_armv7.h)(0x5C8F5BE4)
+I (system_stm32f4xx.h)(0x527CFAF0)
+F (.\startup_stm32f40_41xxx.s)(0x532C012A)(--cpu Cortex-M4.fp.sp -g --apcs=interwork -I.\RTE\_Target_1-ID:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include-ID:\software\installed\KEILC\keilc_packs\Keil\STM32F4xx_DFP\2.17.1\Drivers\CMSIS\Device\ST\STM32F4xx\Include--pd "__UVISION_VERSION SETA 529" --pd "_RTE_ SETA 1" --pd "STM32F407xx SETA 1"--list .\listings\startup_stm32f40_41xxx.lst --xref -o .\objects\startup_stm32f40_41xxx.o --depend .\objects\startup_stm32f40_41xxx.d)
+F (.\main.c)(0x6B05A344)(--c99 --gnu -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections-I.\RTE\_Target_1-ID:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include-ID:\software\installed\KEILC\keilc_packs\Keil\STM32F4xx_DFP\2.17.1\Drivers\CMSIS\Device\ST\STM32F4xx\Include-D__UVISION_VERSION="529" -D_RTE_ -DSTM32F407xx -DSTM32F40_41xxx -DHSE_VALUE="8000000U"-o .\objects\main.o --omf_browse .\objects\main.crf --depend .\objects\main.d)
+I (main.h)(0x6B04ABF4)
+I (serial.h)(0x6B04ABD2)
+I (usart.h)(0x6B04AB7F)
+I (D:\software\installed\KEILC\keilc_core\ARM\ARMCC\include\stdint.h)(0x5D9AE028)
+I (D:\software\installed\KEILC\keilc_core\ARM\ARMCC\include\stdbool.h)(0x5D9AE028)
+I (circularBuffer.h)(0x6B05AFE2)
+I (D:\software\installed\KEILC\keilc_core\ARM\ARMCC\include\string.h)(0x5D9AE028)
+F (.\serial.c)(0x6B04ABB1)(--c99 --gnu -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections-I.\RTE\_Target_1-ID:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include-ID:\software\installed\KEILC\keilc_packs\Keil\STM32F4xx_DFP\2.17.1\Drivers\CMSIS\Device\ST\STM32F4xx\Include-D__UVISION_VERSION="529" -D_RTE_ -DSTM32F407xx -DSTM32F40_41xxx -DHSE_VALUE="8000000U"-o .\objects\serial.o --omf_browse .\objects\serial.crf --depend .\objects\serial.d)
+I (serial.h)(0x6B04ABD2)
+I (usart.h)(0x6B04AB7F)
+I (D:\software\installed\KEILC\keilc_core\ARM\ARMCC\include\stdint.h)(0x5D9AE028)
+I (D:\software\installed\KEILC\keilc_core\ARM\ARMCC\include\stdbool.h)(0x5D9AE028)
+I (circularBuffer.h)(0x6B05AFE2)
+I (D:\software\installed\KEILC\keilc_core\ARM\ARMCC\include\string.h)(0x5D9AE028)
+I (D:\software\installed\KEILC\keilc_core\ARM\ARMCC\include\stdio.h)(0x5D9AE02A)
+I (D:\software\installed\KEILC\keilc_core\ARM\ARMCC\include\stdlib.h)(0x5D9AE02A)
+F (.\usart.c)(0x6B05AF89)(--c99 --gnu -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections-I.\RTE\_Target_1-ID:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include-ID:\software\installed\KEILC\keilc_packs\Keil\STM32F4xx_DFP\2.17.1\Drivers\CMSIS\Device\ST\STM32F4xx\Include-D__UVISION_VERSION="529" -D_RTE_ -DSTM32F407xx -DSTM32F40_41xxx -DHSE_VALUE="8000000U"-o .\objects\usart.o --omf_browse .\objects\usart.crf --depend .\objects\usart.d)
+I (stm32f4xx.h)(0x527CFAEA)
+I (D:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include\core_cm4.h)(0x5D259EC6)
+I (D:\software\installed\KEILC\keilc_core\ARM\ARMCC\include\stdint.h)(0x5D9AE028)
+I (D:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include\cmsis_version.h)(0x5D259EC6)
+I (D:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include\cmsis_compiler.h)(0x5D259EC6)
+I (D:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include\cmsis_armcc.h)(0x5D259EC6)
+I (D:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include\mpu_armv7.h)(0x5C8F5BE4)
+I (system_stm32f4xx.h)(0x527CFAF0)
+I (usart.h)(0x6B04AB7F)
+I (D:\software\installed\KEILC\keilc_core\ARM\ARMCC\include\stdbool.h)(0x5D9AE028)
+I (circularBuffer.h)(0x6B05AFE2)
+F (.\timer.h)(0x6B05B76C)()
+F (.\timer.c)(0x6B04D744)(--c99 --gnu -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections-I.\RTE\_Target_1-ID:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include-ID:\software\installed\KEILC\keilc_packs\Keil\STM32F4xx_DFP\2.17.1\Drivers\CMSIS\Device\ST\STM32F4xx\Include-D__UVISION_VERSION="529" -D_RTE_ -DSTM32F407xx -DSTM32F40_41xxx -DHSE_VALUE="8000000U"-o .\objects\timer.o --omf_browse .\objects\timer.crf --depend .\objects\timer.d)
+I (timer.h)(0x6B05B76C)
+I (stm32f4xx.h)(0x527CFAEA)
+I (D:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include\core_cm4.h)(0x5D259EC6)
+I (D:\software\installed\KEILC\keilc_core\ARM\ARMCC\include\stdint.h)(0x5D9AE028)
+I (D:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include\cmsis_version.h)(0x5D259EC6)
+I (D:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include\cmsis_compiler.h)(0x5D259EC6)
+I (D:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include\cmsis_armcc.h)(0x5D259EC6)
+I (D:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include\mpu_armv7.h)(0x5C8F5BE4)
+I (system_stm32f4xx.h)(0x527CFAF0)
+F (.\fsmc.h)(0x6B05B303)()
+F (.\fsmc.c)(0x6B05B76C)(--c99 --gnu -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections-I.\RTE\_Target_1-ID:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include-ID:\software\installed\KEILC\keilc_packs\Keil\STM32F4xx_DFP\2.17.1\Drivers\CMSIS\Device\ST\STM32F4xx\Include-D__UVISION_VERSION="529" -D_RTE_ -DSTM32F407xx -DSTM32F40_41xxx -DHSE_VALUE="8000000U"-o .\objects\fsmc.o --omf_browse .\objects\fsmc.crf --depend .\objects\fsmc.d)
+I (stm32f4xx.h)(0x527CFAEA)
+I (D:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include\core_cm4.h)(0x5D259EC6)
+I (D:\software\installed\KEILC\keilc_core\ARM\ARMCC\include\stdint.h)(0x5D9AE028)
+I (D:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include\cmsis_version.h)(0x5D259EC6)
+I (D:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include\cmsis_compiler.h)(0x5D259EC6)
+I (D:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include\cmsis_armcc.h)(0x5D259EC6)
+I (D:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include\mpu_armv7.h)(0x5C8F5BE4)
+I (system_stm32f4xx.h)(0x527CFAF0)
+I (fsmc.h)(0x6B05B303)
+F (.\circularBuffer.c)(0x6B04AB34)(--c99 --gnu -c --cpu Cortex-M4.fp.sp -g -O0 --apcs=interwork --split_sections-I.\RTE\_Target_1-ID:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include-ID:\software\installed\KEILC\keilc_packs\Keil\STM32F4xx_DFP\2.17.1\Drivers\CMSIS\Device\ST\STM32F4xx\Include-D__UVISION_VERSION="529" -D_RTE_ -DSTM32F407xx -DSTM32F40_41xxx -DHSE_VALUE="8000000U"-o .\objects\circularbuffer.o --omf_browse .\objects\circularbuffer.crf --depend .\objects\circularbuffer.d)
+I (circularBuffer.h)(0x6B05AFE2)
+I (D:\software\installed\KEILC\keilc_core\ARM\ARMCC\include\stdint.h)(0x5D9AE028)
+I (D:\software\installed\KEILC\keilc_core\ARM\ARMCC\include\stdbool.h)(0x5D9AE028)

@@ -1,0 +1,53 @@
+------------------------------------------------------------
+TimeQuest Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow 1200mV 85C Model Setup 'CLK_20M'
+Slack : -2.666
+TNS   : -133.341
+
+Type  : Slow 1200mV 85C Model Hold 'CLK_20M'
+Slack : 0.301
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'CLK_20M'
+Slack : -3.000
+TNS   : -91.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'NADV'
+Slack : -3.000
+TNS   : -3.000
+
+Type  : Slow 1200mV 0C Model Setup 'CLK_20M'
+Slack : -2.234
+TNS   : -111.821
+
+Type  : Slow 1200mV 0C Model Hold 'CLK_20M'
+Slack : 0.257
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'CLK_20M'
+Slack : -3.000
+TNS   : -91.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'NADV'
+Slack : -3.000
+TNS   : -3.000
+
+Type  : Fast 1200mV 0C Model Setup 'CLK_20M'
+Slack : -1.126
+TNS   : -42.299
+
+Type  : Fast 1200mV 0C Model Hold 'CLK_20M'
+Slack : 0.137
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'CLK_20M'
+Slack : -3.000
+TNS   : -116.639
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'NADV'
+Slack : -3.000
+TNS   : -4.528
+
+------------------------------------------------------------

@@ -1,0 +1,66 @@
+--------------------------------------------------------------------------------------
+Timing Analyzer Summary
+--------------------------------------------------------------------------------------
+
+Type           : Worst-case tsu
+Slack          : N/A
+Required Time  : None
+Actual Time    : 6.927 ns
+From           : DATA[2]
+To             : pwm_generator:inst3|duty_reg[5]
+From Clock     : --
+To Clock       : CLK_20M
+Failed Paths   : 0
+
+Type           : Worst-case tco
+Slack          : N/A
+Required Time  : None
+Actual Time    : 20.070 ns
+From           : 74373b:inst12|19
+To             : DATA[0]
+From Clock     : NADV
+To Clock       : --
+Failed Paths   : 0
+
+Type           : Worst-case tpd
+Slack          : N/A
+Required Time  : None
+Actual Time    : 13.460 ns
+From           : NE1
+To             : DATA[0]
+From Clock     : --
+To Clock       : --
+Failed Paths   : 0
+
+Type           : Worst-case th
+Slack          : N/A
+Required Time  : None
+Actual Time    : 3.311 ns
+From           : DATA[3]
+To             : 74373b:inst12|15
+From Clock     : --
+To Clock       : NADV
+Failed Paths   : 0
+
+Type           : Clock Setup: 'CLK_20M'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 131.06 MHz ( period = 7.630 ns )
+From           : encoder_1ch:inst|pre_B
+To             : encoder_1ch:inst|count_reg[8]
+From Clock     : CLK_20M
+To Clock       : CLK_20M
+Failed Paths   : 0
+
+Type           : Total number of failed paths
+Slack          : 
+Required Time  : 
+Actual Time    : 
+From           : 
+To             : 
+From Clock     : 
+To Clock       : 
+Failed Paths   : 0
+
+--------------------------------------------------------------------------------------
+
