@@ -21,8 +21,8 @@ Target DLL:      STLink\ST-LINKIII-KEIL_SWO.dll V3.0.7.0
 Dialog DLL:      TCM.DLL V1.36.5.0
  
 <h2>Project:</h2>
-D:\HK261 SOURCE\HTDKN\BTN456\STM32F407\firmware\Firmware_v3\MotorVelControl.uvprojx
-Project File Date:  11/24/2026
+D:\HK261 SOURCE\HTDKN\BTN456\Firmware\MotorVelControl.uvprojx
+Project File Date:  11/27/2026
 
 <h2>Output:</h2>
 *** Using Compiler 'V5.06 update 6 (build 750)', folder: 'D:\software\installed\KEILC\keilc_core\ARM\ARMCC\Bin'
@@ -42,56 +42,28 @@ usart.h(15): warning:  #1-D: last line of file ends without a newline
   #endif
 serial.h(13): warning:  #1-D: last line of file ends without a newline
   #endif
-main.c: 7 warnings, 0 errors
-compiling serial.c...
-circularBuffer.h(23): warning:  #1-D: last line of file ends without a newline
+fsmc.h(12): warning:  #1295-D: Deprecated declaration FSMC_Init - give arg types
+  void FSMC_Init();
+fsmc.h(13): warning:  #1-D: last line of file ends without a newline
   #endif
-usart.h(7): warning:  #1295-D: Deprecated declaration USART_Init - give arg types
-  void USART_Init();
-usart.h(11): warning:  #1295-D: Deprecated declaration USART_DMA_TX_Init - give arg types
-  void USART_DMA_TX_Init();
-usart.h(13): warning:  #1295-D: Deprecated declaration USART_DMA_TX_IsBusy - give arg types
-  bool USART_DMA_TX_IsBusy();
-usart.h(15): warning:  #1-D: last line of file ends without a newline
+motor.h(33): warning:  #1295-D: Deprecated declaration Encoder_Reset - give arg types
+  void inline Encoder_Reset();
+motor.h(34): warning:  #1295-D: Deprecated declaration Encoder_Reset - give arg types
+  void inline Encoder_Reset();
+motor.h(35): warning:  #1295-D: Deprecated declaration PWM_Disable - give arg types
+  void inline PWM_Disable();
+motor.h(36): warning:  #1295-D: Deprecated declaration PWM_Disable - give arg types
+  void inline PWM_Disable();
+motor.h(38): warning:  #1295-D: Deprecated declaration MotorInit - give arg types
+  void MotorInit();
+motor.h(42): warning:  #1-D: last line of file ends without a newline
   #endif
-serial.h(13): warning:  #1-D: last line of file ends without a newline
-  #endif
-serial.c(80): warning:  #1-D: last line of file ends without a newline
-  }
-serial.c: 7 warnings, 0 errors
-compiling circularBuffer.c...
-circularBuffer.h(23): warning:  #1-D: last line of file ends without a newline
-  #endif
-circularBuffer.c(89): warning:  #1-D: last line of file ends without a newline
-  }
-circularBuffer.c: 2 warnings, 0 errors
-compiling fsmc.c...
-fsmc.h(4): warning:  #1-D: last line of file ends without a newline
-  #endif
-fsmc.c: 1 warning, 0 errors
-compiling timer.c...
-timer.h(4): warning:  #1295-D: Deprecated declaration TIMER1_Init - give arg types
-  void TIMER1_Init();
-timer.h(6): warning:  #1-D: last line of file ends without a newline
-  #endif
-timer.c: 2 warnings, 0 errors
-compiling usart.c...
-circularBuffer.h(23): warning:  #1-D: last line of file ends without a newline
-  #endif
-usart.h(7): warning:  #1295-D: Deprecated declaration USART_Init - give arg types
-  void USART_Init();
-usart.h(11): warning:  #1295-D: Deprecated declaration USART_DMA_TX_Init - give arg types
-  void USART_DMA_TX_Init();
-usart.h(13): warning:  #1295-D: Deprecated declaration USART_DMA_TX_IsBusy - give arg types
-  bool USART_DMA_TX_IsBusy();
-usart.h(15): warning:  #1-D: last line of file ends without a newline
-  #endif
-usart.c(403): warning:  #1-D: last line of file ends without a newline
-  #endif
-usart.c: 6 warnings, 0 errors
+main.c(30): warning:  #177-D: variable "pulse"  was declared but never referenced
+  		uint16_t pulse;
+main.c: 16 warnings, 0 errors
 linking...
-Program Size: Code=2776 RO-data=424 RW-data=28 ZI-data=2828  
-".\Objects\MotorVelControl.axf" - 0 Error(s), 25 Warning(s).
+Program Size: Code=3080 RO-data=424 RW-data=12 ZI-data=2828  
+".\Objects\MotorVelControl.axf" - 0 Error(s), 16 Warning(s).
 
 <h2>Software Packages used:</h2>
 

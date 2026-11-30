@@ -3,6 +3,7 @@
 ".\objects\startup_stm32f40_41xxx.o"
 ".\objects\main.o"
 ".\objects\serial.o"
+".\objects\motor.o"
 ".\objects\usart.o"
 ".\objects\timer.o"
 ".\objects\fsmc.o"

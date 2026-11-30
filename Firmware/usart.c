@@ -3,7 +3,7 @@
 #include "stdint.h"
 #include "circularBuffer.h"
 // select board: FMAX2 or DISCOVERY 
-#define DISCOVERY
+#define FMAX2
 
 // configuration
 #define RX_BUFFER_SIZE 128U
@@ -179,6 +179,9 @@ void USART1_IRQHandler()
 {
 	if (USART1->SR & (1<<4))  // IDLE
 	{
+		volatile uint32_t dr = USART1->DR;
+    (void)dr;
+		USART_DMA_Receive();
 		USART_DMA_Receive();
 //		USART_SendBuffer(&pRxBuff->buffer[pRxBuff->tail],pRxBuff->count);
 	}

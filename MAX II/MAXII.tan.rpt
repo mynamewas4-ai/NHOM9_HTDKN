@@ -1,0 +1,1039 @@
+Classic Timing Analyzer report for MAXII
+Sun Nov 29 21:52:17 2026
+Quartus II Version 9.1 Build 350 03/24/2010 Service Pack 2 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Timing Analyzer Summary
+  3. Timing Analyzer Settings
+  4. Clock Settings Summary
+  5. Parallel Compilation
+  6. Clock Setup: 'CLK_20M'
+  7. tsu
+  8. tco
+  9. tpd
+ 10. th
+ 11. Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2010 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Timing Analyzer Summary                                                                                                                                                                       ;
++------------------------------+-------+---------------+----------------------------------+----------------------------+---------------------------------+------------+----------+--------------+
+; Type                         ; Slack ; Required Time ; Actual Time                      ; From                       ; To                              ; From Clock ; To Clock ; Failed Paths ;
++------------------------------+-------+---------------+----------------------------------+----------------------------+---------------------------------+------------+----------+--------------+
+; Worst-case tsu               ; N/A   ; None          ; 8.043 ns                         ; NE1                        ; pwm_generator:inst2|duty_reg[5] ; --         ; CLK_20M  ; 0            ;
+; Worst-case tco               ; N/A   ; None          ; 17.278 ns                        ; 74373b:inst12|19           ; DATA[8]                         ; NADV       ; --       ; 0            ;
+; Worst-case tpd               ; N/A   ; None          ; 12.233 ns                        ; NE1                        ; DATA[8]                         ; --         ; --       ; 0            ;
+; Worst-case th                ; N/A   ; None          ; 2.857 ns                         ; DATA[1]                    ; 74373b:inst12|13                ; --         ; NADV     ; 0            ;
+; Clock Setup: 'CLK_20M'       ; N/A   ; None          ; 121.21 MHz ( period = 8.250 ns ) ; pwm_generator:inst3|cnt[5] ; pwm_generator:inst3|cnt[7]      ; CLK_20M    ; CLK_20M  ; 0            ;
+; Total number of failed paths ;       ;               ;                                  ;                            ;                                 ;            ;          ; 0            ;
++------------------------------+-------+---------------+----------------------------------+----------------------------+---------------------------------+------------+----------+--------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------+
+; Timing Analyzer Settings                                                                                                                            ;
++------------------------------------------------------------------------------------------------------+--------------------+------+----+-------------+
+; Option                                                                                               ; Setting            ; From ; To ; Entity Name ;
++------------------------------------------------------------------------------------------------------+--------------------+------+----+-------------+
+; Device Name                                                                                          ; EPM240T100C5       ;      ;    ;             ;
+; Timing Models                                                                                        ; Final              ;      ;    ;             ;
+; Default hold multicycle                                                                              ; Same as Multicycle ;      ;    ;             ;
+; Cut paths between unrelated clock domains                                                            ; On                 ;      ;    ;             ;
+; Cut off read during write signal paths                                                               ; On                 ;      ;    ;             ;
+; Cut off feedback from I/O pins                                                                       ; On                 ;      ;    ;             ;
+; Report Combined Fast/Slow Timing                                                                     ; Off                ;      ;    ;             ;
+; Ignore Clock Settings                                                                                ; Off                ;      ;    ;             ;
+; Analyze latches as synchronous elements                                                              ; On                 ;      ;    ;             ;
+; Enable Recovery/Removal analysis                                                                     ; Off                ;      ;    ;             ;
+; Enable Clock Latency                                                                                 ; Off                ;      ;    ;             ;
+; Use TimeQuest Timing Analyzer                                                                        ; Off                ;      ;    ;             ;
+; Minimum Core Junction Temperature                                                                    ; 0                  ;      ;    ;             ;
+; Maximum Core Junction Temperature                                                                    ; 85                 ;      ;    ;             ;
+; Number of source nodes to report per destination node                                                ; 10                 ;      ;    ;             ;
+; Number of destination nodes to report                                                                ; 10                 ;      ;    ;             ;
+; Number of paths to report                                                                            ; 200                ;      ;    ;             ;
+; Report Minimum Timing Checks                                                                         ; Off                ;      ;    ;             ;
+; Use Fast Timing Models                                                                               ; Off                ;      ;    ;             ;
+; Report IO Paths Separately                                                                           ; Off                ;      ;    ;             ;
+; Perform Multicorner Analysis                                                                         ; Off                ;      ;    ;             ;
+; Reports the worst-case path for each clock domain and analysis                                       ; Off                ;      ;    ;             ;
+; Reports worst-case timing paths for each clock domain and analysis                                   ; On                 ;      ;    ;             ;
+; Specifies the maximum number of worst-case timing paths to report for each clock domain and analysis ; 100                ;      ;    ;             ;
+; Removes common clock path pessimism (CCPP) during slack computation                                  ; Off                ;      ;    ;             ;
+; Output I/O Timing Endpoint                                                                           ; Near End           ;      ;    ;             ;
++------------------------------------------------------------------------------------------------------+--------------------+------+----+-------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Settings Summary                                                                                                                                                             ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+; Clock Node Name ; Clock Setting Name ; Type     ; Fmax Requirement ; Early Latency ; Late Latency ; Based on ; Multiply Base Fmax by ; Divide Base Fmax by ; Offset ; Phase offset ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+; CLK_20M         ;                    ; User Pin ; None             ; 0.000 ns      ; 0.000 ns     ; --       ; N/A                   ; N/A                 ; N/A    ;              ;
+; NADV            ;                    ; User Pin ; None             ; 0.000 ns      ; 0.000 ns     ; --       ; N/A                   ; N/A                 ; N/A    ;              ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+
+
+Parallel compilation was disabled, but you have multiple processors available. Enable parallel compilation to reduce compilation time.
++-------------------------------------+
+; Parallel Compilation                ;
++----------------------------+--------+
+; Processors                 ; Number ;
++----------------------------+--------+
+; Number detected on machine ; 4      ;
+; Maximum allowed            ; 1      ;
++----------------------------+--------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Setup: 'CLK_20M'                                                                                                                                                                                                                                                   ;
++-----------------------------------------+-----------------------------------------------------+----------------------------+---------------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+; Slack                                   ; Actual fmax (period)                                ; From                       ; To                              ; From Clock ; To Clock ; Required Setup Relationship ; Required Longest P2P Time ; Actual Longest P2P Time ;
++-----------------------------------------+-----------------------------------------------------+----------------------------+---------------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+; N/A                                     ; 121.21 MHz ( period = 8.250 ns )                    ; pwm_generator:inst3|cnt[5] ; pwm_generator:inst3|cnt[9]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.541 ns                ;
+; N/A                                     ; 121.21 MHz ( period = 8.250 ns )                    ; pwm_generator:inst3|cnt[5] ; pwm_generator:inst3|cnt[8]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.541 ns                ;
+; N/A                                     ; 121.21 MHz ( period = 8.250 ns )                    ; pwm_generator:inst3|cnt[5] ; pwm_generator:inst3|cnt[4]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.541 ns                ;
+; N/A                                     ; 121.21 MHz ( period = 8.250 ns )                    ; pwm_generator:inst3|cnt[5] ; pwm_generator:inst3|cnt[3]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.541 ns                ;
+; N/A                                     ; 121.21 MHz ( period = 8.250 ns )                    ; pwm_generator:inst3|cnt[5] ; pwm_generator:inst3|cnt[2]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.541 ns                ;
+; N/A                                     ; 121.21 MHz ( period = 8.250 ns )                    ; pwm_generator:inst3|cnt[5] ; pwm_generator:inst3|cnt[1]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.541 ns                ;
+; N/A                                     ; 121.21 MHz ( period = 8.250 ns )                    ; pwm_generator:inst3|cnt[5] ; pwm_generator:inst3|cnt[0]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.541 ns                ;
+; N/A                                     ; 121.21 MHz ( period = 8.250 ns )                    ; pwm_generator:inst3|cnt[5] ; pwm_generator:inst3|cnt[5]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.541 ns                ;
+; N/A                                     ; 121.21 MHz ( period = 8.250 ns )                    ; pwm_generator:inst3|cnt[5] ; pwm_generator:inst3|cnt[6]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.541 ns                ;
+; N/A                                     ; 121.21 MHz ( period = 8.250 ns )                    ; pwm_generator:inst3|cnt[5] ; pwm_generator:inst3|cnt[7]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.541 ns                ;
+; N/A                                     ; 123.64 MHz ( period = 8.088 ns )                    ; pwm_generator:inst2|cnt[1] ; pwm_generator:inst2|cnt[9]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.379 ns                ;
+; N/A                                     ; 123.64 MHz ( period = 8.088 ns )                    ; pwm_generator:inst2|cnt[1] ; pwm_generator:inst2|cnt[8]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.379 ns                ;
+; N/A                                     ; 123.64 MHz ( period = 8.088 ns )                    ; pwm_generator:inst2|cnt[1] ; pwm_generator:inst2|cnt[4]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.379 ns                ;
+; N/A                                     ; 123.64 MHz ( period = 8.088 ns )                    ; pwm_generator:inst2|cnt[1] ; pwm_generator:inst2|cnt[3]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.379 ns                ;
+; N/A                                     ; 123.64 MHz ( period = 8.088 ns )                    ; pwm_generator:inst2|cnt[1] ; pwm_generator:inst2|cnt[2]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.379 ns                ;
+; N/A                                     ; 123.64 MHz ( period = 8.088 ns )                    ; pwm_generator:inst2|cnt[1] ; pwm_generator:inst2|cnt[1]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.379 ns                ;
+; N/A                                     ; 123.64 MHz ( period = 8.088 ns )                    ; pwm_generator:inst2|cnt[1] ; pwm_generator:inst2|cnt[0]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.379 ns                ;
+; N/A                                     ; 123.64 MHz ( period = 8.088 ns )                    ; pwm_generator:inst2|cnt[1] ; pwm_generator:inst2|cnt[5]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.379 ns                ;
+; N/A                                     ; 123.64 MHz ( period = 8.088 ns )                    ; pwm_generator:inst2|cnt[1] ; pwm_generator:inst2|cnt[6]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.379 ns                ;
+; N/A                                     ; 123.64 MHz ( period = 8.088 ns )                    ; pwm_generator:inst2|cnt[1] ; pwm_generator:inst2|cnt[7]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.379 ns                ;
+; N/A                                     ; 123.66 MHz ( period = 8.087 ns )                    ; encoder_1ch:inst|pre_A     ; encoder_1ch:inst|count_reg[7]   ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.378 ns                ;
+; N/A                                     ; 123.66 MHz ( period = 8.087 ns )                    ; encoder_1ch:inst|pre_A     ; encoder_1ch:inst|count_reg[2]   ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.378 ns                ;
+; N/A                                     ; 123.66 MHz ( period = 8.087 ns )                    ; encoder_1ch:inst|pre_A     ; encoder_1ch:inst|count_reg[6]   ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.378 ns                ;
+; N/A                                     ; 123.66 MHz ( period = 8.087 ns )                    ; encoder_1ch:inst|pre_A     ; encoder_1ch:inst|count_reg[5]   ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.378 ns                ;
+; N/A                                     ; 123.66 MHz ( period = 8.087 ns )                    ; encoder_1ch:inst|pre_A     ; encoder_1ch:inst|count_reg[4]   ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.378 ns                ;
+; N/A                                     ; 123.66 MHz ( period = 8.087 ns )                    ; encoder_1ch:inst|pre_A     ; encoder_1ch:inst|count_reg[3]   ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.378 ns                ;
+; N/A                                     ; 123.66 MHz ( period = 8.087 ns )                    ; encoder_1ch:inst|pre_A     ; encoder_1ch:inst|count_reg[1]   ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.378 ns                ;
+; N/A                                     ; 123.66 MHz ( period = 8.087 ns )                    ; encoder_1ch:inst|pre_A     ; encoder_1ch:inst|count_reg[0]   ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.378 ns                ;
+; N/A                                     ; 124.13 MHz ( period = 8.056 ns )                    ; pwm_generator:inst2|cnt[2] ; pwm_generator:inst2|cnt[9]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.347 ns                ;
+; N/A                                     ; 124.13 MHz ( period = 8.056 ns )                    ; pwm_generator:inst2|cnt[2] ; pwm_generator:inst2|cnt[8]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.347 ns                ;
+; N/A                                     ; 124.13 MHz ( period = 8.056 ns )                    ; pwm_generator:inst2|cnt[2] ; pwm_generator:inst2|cnt[4]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.347 ns                ;
+; N/A                                     ; 124.13 MHz ( period = 8.056 ns )                    ; pwm_generator:inst2|cnt[2] ; pwm_generator:inst2|cnt[3]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.347 ns                ;
+; N/A                                     ; 124.13 MHz ( period = 8.056 ns )                    ; pwm_generator:inst2|cnt[2] ; pwm_generator:inst2|cnt[2]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.347 ns                ;
+; N/A                                     ; 124.13 MHz ( period = 8.056 ns )                    ; pwm_generator:inst2|cnt[2] ; pwm_generator:inst2|cnt[1]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.347 ns                ;
+; N/A                                     ; 124.13 MHz ( period = 8.056 ns )                    ; pwm_generator:inst2|cnt[2] ; pwm_generator:inst2|cnt[0]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.347 ns                ;
+; N/A                                     ; 124.13 MHz ( period = 8.056 ns )                    ; pwm_generator:inst2|cnt[2] ; pwm_generator:inst2|cnt[5]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.347 ns                ;
+; N/A                                     ; 124.13 MHz ( period = 8.056 ns )                    ; pwm_generator:inst2|cnt[2] ; pwm_generator:inst2|cnt[6]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.347 ns                ;
+; N/A                                     ; 124.13 MHz ( period = 8.056 ns )                    ; pwm_generator:inst2|cnt[2] ; pwm_generator:inst2|cnt[7]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.347 ns                ;
+; N/A                                     ; 125.02 MHz ( period = 7.999 ns )                    ; pwm_generator:inst3|cnt[6] ; pwm_generator:inst3|cnt[9]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.290 ns                ;
+; N/A                                     ; 125.02 MHz ( period = 7.999 ns )                    ; pwm_generator:inst3|cnt[6] ; pwm_generator:inst3|cnt[8]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.290 ns                ;
+; N/A                                     ; 125.02 MHz ( period = 7.999 ns )                    ; pwm_generator:inst3|cnt[6] ; pwm_generator:inst3|cnt[4]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.290 ns                ;
+; N/A                                     ; 125.02 MHz ( period = 7.999 ns )                    ; pwm_generator:inst3|cnt[6] ; pwm_generator:inst3|cnt[3]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.290 ns                ;
+; N/A                                     ; 125.02 MHz ( period = 7.999 ns )                    ; pwm_generator:inst3|cnt[6] ; pwm_generator:inst3|cnt[2]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.290 ns                ;
+; N/A                                     ; 125.02 MHz ( period = 7.999 ns )                    ; pwm_generator:inst3|cnt[6] ; pwm_generator:inst3|cnt[1]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.290 ns                ;
+; N/A                                     ; 125.02 MHz ( period = 7.999 ns )                    ; pwm_generator:inst3|cnt[6] ; pwm_generator:inst3|cnt[0]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.290 ns                ;
+; N/A                                     ; 125.02 MHz ( period = 7.999 ns )                    ; pwm_generator:inst3|cnt[6] ; pwm_generator:inst3|cnt[5]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.290 ns                ;
+; N/A                                     ; 125.02 MHz ( period = 7.999 ns )                    ; pwm_generator:inst3|cnt[6] ; pwm_generator:inst3|cnt[6]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.290 ns                ;
+; N/A                                     ; 125.02 MHz ( period = 7.999 ns )                    ; pwm_generator:inst3|cnt[6] ; pwm_generator:inst3|cnt[7]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.290 ns                ;
+; N/A                                     ; 125.27 MHz ( period = 7.983 ns )                    ; pwm_generator:inst3|cnt[7] ; pwm_generator:inst3|cnt[9]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.274 ns                ;
+; N/A                                     ; 125.27 MHz ( period = 7.983 ns )                    ; pwm_generator:inst3|cnt[7] ; pwm_generator:inst3|cnt[8]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.274 ns                ;
+; N/A                                     ; 125.27 MHz ( period = 7.983 ns )                    ; pwm_generator:inst3|cnt[7] ; pwm_generator:inst3|cnt[4]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.274 ns                ;
+; N/A                                     ; 125.27 MHz ( period = 7.983 ns )                    ; pwm_generator:inst3|cnt[7] ; pwm_generator:inst3|cnt[3]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.274 ns                ;
+; N/A                                     ; 125.27 MHz ( period = 7.983 ns )                    ; pwm_generator:inst3|cnt[7] ; pwm_generator:inst3|cnt[2]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.274 ns                ;
+; N/A                                     ; 125.27 MHz ( period = 7.983 ns )                    ; pwm_generator:inst3|cnt[7] ; pwm_generator:inst3|cnt[1]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.274 ns                ;
+; N/A                                     ; 125.27 MHz ( period = 7.983 ns )                    ; pwm_generator:inst3|cnt[7] ; pwm_generator:inst3|cnt[0]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.274 ns                ;
+; N/A                                     ; 125.27 MHz ( period = 7.983 ns )                    ; pwm_generator:inst3|cnt[7] ; pwm_generator:inst3|cnt[5]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.274 ns                ;
+; N/A                                     ; 125.27 MHz ( period = 7.983 ns )                    ; pwm_generator:inst3|cnt[7] ; pwm_generator:inst3|cnt[6]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.274 ns                ;
+; N/A                                     ; 125.27 MHz ( period = 7.983 ns )                    ; pwm_generator:inst3|cnt[7] ; pwm_generator:inst3|cnt[7]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.274 ns                ;
+; N/A                                     ; 125.79 MHz ( period = 7.950 ns )                    ; pwm_generator:inst2|cnt[3] ; pwm_generator:inst2|cnt[9]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.241 ns                ;
+; N/A                                     ; 125.79 MHz ( period = 7.950 ns )                    ; pwm_generator:inst2|cnt[3] ; pwm_generator:inst2|cnt[8]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.241 ns                ;
+; N/A                                     ; 125.79 MHz ( period = 7.950 ns )                    ; pwm_generator:inst2|cnt[3] ; pwm_generator:inst2|cnt[4]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.241 ns                ;
+; N/A                                     ; 125.79 MHz ( period = 7.950 ns )                    ; pwm_generator:inst2|cnt[3] ; pwm_generator:inst2|cnt[3]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.241 ns                ;
+; N/A                                     ; 125.79 MHz ( period = 7.950 ns )                    ; pwm_generator:inst2|cnt[3] ; pwm_generator:inst2|cnt[2]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.241 ns                ;
+; N/A                                     ; 125.79 MHz ( period = 7.950 ns )                    ; pwm_generator:inst2|cnt[3] ; pwm_generator:inst2|cnt[1]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.241 ns                ;
+; N/A                                     ; 125.79 MHz ( period = 7.950 ns )                    ; pwm_generator:inst2|cnt[3] ; pwm_generator:inst2|cnt[0]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.241 ns                ;
+; N/A                                     ; 125.79 MHz ( period = 7.950 ns )                    ; pwm_generator:inst2|cnt[3] ; pwm_generator:inst2|cnt[5]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.241 ns                ;
+; N/A                                     ; 125.79 MHz ( period = 7.950 ns )                    ; pwm_generator:inst2|cnt[3] ; pwm_generator:inst2|cnt[6]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.241 ns                ;
+; N/A                                     ; 125.79 MHz ( period = 7.950 ns )                    ; pwm_generator:inst2|cnt[3] ; pwm_generator:inst2|cnt[7]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.241 ns                ;
+; N/A                                     ; 126.53 MHz ( period = 7.903 ns )                    ; encoder_1ch:inst|pre_A     ; encoder_1ch:inst|count_reg[12]  ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.194 ns                ;
+; N/A                                     ; 126.53 MHz ( period = 7.903 ns )                    ; encoder_1ch:inst|pre_A     ; encoder_1ch:inst|count_reg[11]  ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.194 ns                ;
+; N/A                                     ; 126.53 MHz ( period = 7.903 ns )                    ; encoder_1ch:inst|pre_A     ; encoder_1ch:inst|count_reg[10]  ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.194 ns                ;
+; N/A                                     ; 126.53 MHz ( period = 7.903 ns )                    ; encoder_1ch:inst|pre_A     ; encoder_1ch:inst|count_reg[9]   ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.194 ns                ;
+; N/A                                     ; 126.53 MHz ( period = 7.903 ns )                    ; encoder_1ch:inst|pre_A     ; encoder_1ch:inst|count_reg[8]   ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.194 ns                ;
+; N/A                                     ; 126.74 MHz ( period = 7.890 ns )                    ; encoder_1ch:inst|pre_A     ; encoder_1ch:inst|count_reg[15]  ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.181 ns                ;
+; N/A                                     ; 126.74 MHz ( period = 7.890 ns )                    ; encoder_1ch:inst|pre_A     ; encoder_1ch:inst|count_reg[14]  ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.181 ns                ;
+; N/A                                     ; 126.74 MHz ( period = 7.890 ns )                    ; encoder_1ch:inst|pre_A     ; encoder_1ch:inst|count_reg[13]  ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.181 ns                ;
+; N/A                                     ; 127.16 MHz ( period = 7.864 ns )                    ; encoder_1ch:inst1|a_s2     ; encoder_1ch:inst1|count_reg[12] ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.155 ns                ;
+; N/A                                     ; 127.16 MHz ( period = 7.864 ns )                    ; encoder_1ch:inst1|a_s2     ; encoder_1ch:inst1|count_reg[11] ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.155 ns                ;
+; N/A                                     ; 127.16 MHz ( period = 7.864 ns )                    ; encoder_1ch:inst1|a_s2     ; encoder_1ch:inst1|count_reg[10] ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.155 ns                ;
+; N/A                                     ; 127.16 MHz ( period = 7.864 ns )                    ; encoder_1ch:inst1|a_s2     ; encoder_1ch:inst1|count_reg[9]  ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.155 ns                ;
+; N/A                                     ; 127.16 MHz ( period = 7.864 ns )                    ; encoder_1ch:inst1|a_s2     ; encoder_1ch:inst1|count_reg[8]  ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.155 ns                ;
+; N/A                                     ; 127.37 MHz ( period = 7.851 ns )                    ; encoder_1ch:inst1|a_s2     ; encoder_1ch:inst1|count_reg[15] ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.142 ns                ;
+; N/A                                     ; 127.37 MHz ( period = 7.851 ns )                    ; encoder_1ch:inst1|a_s2     ; encoder_1ch:inst1|count_reg[14] ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.142 ns                ;
+; N/A                                     ; 127.37 MHz ( period = 7.851 ns )                    ; encoder_1ch:inst1|a_s2     ; encoder_1ch:inst1|count_reg[13] ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.142 ns                ;
+; N/A                                     ; 129.47 MHz ( period = 7.724 ns )                    ; encoder_1ch:inst|pre_B     ; encoder_1ch:inst|count_reg[12]  ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.015 ns                ;
+; N/A                                     ; 129.47 MHz ( period = 7.724 ns )                    ; encoder_1ch:inst|pre_B     ; encoder_1ch:inst|count_reg[11]  ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.015 ns                ;
+; N/A                                     ; 129.47 MHz ( period = 7.724 ns )                    ; encoder_1ch:inst|pre_B     ; encoder_1ch:inst|count_reg[10]  ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.015 ns                ;
+; N/A                                     ; 129.47 MHz ( period = 7.724 ns )                    ; encoder_1ch:inst|pre_B     ; encoder_1ch:inst|count_reg[9]   ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.015 ns                ;
+; N/A                                     ; 129.47 MHz ( period = 7.724 ns )                    ; encoder_1ch:inst|pre_B     ; encoder_1ch:inst|count_reg[8]   ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.015 ns                ;
+; N/A                                     ; 129.68 MHz ( period = 7.711 ns )                    ; encoder_1ch:inst|pre_B     ; encoder_1ch:inst|count_reg[15]  ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.002 ns                ;
+; N/A                                     ; 129.68 MHz ( period = 7.711 ns )                    ; encoder_1ch:inst|pre_B     ; encoder_1ch:inst|count_reg[14]  ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.002 ns                ;
+; N/A                                     ; 129.68 MHz ( period = 7.711 ns )                    ; encoder_1ch:inst|pre_B     ; encoder_1ch:inst|count_reg[13]  ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 7.002 ns                ;
+; N/A                                     ; 130.62 MHz ( period = 7.656 ns )                    ; encoder_1ch:inst1|pre_B    ; encoder_1ch:inst1|count_reg[12] ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.947 ns                ;
+; N/A                                     ; 130.62 MHz ( period = 7.656 ns )                    ; encoder_1ch:inst1|pre_B    ; encoder_1ch:inst1|count_reg[11] ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.947 ns                ;
+; N/A                                     ; 130.62 MHz ( period = 7.656 ns )                    ; encoder_1ch:inst1|pre_B    ; encoder_1ch:inst1|count_reg[10] ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.947 ns                ;
+; N/A                                     ; 130.62 MHz ( period = 7.656 ns )                    ; encoder_1ch:inst1|pre_B    ; encoder_1ch:inst1|count_reg[9]  ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.947 ns                ;
+; N/A                                     ; 130.62 MHz ( period = 7.656 ns )                    ; encoder_1ch:inst1|pre_B    ; encoder_1ch:inst1|count_reg[8]  ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.947 ns                ;
+; N/A                                     ; 130.84 MHz ( period = 7.643 ns )                    ; encoder_1ch:inst1|pre_B    ; encoder_1ch:inst1|count_reg[15] ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.934 ns                ;
+; N/A                                     ; 130.84 MHz ( period = 7.643 ns )                    ; encoder_1ch:inst1|pre_B    ; encoder_1ch:inst1|count_reg[14] ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.934 ns                ;
+; N/A                                     ; 130.84 MHz ( period = 7.643 ns )                    ; encoder_1ch:inst1|pre_B    ; encoder_1ch:inst1|count_reg[13] ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.934 ns                ;
+; N/A                                     ; 132.86 MHz ( period = 7.527 ns )                    ; pwm_generator:inst3|cnt[2] ; pwm_generator:inst3|cnt[9]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.818 ns                ;
+; N/A                                     ; 132.86 MHz ( period = 7.527 ns )                    ; pwm_generator:inst3|cnt[2] ; pwm_generator:inst3|cnt[8]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.818 ns                ;
+; N/A                                     ; 132.86 MHz ( period = 7.527 ns )                    ; pwm_generator:inst3|cnt[2] ; pwm_generator:inst3|cnt[4]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.818 ns                ;
+; N/A                                     ; 132.86 MHz ( period = 7.527 ns )                    ; pwm_generator:inst3|cnt[2] ; pwm_generator:inst3|cnt[3]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.818 ns                ;
+; N/A                                     ; 132.86 MHz ( period = 7.527 ns )                    ; pwm_generator:inst3|cnt[2] ; pwm_generator:inst3|cnt[2]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.818 ns                ;
+; N/A                                     ; 132.86 MHz ( period = 7.527 ns )                    ; pwm_generator:inst3|cnt[2] ; pwm_generator:inst3|cnt[1]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.818 ns                ;
+; N/A                                     ; 132.86 MHz ( period = 7.527 ns )                    ; pwm_generator:inst3|cnt[2] ; pwm_generator:inst3|cnt[0]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.818 ns                ;
+; N/A                                     ; 132.86 MHz ( period = 7.527 ns )                    ; pwm_generator:inst3|cnt[2] ; pwm_generator:inst3|cnt[5]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.818 ns                ;
+; N/A                                     ; 132.86 MHz ( period = 7.527 ns )                    ; pwm_generator:inst3|cnt[2] ; pwm_generator:inst3|cnt[6]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.818 ns                ;
+; N/A                                     ; 132.86 MHz ( period = 7.527 ns )                    ; pwm_generator:inst3|cnt[2] ; pwm_generator:inst3|cnt[7]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.818 ns                ;
+; N/A                                     ; 132.89 MHz ( period = 7.525 ns )                    ; pwm_generator:inst3|cnt[8] ; pwm_generator:inst3|cnt[9]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.816 ns                ;
+; N/A                                     ; 132.89 MHz ( period = 7.525 ns )                    ; pwm_generator:inst3|cnt[8] ; pwm_generator:inst3|cnt[8]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.816 ns                ;
+; N/A                                     ; 132.89 MHz ( period = 7.525 ns )                    ; pwm_generator:inst3|cnt[8] ; pwm_generator:inst3|cnt[4]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.816 ns                ;
+; N/A                                     ; 132.89 MHz ( period = 7.525 ns )                    ; pwm_generator:inst3|cnt[8] ; pwm_generator:inst3|cnt[3]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.816 ns                ;
+; N/A                                     ; 132.89 MHz ( period = 7.525 ns )                    ; pwm_generator:inst3|cnt[8] ; pwm_generator:inst3|cnt[2]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.816 ns                ;
+; N/A                                     ; 132.89 MHz ( period = 7.525 ns )                    ; pwm_generator:inst3|cnt[8] ; pwm_generator:inst3|cnt[1]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.816 ns                ;
+; N/A                                     ; 132.89 MHz ( period = 7.525 ns )                    ; pwm_generator:inst3|cnt[8] ; pwm_generator:inst3|cnt[0]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.816 ns                ;
+; N/A                                     ; 132.89 MHz ( period = 7.525 ns )                    ; pwm_generator:inst3|cnt[8] ; pwm_generator:inst3|cnt[5]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.816 ns                ;
+; N/A                                     ; 132.89 MHz ( period = 7.525 ns )                    ; pwm_generator:inst3|cnt[8] ; pwm_generator:inst3|cnt[6]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.816 ns                ;
+; N/A                                     ; 132.89 MHz ( period = 7.525 ns )                    ; pwm_generator:inst3|cnt[8] ; pwm_generator:inst3|cnt[7]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.816 ns                ;
+; N/A                                     ; 133.23 MHz ( period = 7.506 ns )                    ; pwm_generator:inst2|cnt[0] ; pwm_generator:inst2|cnt[9]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.797 ns                ;
+; N/A                                     ; 133.23 MHz ( period = 7.506 ns )                    ; pwm_generator:inst2|cnt[0] ; pwm_generator:inst2|cnt[8]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.797 ns                ;
+; N/A                                     ; 133.23 MHz ( period = 7.506 ns )                    ; pwm_generator:inst2|cnt[0] ; pwm_generator:inst2|cnt[4]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.797 ns                ;
+; N/A                                     ; 133.23 MHz ( period = 7.506 ns )                    ; pwm_generator:inst2|cnt[0] ; pwm_generator:inst2|cnt[3]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.797 ns                ;
+; N/A                                     ; 133.23 MHz ( period = 7.506 ns )                    ; pwm_generator:inst2|cnt[0] ; pwm_generator:inst2|cnt[2]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.797 ns                ;
+; N/A                                     ; 133.23 MHz ( period = 7.506 ns )                    ; pwm_generator:inst2|cnt[0] ; pwm_generator:inst2|cnt[1]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.797 ns                ;
+; N/A                                     ; 133.23 MHz ( period = 7.506 ns )                    ; pwm_generator:inst2|cnt[0] ; pwm_generator:inst2|cnt[0]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.797 ns                ;
+; N/A                                     ; 133.23 MHz ( period = 7.506 ns )                    ; pwm_generator:inst2|cnt[0] ; pwm_generator:inst2|cnt[5]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.797 ns                ;
+; N/A                                     ; 133.23 MHz ( period = 7.506 ns )                    ; pwm_generator:inst2|cnt[0] ; pwm_generator:inst2|cnt[6]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.797 ns                ;
+; N/A                                     ; 133.23 MHz ( period = 7.506 ns )                    ; pwm_generator:inst2|cnt[0] ; pwm_generator:inst2|cnt[7]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.797 ns                ;
+; N/A                                     ; 136.43 MHz ( period = 7.330 ns )                    ; pwm_generator:inst2|cnt[8] ; pwm_generator:inst2|cnt[9]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.621 ns                ;
+; N/A                                     ; 136.43 MHz ( period = 7.330 ns )                    ; pwm_generator:inst2|cnt[8] ; pwm_generator:inst2|cnt[8]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.621 ns                ;
+; N/A                                     ; 136.43 MHz ( period = 7.330 ns )                    ; pwm_generator:inst2|cnt[8] ; pwm_generator:inst2|cnt[4]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.621 ns                ;
+; N/A                                     ; 136.43 MHz ( period = 7.330 ns )                    ; pwm_generator:inst2|cnt[8] ; pwm_generator:inst2|cnt[3]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.621 ns                ;
+; N/A                                     ; 136.43 MHz ( period = 7.330 ns )                    ; pwm_generator:inst2|cnt[8] ; pwm_generator:inst2|cnt[2]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.621 ns                ;
+; N/A                                     ; 136.43 MHz ( period = 7.330 ns )                    ; pwm_generator:inst2|cnt[8] ; pwm_generator:inst2|cnt[1]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.621 ns                ;
+; N/A                                     ; 136.43 MHz ( period = 7.330 ns )                    ; pwm_generator:inst2|cnt[8] ; pwm_generator:inst2|cnt[0]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.621 ns                ;
+; N/A                                     ; 136.43 MHz ( period = 7.330 ns )                    ; pwm_generator:inst2|cnt[8] ; pwm_generator:inst2|cnt[5]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.621 ns                ;
+; N/A                                     ; 136.43 MHz ( period = 7.330 ns )                    ; pwm_generator:inst2|cnt[8] ; pwm_generator:inst2|cnt[6]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.621 ns                ;
+; N/A                                     ; 136.43 MHz ( period = 7.330 ns )                    ; pwm_generator:inst2|cnt[8] ; pwm_generator:inst2|cnt[7]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.621 ns                ;
+; N/A                                     ; 136.57 MHz ( period = 7.322 ns )                    ; pwm_generator:inst2|cnt[6] ; pwm_generator:inst2|cnt[9]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.613 ns                ;
+; N/A                                     ; 136.57 MHz ( period = 7.322 ns )                    ; pwm_generator:inst2|cnt[6] ; pwm_generator:inst2|cnt[8]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.613 ns                ;
+; N/A                                     ; 136.57 MHz ( period = 7.322 ns )                    ; pwm_generator:inst2|cnt[6] ; pwm_generator:inst2|cnt[4]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.613 ns                ;
+; N/A                                     ; 136.57 MHz ( period = 7.322 ns )                    ; pwm_generator:inst2|cnt[6] ; pwm_generator:inst2|cnt[3]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.613 ns                ;
+; N/A                                     ; 136.57 MHz ( period = 7.322 ns )                    ; pwm_generator:inst2|cnt[6] ; pwm_generator:inst2|cnt[2]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.613 ns                ;
+; N/A                                     ; 136.57 MHz ( period = 7.322 ns )                    ; pwm_generator:inst2|cnt[6] ; pwm_generator:inst2|cnt[1]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.613 ns                ;
+; N/A                                     ; 136.57 MHz ( period = 7.322 ns )                    ; pwm_generator:inst2|cnt[6] ; pwm_generator:inst2|cnt[0]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.613 ns                ;
+; N/A                                     ; 136.57 MHz ( period = 7.322 ns )                    ; pwm_generator:inst2|cnt[6] ; pwm_generator:inst2|cnt[5]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.613 ns                ;
+; N/A                                     ; 136.57 MHz ( period = 7.322 ns )                    ; pwm_generator:inst2|cnt[6] ; pwm_generator:inst2|cnt[6]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.613 ns                ;
+; N/A                                     ; 136.57 MHz ( period = 7.322 ns )                    ; pwm_generator:inst2|cnt[6] ; pwm_generator:inst2|cnt[7]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.613 ns                ;
+; N/A                                     ; 137.89 MHz ( period = 7.252 ns )                    ; encoder_1ch:inst|b_s2      ; encoder_1ch:inst|count_reg[7]   ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.543 ns                ;
+; N/A                                     ; 137.89 MHz ( period = 7.252 ns )                    ; encoder_1ch:inst|b_s2      ; encoder_1ch:inst|count_reg[2]   ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.543 ns                ;
+; N/A                                     ; 137.89 MHz ( period = 7.252 ns )                    ; encoder_1ch:inst|b_s2      ; encoder_1ch:inst|count_reg[6]   ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.543 ns                ;
+; N/A                                     ; 137.89 MHz ( period = 7.252 ns )                    ; encoder_1ch:inst|b_s2      ; encoder_1ch:inst|count_reg[5]   ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.543 ns                ;
+; N/A                                     ; 137.89 MHz ( period = 7.252 ns )                    ; encoder_1ch:inst|b_s2      ; encoder_1ch:inst|count_reg[4]   ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.543 ns                ;
+; N/A                                     ; 137.89 MHz ( period = 7.252 ns )                    ; encoder_1ch:inst|b_s2      ; encoder_1ch:inst|count_reg[3]   ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.543 ns                ;
+; N/A                                     ; 137.89 MHz ( period = 7.252 ns )                    ; encoder_1ch:inst|b_s2      ; encoder_1ch:inst|count_reg[1]   ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.543 ns                ;
+; N/A                                     ; 137.89 MHz ( period = 7.252 ns )                    ; encoder_1ch:inst|b_s2      ; encoder_1ch:inst|count_reg[0]   ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.543 ns                ;
+; N/A                                     ; 138.35 MHz ( period = 7.228 ns )                    ; pwm_generator:inst3|cnt[1] ; pwm_generator:inst3|cnt[9]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.519 ns                ;
+; N/A                                     ; 138.35 MHz ( period = 7.228 ns )                    ; pwm_generator:inst3|cnt[1] ; pwm_generator:inst3|cnt[8]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.519 ns                ;
+; N/A                                     ; 138.35 MHz ( period = 7.228 ns )                    ; pwm_generator:inst3|cnt[1] ; pwm_generator:inst3|cnt[4]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.519 ns                ;
+; N/A                                     ; 138.35 MHz ( period = 7.228 ns )                    ; pwm_generator:inst3|cnt[1] ; pwm_generator:inst3|cnt[3]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.519 ns                ;
+; N/A                                     ; 138.35 MHz ( period = 7.228 ns )                    ; pwm_generator:inst3|cnt[1] ; pwm_generator:inst3|cnt[2]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.519 ns                ;
+; N/A                                     ; 138.35 MHz ( period = 7.228 ns )                    ; pwm_generator:inst3|cnt[1] ; pwm_generator:inst3|cnt[1]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.519 ns                ;
+; N/A                                     ; 138.35 MHz ( period = 7.228 ns )                    ; pwm_generator:inst3|cnt[1] ; pwm_generator:inst3|cnt[0]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.519 ns                ;
+; N/A                                     ; 138.35 MHz ( period = 7.228 ns )                    ; pwm_generator:inst3|cnt[1] ; pwm_generator:inst3|cnt[5]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.519 ns                ;
+; N/A                                     ; 138.35 MHz ( period = 7.228 ns )                    ; pwm_generator:inst3|cnt[1] ; pwm_generator:inst3|cnt[6]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.519 ns                ;
+; N/A                                     ; 138.35 MHz ( period = 7.228 ns )                    ; pwm_generator:inst3|cnt[1] ; pwm_generator:inst3|cnt[7]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.519 ns                ;
+; N/A                                     ; 138.60 MHz ( period = 7.215 ns )                    ; encoder_1ch:inst|a_s2      ; encoder_1ch:inst|count_reg[12]  ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.506 ns                ;
+; N/A                                     ; 138.60 MHz ( period = 7.215 ns )                    ; encoder_1ch:inst|a_s2      ; encoder_1ch:inst|count_reg[11]  ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.506 ns                ;
+; N/A                                     ; 138.60 MHz ( period = 7.215 ns )                    ; encoder_1ch:inst|a_s2      ; encoder_1ch:inst|count_reg[10]  ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.506 ns                ;
+; N/A                                     ; 138.60 MHz ( period = 7.215 ns )                    ; encoder_1ch:inst|a_s2      ; encoder_1ch:inst|count_reg[9]   ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.506 ns                ;
+; N/A                                     ; 138.60 MHz ( period = 7.215 ns )                    ; encoder_1ch:inst|a_s2      ; encoder_1ch:inst|count_reg[8]   ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.506 ns                ;
+; N/A                                     ; 138.85 MHz ( period = 7.202 ns )                    ; encoder_1ch:inst|a_s2      ; encoder_1ch:inst|count_reg[15]  ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.493 ns                ;
+; N/A                                     ; 138.85 MHz ( period = 7.202 ns )                    ; encoder_1ch:inst|a_s2      ; encoder_1ch:inst|count_reg[14]  ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.493 ns                ;
+; N/A                                     ; 138.85 MHz ( period = 7.202 ns )                    ; encoder_1ch:inst|a_s2      ; encoder_1ch:inst|count_reg[13]  ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.493 ns                ;
+; N/A                                     ; 140.49 MHz ( period = 7.118 ns )                    ; encoder_1ch:inst1|pre_A    ; encoder_1ch:inst1|count_reg[12] ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.409 ns                ;
+; N/A                                     ; 140.49 MHz ( period = 7.118 ns )                    ; encoder_1ch:inst1|pre_A    ; encoder_1ch:inst1|count_reg[11] ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.409 ns                ;
+; N/A                                     ; 140.49 MHz ( period = 7.118 ns )                    ; encoder_1ch:inst1|pre_A    ; encoder_1ch:inst1|count_reg[10] ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.409 ns                ;
+; N/A                                     ; 140.49 MHz ( period = 7.118 ns )                    ; encoder_1ch:inst1|pre_A    ; encoder_1ch:inst1|count_reg[9]  ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.409 ns                ;
+; N/A                                     ; 140.49 MHz ( period = 7.118 ns )                    ; encoder_1ch:inst1|pre_A    ; encoder_1ch:inst1|count_reg[8]  ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.409 ns                ;
+; N/A                                     ; 140.75 MHz ( period = 7.105 ns )                    ; encoder_1ch:inst1|pre_A    ; encoder_1ch:inst1|count_reg[15] ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.396 ns                ;
+; N/A                                     ; 140.75 MHz ( period = 7.105 ns )                    ; encoder_1ch:inst1|pre_A    ; encoder_1ch:inst1|count_reg[14] ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.396 ns                ;
+; N/A                                     ; 140.75 MHz ( period = 7.105 ns )                    ; encoder_1ch:inst1|pre_A    ; encoder_1ch:inst1|count_reg[13] ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.396 ns                ;
+; N/A                                     ; 140.79 MHz ( period = 7.103 ns )                    ; pwm_generator:inst2|cnt[7] ; pwm_generator:inst2|cnt[9]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.394 ns                ;
+; N/A                                     ; 140.79 MHz ( period = 7.103 ns )                    ; pwm_generator:inst2|cnt[7] ; pwm_generator:inst2|cnt[8]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.394 ns                ;
+; N/A                                     ; 140.79 MHz ( period = 7.103 ns )                    ; pwm_generator:inst2|cnt[7] ; pwm_generator:inst2|cnt[4]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.394 ns                ;
+; N/A                                     ; 140.79 MHz ( period = 7.103 ns )                    ; pwm_generator:inst2|cnt[7] ; pwm_generator:inst2|cnt[3]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.394 ns                ;
+; N/A                                     ; 140.79 MHz ( period = 7.103 ns )                    ; pwm_generator:inst2|cnt[7] ; pwm_generator:inst2|cnt[2]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.394 ns                ;
+; N/A                                     ; 140.79 MHz ( period = 7.103 ns )                    ; pwm_generator:inst2|cnt[7] ; pwm_generator:inst2|cnt[1]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.394 ns                ;
+; N/A                                     ; 140.79 MHz ( period = 7.103 ns )                    ; pwm_generator:inst2|cnt[7] ; pwm_generator:inst2|cnt[0]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.394 ns                ;
+; N/A                                     ; 140.79 MHz ( period = 7.103 ns )                    ; pwm_generator:inst2|cnt[7] ; pwm_generator:inst2|cnt[5]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.394 ns                ;
+; N/A                                     ; 140.79 MHz ( period = 7.103 ns )                    ; pwm_generator:inst2|cnt[7] ; pwm_generator:inst2|cnt[6]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.394 ns                ;
+; N/A                                     ; 140.79 MHz ( period = 7.103 ns )                    ; pwm_generator:inst2|cnt[7] ; pwm_generator:inst2|cnt[7]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.394 ns                ;
+; N/A                                     ; 141.50 MHz ( period = 7.067 ns )                    ; pwm_generator:inst3|cnt[3] ; pwm_generator:inst3|cnt[3]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.358 ns                ;
+; N/A                                     ; 141.50 MHz ( period = 7.067 ns )                    ; pwm_generator:inst3|cnt[3] ; pwm_generator:inst3|cnt[2]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.358 ns                ;
+; N/A                                     ; 141.50 MHz ( period = 7.067 ns )                    ; pwm_generator:inst3|cnt[3] ; pwm_generator:inst3|cnt[1]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.358 ns                ;
+; N/A                                     ; 141.50 MHz ( period = 7.067 ns )                    ; pwm_generator:inst3|cnt[3] ; pwm_generator:inst3|cnt[0]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.358 ns                ;
+; N/A                                     ; 141.50 MHz ( period = 7.067 ns )                    ; pwm_generator:inst3|cnt[3] ; pwm_generator:inst3|cnt[5]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.358 ns                ;
+; N/A                                     ; 141.50 MHz ( period = 7.067 ns )                    ; pwm_generator:inst3|cnt[3] ; pwm_generator:inst3|cnt[6]      ; CLK_20M    ; CLK_20M  ; None                        ; None                      ; 6.358 ns                ;
+; Timing analysis restricted to 200 rows. ; To change the limit use Settings (Assignments menu) ;                            ;                                 ;            ;          ;                             ;                           ;                         ;
++-----------------------------------------+-----------------------------------------------------+----------------------------+---------------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; tsu                                                                                                                                                                ;
++-----------------------------------------+-----------------------------------------------------+------------+----------+---------------------------------+----------+
+; Slack                                   ; Required tsu                                        ; Actual tsu ; From     ; To                              ; To Clock ;
++-----------------------------------------+-----------------------------------------------------+------------+----------+---------------------------------+----------+
+; N/A                                     ; None                                                ; 8.043 ns   ; NE1      ; pwm_generator:inst2|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 8.043 ns   ; NE1      ; pwm_generator:inst2|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 8.043 ns   ; NE1      ; pwm_generator:inst2|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 8.043 ns   ; NE1      ; pwm_generator:inst2|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 8.043 ns   ; NE1      ; pwm_generator:inst2|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.999 ns   ; DATA[3]  ; pwm_generator:inst3|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.983 ns   ; DATA[9]  ; pwm_generator:inst3|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.977 ns   ; NE1      ; pwm_generator:inst2|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.977 ns   ; NE1      ; pwm_generator:inst2|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.977 ns   ; NE1      ; pwm_generator:inst2|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.897 ns   ; DATA[3]  ; pwm_generator:inst3|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.893 ns   ; DATA[3]  ; pwm_generator:inst3|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.887 ns   ; DATA[3]  ; pwm_generator:inst3|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.881 ns   ; DATA[9]  ; pwm_generator:inst3|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.877 ns   ; DATA[9]  ; pwm_generator:inst3|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.871 ns   ; DATA[9]  ; pwm_generator:inst3|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.869 ns   ; DATA[2]  ; pwm_generator:inst3|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.784 ns   ; DATA[7]  ; pwm_generator:inst3|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.767 ns   ; DATA[2]  ; pwm_generator:inst3|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.763 ns   ; DATA[2]  ; pwm_generator:inst3|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.757 ns   ; DATA[2]  ; pwm_generator:inst3|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.727 ns   ; DATA[0]  ; pwm_generator:inst3|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.682 ns   ; DATA[7]  ; pwm_generator:inst3|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.678 ns   ; DATA[7]  ; pwm_generator:inst3|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.672 ns   ; DATA[7]  ; pwm_generator:inst3|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.659 ns   ; DATA[3]  ; pwm_generator:inst3|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.643 ns   ; DATA[9]  ; pwm_generator:inst3|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.625 ns   ; DATA[0]  ; pwm_generator:inst3|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.621 ns   ; DATA[0]  ; pwm_generator:inst3|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.620 ns   ; DATA[3]  ; pwm_generator:inst3|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.615 ns   ; DATA[0]  ; pwm_generator:inst3|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.611 ns   ; DATA[3]  ; pwm_generator:inst3|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.611 ns   ; DATA[6]  ; pwm_generator:inst3|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.604 ns   ; DATA[9]  ; pwm_generator:inst3|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.595 ns   ; DATA[9]  ; pwm_generator:inst3|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.529 ns   ; DATA[2]  ; pwm_generator:inst3|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.514 ns   ; DATA[3]  ; pwm_generator:inst3|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.509 ns   ; DATA[6]  ; pwm_generator:inst3|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.505 ns   ; DATA[6]  ; pwm_generator:inst3|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.499 ns   ; DATA[6]  ; pwm_generator:inst3|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.498 ns   ; DATA[9]  ; pwm_generator:inst3|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.490 ns   ; DATA[2]  ; pwm_generator:inst3|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.481 ns   ; DATA[2]  ; pwm_generator:inst3|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.444 ns   ; DATA[7]  ; pwm_generator:inst3|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.405 ns   ; DATA[7]  ; pwm_generator:inst3|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.396 ns   ; DATA[7]  ; pwm_generator:inst3|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.387 ns   ; DATA[0]  ; pwm_generator:inst3|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.384 ns   ; DATA[2]  ; pwm_generator:inst3|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.383 ns   ; DATA[1]  ; pwm_generator:inst3|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.348 ns   ; DATA[0]  ; pwm_generator:inst3|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.339 ns   ; DATA[0]  ; pwm_generator:inst3|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.312 ns   ; NE1      ; pwm_generator:inst2|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.312 ns   ; NE1      ; pwm_generator:inst2|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.299 ns   ; DATA[7]  ; pwm_generator:inst3|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.281 ns   ; DATA[1]  ; pwm_generator:inst3|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.278 ns   ; DATA[8]  ; pwm_generator:inst3|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.277 ns   ; DATA[1]  ; pwm_generator:inst3|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.271 ns   ; DATA[6]  ; pwm_generator:inst3|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.271 ns   ; DATA[1]  ; pwm_generator:inst3|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.242 ns   ; DATA[0]  ; pwm_generator:inst3|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.240 ns   ; DATA[12] ; pwm_generator:inst3|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.232 ns   ; DATA[6]  ; pwm_generator:inst3|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.223 ns   ; DATA[6]  ; pwm_generator:inst3|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.176 ns   ; DATA[8]  ; pwm_generator:inst3|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.172 ns   ; DATA[8]  ; pwm_generator:inst3|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.166 ns   ; DATA[8]  ; pwm_generator:inst3|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.138 ns   ; DATA[12] ; pwm_generator:inst3|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.134 ns   ; DATA[12] ; pwm_generator:inst3|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.128 ns   ; DATA[12] ; pwm_generator:inst3|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.126 ns   ; DATA[6]  ; pwm_generator:inst3|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.090 ns   ; DATA[15] ; pwm_generator:inst3|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.043 ns   ; DATA[1]  ; pwm_generator:inst3|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.010 ns   ; DATA[3]  ; pwm_generator:inst2|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.010 ns   ; NE1      ; pwm_generator:inst3|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.010 ns   ; NE1      ; pwm_generator:inst3|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.010 ns   ; NE1      ; pwm_generator:inst3|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.010 ns   ; NE1      ; pwm_generator:inst3|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.010 ns   ; NE1      ; pwm_generator:inst3|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.009 ns   ; DATA[3]  ; pwm_generator:inst2|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 7.004 ns   ; DATA[1]  ; pwm_generator:inst3|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.995 ns   ; DATA[1]  ; pwm_generator:inst3|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.994 ns   ; DATA[9]  ; pwm_generator:inst2|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.993 ns   ; DATA[9]  ; pwm_generator:inst2|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.989 ns   ; DATA[14] ; pwm_generator:inst3|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.988 ns   ; DATA[15] ; pwm_generator:inst3|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.985 ns   ; NWE      ; pwm_generator:inst2|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.985 ns   ; NWE      ; pwm_generator:inst2|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.985 ns   ; NWE      ; pwm_generator:inst2|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.985 ns   ; NWE      ; pwm_generator:inst2|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.985 ns   ; NWE      ; pwm_generator:inst2|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.984 ns   ; DATA[15] ; pwm_generator:inst3|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.978 ns   ; DATA[15] ; pwm_generator:inst3|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.967 ns   ; DATA[3]  ; pwm_generator:inst2|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.964 ns   ; DATA[3]  ; pwm_generator:inst2|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.960 ns   ; DATA[3]  ; pwm_generator:inst2|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.958 ns   ; DATA[3]  ; pwm_generator:inst2|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.958 ns   ; DATA[3]  ; pwm_generator:inst2|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.951 ns   ; DATA[9]  ; pwm_generator:inst2|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.948 ns   ; DATA[9]  ; pwm_generator:inst2|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.944 ns   ; DATA[9]  ; pwm_generator:inst2|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.942 ns   ; DATA[9]  ; pwm_generator:inst2|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.942 ns   ; DATA[9]  ; pwm_generator:inst2|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.938 ns   ; DATA[8]  ; pwm_generator:inst3|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.933 ns   ; DATA[13] ; pwm_generator:inst3|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.919 ns   ; NWE      ; pwm_generator:inst2|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.919 ns   ; NWE      ; pwm_generator:inst2|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.919 ns   ; NWE      ; pwm_generator:inst2|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.900 ns   ; DATA[12] ; pwm_generator:inst3|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.899 ns   ; DATA[8]  ; pwm_generator:inst3|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.898 ns   ; DATA[1]  ; pwm_generator:inst3|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.890 ns   ; DATA[8]  ; pwm_generator:inst3|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.887 ns   ; DATA[14] ; pwm_generator:inst3|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.883 ns   ; DATA[14] ; pwm_generator:inst3|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.880 ns   ; DATA[2]  ; pwm_generator:inst2|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.879 ns   ; DATA[2]  ; pwm_generator:inst2|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.877 ns   ; DATA[14] ; pwm_generator:inst3|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.861 ns   ; DATA[12] ; pwm_generator:inst3|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.852 ns   ; DATA[12] ; pwm_generator:inst3|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.849 ns   ; NE1      ; pwm_generator:inst3|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.849 ns   ; NE1      ; pwm_generator:inst3|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.837 ns   ; DATA[2]  ; pwm_generator:inst2|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.834 ns   ; DATA[2]  ; pwm_generator:inst2|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.831 ns   ; DATA[13] ; pwm_generator:inst3|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.830 ns   ; DATA[2]  ; pwm_generator:inst2|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.828 ns   ; DATA[2]  ; pwm_generator:inst2|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.828 ns   ; DATA[2]  ; pwm_generator:inst2|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.827 ns   ; DATA[13] ; pwm_generator:inst3|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.821 ns   ; DATA[13] ; pwm_generator:inst3|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.795 ns   ; DATA[7]  ; pwm_generator:inst2|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.794 ns   ; DATA[7]  ; pwm_generator:inst2|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.793 ns   ; DATA[8]  ; pwm_generator:inst3|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.755 ns   ; DATA[12] ; pwm_generator:inst3|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.752 ns   ; DATA[7]  ; pwm_generator:inst2|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.750 ns   ; DATA[15] ; pwm_generator:inst3|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.749 ns   ; DATA[7]  ; pwm_generator:inst2|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.745 ns   ; DATA[7]  ; pwm_generator:inst2|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.743 ns   ; DATA[7]  ; pwm_generator:inst2|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.743 ns   ; DATA[7]  ; pwm_generator:inst2|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.738 ns   ; DATA[0]  ; pwm_generator:inst2|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.737 ns   ; DATA[0]  ; pwm_generator:inst2|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.711 ns   ; DATA[15] ; pwm_generator:inst3|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.707 ns   ; DATA[4]  ; pwm_generator:inst3|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.702 ns   ; DATA[15] ; pwm_generator:inst3|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.695 ns   ; DATA[0]  ; pwm_generator:inst2|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.692 ns   ; DATA[0]  ; pwm_generator:inst2|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.688 ns   ; DATA[0]  ; pwm_generator:inst2|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.686 ns   ; DATA[0]  ; pwm_generator:inst2|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.686 ns   ; DATA[0]  ; pwm_generator:inst2|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.649 ns   ; DATA[14] ; pwm_generator:inst3|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.622 ns   ; DATA[6]  ; pwm_generator:inst2|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.621 ns   ; DATA[6]  ; pwm_generator:inst2|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.610 ns   ; DATA[14] ; pwm_generator:inst3|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.605 ns   ; DATA[15] ; pwm_generator:inst3|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.605 ns   ; DATA[4]  ; pwm_generator:inst3|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.601 ns   ; DATA[14] ; pwm_generator:inst3|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.601 ns   ; DATA[4]  ; pwm_generator:inst3|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.595 ns   ; DATA[4]  ; pwm_generator:inst3|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.593 ns   ; DATA[13] ; pwm_generator:inst3|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.579 ns   ; DATA[6]  ; pwm_generator:inst2|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.576 ns   ; DATA[6]  ; pwm_generator:inst2|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.572 ns   ; DATA[6]  ; pwm_generator:inst2|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.570 ns   ; DATA[6]  ; pwm_generator:inst2|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.570 ns   ; DATA[6]  ; pwm_generator:inst2|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.569 ns   ; DATA[5]  ; pwm_generator:inst3|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.554 ns   ; DATA[13] ; pwm_generator:inst3|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.545 ns   ; DATA[13] ; pwm_generator:inst3|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.504 ns   ; DATA[14] ; pwm_generator:inst3|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.467 ns   ; DATA[5]  ; pwm_generator:inst3|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.463 ns   ; DATA[5]  ; pwm_generator:inst3|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.457 ns   ; DATA[5]  ; pwm_generator:inst3|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.448 ns   ; DATA[13] ; pwm_generator:inst3|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.394 ns   ; DATA[1]  ; pwm_generator:inst2|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.393 ns   ; DATA[1]  ; pwm_generator:inst2|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.367 ns   ; DATA[4]  ; pwm_generator:inst3|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.363 ns   ; NE1      ; pwm_generator:inst3|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.363 ns   ; NE1      ; pwm_generator:inst3|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.363 ns   ; NE1      ; pwm_generator:inst3|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.351 ns   ; DATA[1]  ; pwm_generator:inst2|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.348 ns   ; DATA[1]  ; pwm_generator:inst2|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.348 ns   ; NE1      ; pwm_generator:inst3|dir_out     ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.344 ns   ; DATA[1]  ; pwm_generator:inst2|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.342 ns   ; DATA[1]  ; pwm_generator:inst2|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.342 ns   ; DATA[1]  ; pwm_generator:inst2|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.328 ns   ; DATA[4]  ; pwm_generator:inst3|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.319 ns   ; DATA[4]  ; pwm_generator:inst3|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.289 ns   ; DATA[8]  ; pwm_generator:inst2|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.288 ns   ; DATA[8]  ; pwm_generator:inst2|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.254 ns   ; NWE      ; pwm_generator:inst2|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.254 ns   ; NWE      ; pwm_generator:inst2|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.251 ns   ; DATA[12] ; pwm_generator:inst2|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.250 ns   ; DATA[12] ; pwm_generator:inst2|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.246 ns   ; DATA[8]  ; pwm_generator:inst2|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.243 ns   ; DATA[8]  ; pwm_generator:inst2|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.239 ns   ; DATA[3]  ; pwm_generator:inst3|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.239 ns   ; DATA[8]  ; pwm_generator:inst2|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.237 ns   ; DATA[8]  ; pwm_generator:inst2|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.237 ns   ; DATA[8]  ; pwm_generator:inst2|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.229 ns   ; DATA[5]  ; pwm_generator:inst3|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.223 ns   ; DATA[9]  ; pwm_generator:inst3|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; 6.222 ns   ; DATA[4]  ; pwm_generator:inst3|duty_reg[0] ; CLK_20M  ;
+; Timing analysis restricted to 200 rows. ; To change the limit use Settings (Assignments menu) ;            ;          ;                                 ;          ;
++-----------------------------------------+-----------------------------------------------------+------------+----------+---------------------------------+----------+
+
+
++---------------------------------------------------------------------------------------------+
+; tco                                                                                         ;
++-------+--------------+------------+---------------------------------+----------+------------+
+; Slack ; Required tco ; Actual tco ; From                            ; To       ; From Clock ;
++-------+--------------+------------+---------------------------------+----------+------------+
+; N/A   ; None         ; 17.278 ns  ; 74373b:inst12|19                ; DATA[8]  ; NADV       ;
+; N/A   ; None         ; 17.209 ns  ; 74373b:inst12|19                ; DATA[15] ; NADV       ;
+; N/A   ; None         ; 17.191 ns  ; 74373b:inst12|19                ; DATA[2]  ; NADV       ;
+; N/A   ; None         ; 17.133 ns  ; 74373b:inst12|19                ; DATA[11] ; NADV       ;
+; N/A   ; None         ; 16.835 ns  ; 74373b:inst12|19                ; DATA[14] ; NADV       ;
+; N/A   ; None         ; 16.794 ns  ; 74373b:inst12|19                ; DATA[9]  ; NADV       ;
+; N/A   ; None         ; 16.783 ns  ; 74373b:inst12|19                ; DATA[0]  ; NADV       ;
+; N/A   ; None         ; 16.688 ns  ; 74373b:inst12|19                ; DATA[3]  ; NADV       ;
+; N/A   ; None         ; 16.660 ns  ; 74373b:inst12|19                ; DATA[13] ; NADV       ;
+; N/A   ; None         ; 16.619 ns  ; 74373b:inst12|19                ; DATA[10] ; NADV       ;
+; N/A   ; None         ; 16.573 ns  ; 74373b:inst12|19                ; DATA[4]  ; NADV       ;
+; N/A   ; None         ; 16.569 ns  ; 74373b:inst12|19                ; DATA[6]  ; NADV       ;
+; N/A   ; None         ; 16.484 ns  ; 74373b:inst12|19                ; DATA[7]  ; NADV       ;
+; N/A   ; None         ; 16.477 ns  ; 74373b:inst12|19                ; DATA[1]  ; NADV       ;
+; N/A   ; None         ; 16.417 ns  ; 74373b:inst12|18                ; DATA[8]  ; NADV       ;
+; N/A   ; None         ; 16.350 ns  ; 74373b:inst12|19                ; DATA[12] ; NADV       ;
+; N/A   ; None         ; 16.348 ns  ; 74373b:inst12|18                ; DATA[15] ; NADV       ;
+; N/A   ; None         ; 16.330 ns  ; 74373b:inst12|18                ; DATA[2]  ; NADV       ;
+; N/A   ; None         ; 16.313 ns  ; 74373b:inst12|16                ; DATA[8]  ; NADV       ;
+; N/A   ; None         ; 16.272 ns  ; 74373b:inst12|18                ; DATA[11] ; NADV       ;
+; N/A   ; None         ; 16.244 ns  ; 74373b:inst12|16                ; DATA[15] ; NADV       ;
+; N/A   ; None         ; 16.243 ns  ; 74373b:inst12|19                ; DATA[5]  ; NADV       ;
+; N/A   ; None         ; 16.226 ns  ; 74373b:inst12|16                ; DATA[2]  ; NADV       ;
+; N/A   ; None         ; 16.168 ns  ; 74373b:inst12|16                ; DATA[11] ; NADV       ;
+; N/A   ; None         ; 16.061 ns  ; 74373b:inst12|15                ; DATA[8]  ; NADV       ;
+; N/A   ; None         ; 16.026 ns  ; 74373b:inst12|17                ; DATA[8]  ; NADV       ;
+; N/A   ; None         ; 15.992 ns  ; 74373b:inst12|15                ; DATA[15] ; NADV       ;
+; N/A   ; None         ; 15.974 ns  ; 74373b:inst12|18                ; DATA[14] ; NADV       ;
+; N/A   ; None         ; 15.974 ns  ; 74373b:inst12|15                ; DATA[2]  ; NADV       ;
+; N/A   ; None         ; 15.957 ns  ; 74373b:inst12|17                ; DATA[15] ; NADV       ;
+; N/A   ; None         ; 15.939 ns  ; 74373b:inst12|17                ; DATA[2]  ; NADV       ;
+; N/A   ; None         ; 15.933 ns  ; 74373b:inst12|18                ; DATA[9]  ; NADV       ;
+; N/A   ; None         ; 15.922 ns  ; 74373b:inst12|18                ; DATA[0]  ; NADV       ;
+; N/A   ; None         ; 15.916 ns  ; 74373b:inst12|15                ; DATA[11] ; NADV       ;
+; N/A   ; None         ; 15.911 ns  ; 74373b:inst12|14                ; DATA[8]  ; NADV       ;
+; N/A   ; None         ; 15.881 ns  ; 74373b:inst12|17                ; DATA[11] ; NADV       ;
+; N/A   ; None         ; 15.870 ns  ; 74373b:inst12|16                ; DATA[14] ; NADV       ;
+; N/A   ; None         ; 15.842 ns  ; 74373b:inst12|14                ; DATA[15] ; NADV       ;
+; N/A   ; None         ; 15.829 ns  ; 74373b:inst12|16                ; DATA[9]  ; NADV       ;
+; N/A   ; None         ; 15.827 ns  ; 74373b:inst12|18                ; DATA[3]  ; NADV       ;
+; N/A   ; None         ; 15.824 ns  ; 74373b:inst12|14                ; DATA[2]  ; NADV       ;
+; N/A   ; None         ; 15.818 ns  ; 74373b:inst12|16                ; DATA[0]  ; NADV       ;
+; N/A   ; None         ; 15.799 ns  ; 74373b:inst12|18                ; DATA[13] ; NADV       ;
+; N/A   ; None         ; 15.766 ns  ; 74373b:inst12|14                ; DATA[11] ; NADV       ;
+; N/A   ; None         ; 15.758 ns  ; 74373b:inst12|18                ; DATA[10] ; NADV       ;
+; N/A   ; None         ; 15.723 ns  ; 74373b:inst12|16                ; DATA[3]  ; NADV       ;
+; N/A   ; None         ; 15.712 ns  ; 74373b:inst12|18                ; DATA[4]  ; NADV       ;
+; N/A   ; None         ; 15.708 ns  ; 74373b:inst12|18                ; DATA[6]  ; NADV       ;
+; N/A   ; None         ; 15.695 ns  ; 74373b:inst12|16                ; DATA[13] ; NADV       ;
+; N/A   ; None         ; 15.654 ns  ; 74373b:inst12|16                ; DATA[10] ; NADV       ;
+; N/A   ; None         ; 15.623 ns  ; 74373b:inst12|18                ; DATA[7]  ; NADV       ;
+; N/A   ; None         ; 15.618 ns  ; 74373b:inst12|15                ; DATA[14] ; NADV       ;
+; N/A   ; None         ; 15.616 ns  ; 74373b:inst12|18                ; DATA[1]  ; NADV       ;
+; N/A   ; None         ; 15.608 ns  ; 74373b:inst12|16                ; DATA[4]  ; NADV       ;
+; N/A   ; None         ; 15.604 ns  ; 74373b:inst12|16                ; DATA[6]  ; NADV       ;
+; N/A   ; None         ; 15.583 ns  ; 74373b:inst12|17                ; DATA[14] ; NADV       ;
+; N/A   ; None         ; 15.577 ns  ; 74373b:inst12|15                ; DATA[9]  ; NADV       ;
+; N/A   ; None         ; 15.566 ns  ; 74373b:inst12|15                ; DATA[0]  ; NADV       ;
+; N/A   ; None         ; 15.542 ns  ; 74373b:inst12|17                ; DATA[9]  ; NADV       ;
+; N/A   ; None         ; 15.531 ns  ; 74373b:inst12|17                ; DATA[0]  ; NADV       ;
+; N/A   ; None         ; 15.519 ns  ; 74373b:inst12|16                ; DATA[7]  ; NADV       ;
+; N/A   ; None         ; 15.512 ns  ; 74373b:inst12|16                ; DATA[1]  ; NADV       ;
+; N/A   ; None         ; 15.489 ns  ; 74373b:inst12|18                ; DATA[12] ; NADV       ;
+; N/A   ; None         ; 15.471 ns  ; 74373b:inst12|15                ; DATA[3]  ; NADV       ;
+; N/A   ; None         ; 15.468 ns  ; 74373b:inst12|14                ; DATA[14] ; NADV       ;
+; N/A   ; None         ; 15.443 ns  ; 74373b:inst12|15                ; DATA[13] ; NADV       ;
+; N/A   ; None         ; 15.436 ns  ; 74373b:inst12|17                ; DATA[3]  ; NADV       ;
+; N/A   ; None         ; 15.427 ns  ; 74373b:inst12|14                ; DATA[9]  ; NADV       ;
+; N/A   ; None         ; 15.416 ns  ; 74373b:inst12|14                ; DATA[0]  ; NADV       ;
+; N/A   ; None         ; 15.408 ns  ; 74373b:inst12|17                ; DATA[13] ; NADV       ;
+; N/A   ; None         ; 15.402 ns  ; 74373b:inst12|15                ; DATA[10] ; NADV       ;
+; N/A   ; None         ; 15.385 ns  ; 74373b:inst12|16                ; DATA[12] ; NADV       ;
+; N/A   ; None         ; 15.382 ns  ; 74373b:inst12|18                ; DATA[5]  ; NADV       ;
+; N/A   ; None         ; 15.367 ns  ; 74373b:inst12|17                ; DATA[10] ; NADV       ;
+; N/A   ; None         ; 15.356 ns  ; 74373b:inst12|15                ; DATA[4]  ; NADV       ;
+; N/A   ; None         ; 15.352 ns  ; 74373b:inst12|15                ; DATA[6]  ; NADV       ;
+; N/A   ; None         ; 15.321 ns  ; 74373b:inst12|14                ; DATA[3]  ; NADV       ;
+; N/A   ; None         ; 15.321 ns  ; 74373b:inst12|17                ; DATA[4]  ; NADV       ;
+; N/A   ; None         ; 15.317 ns  ; 74373b:inst12|17                ; DATA[6]  ; NADV       ;
+; N/A   ; None         ; 15.293 ns  ; 74373b:inst12|14                ; DATA[13] ; NADV       ;
+; N/A   ; None         ; 15.278 ns  ; 74373b:inst12|16                ; DATA[5]  ; NADV       ;
+; N/A   ; None         ; 15.267 ns  ; 74373b:inst12|15                ; DATA[7]  ; NADV       ;
+; N/A   ; None         ; 15.260 ns  ; 74373b:inst12|15                ; DATA[1]  ; NADV       ;
+; N/A   ; None         ; 15.252 ns  ; 74373b:inst12|14                ; DATA[10] ; NADV       ;
+; N/A   ; None         ; 15.232 ns  ; 74373b:inst12|17                ; DATA[7]  ; NADV       ;
+; N/A   ; None         ; 15.225 ns  ; 74373b:inst12|17                ; DATA[1]  ; NADV       ;
+; N/A   ; None         ; 15.223 ns  ; 74373b:inst12|13                ; DATA[8]  ; NADV       ;
+; N/A   ; None         ; 15.206 ns  ; 74373b:inst12|14                ; DATA[4]  ; NADV       ;
+; N/A   ; None         ; 15.202 ns  ; 74373b:inst12|14                ; DATA[6]  ; NADV       ;
+; N/A   ; None         ; 15.133 ns  ; 74373b:inst12|15                ; DATA[12] ; NADV       ;
+; N/A   ; None         ; 15.117 ns  ; 74373b:inst12|14                ; DATA[7]  ; NADV       ;
+; N/A   ; None         ; 15.110 ns  ; 74373b:inst12|14                ; DATA[1]  ; NADV       ;
+; N/A   ; None         ; 15.098 ns  ; 74373b:inst12|17                ; DATA[12] ; NADV       ;
+; N/A   ; None         ; 15.026 ns  ; 74373b:inst12|15                ; DATA[5]  ; NADV       ;
+; N/A   ; None         ; 14.991 ns  ; 74373b:inst12|17                ; DATA[5]  ; NADV       ;
+; N/A   ; None         ; 14.983 ns  ; 74373b:inst12|14                ; DATA[12] ; NADV       ;
+; N/A   ; None         ; 14.939 ns  ; 74373b:inst12|13                ; DATA[11] ; NADV       ;
+; N/A   ; None         ; 14.876 ns  ; 74373b:inst12|14                ; DATA[5]  ; NADV       ;
+; N/A   ; None         ; 14.848 ns  ; 74373b:inst12|13                ; DATA[2]  ; NADV       ;
+; N/A   ; None         ; 14.441 ns  ; 74373b:inst12|13                ; DATA[0]  ; NADV       ;
+; N/A   ; None         ; 14.296 ns  ; 74373b:inst12|13                ; DATA[3]  ; NADV       ;
+; N/A   ; None         ; 14.167 ns  ; 74373b:inst12|13                ; DATA[13] ; NADV       ;
+; N/A   ; None         ; 14.124 ns  ; 74373b:inst12|13                ; DATA[10] ; NADV       ;
+; N/A   ; None         ; 14.048 ns  ; 74373b:inst12|13                ; DATA[5]  ; NADV       ;
+; N/A   ; None         ; 13.787 ns  ; 74373b:inst12|13                ; DATA[6]  ; NADV       ;
+; N/A   ; None         ; 13.767 ns  ; 74373b:inst12|13                ; DATA[4]  ; NADV       ;
+; N/A   ; None         ; 13.567 ns  ; 74373b:inst12|13                ; DATA[15] ; NADV       ;
+; N/A   ; None         ; 13.171 ns  ; 74373b:inst12|13                ; DATA[14] ; NADV       ;
+; N/A   ; None         ; 13.152 ns  ; 74373b:inst12|13                ; DATA[9]  ; NADV       ;
+; N/A   ; None         ; 12.843 ns  ; 74373b:inst12|13                ; DATA[7]  ; NADV       ;
+; N/A   ; None         ; 12.835 ns  ; 74373b:inst12|13                ; DATA[1]  ; NADV       ;
+; N/A   ; None         ; 12.738 ns  ; encoder_1ch:inst1|count_reg[15] ; DATA[15] ; CLK_20M    ;
+; N/A   ; None         ; 12.694 ns  ; 74373b:inst12|13                ; DATA[12] ; NADV       ;
+; N/A   ; None         ; 12.679 ns  ; encoder_1ch:inst|count_reg[2]   ; DATA[2]  ; CLK_20M    ;
+; N/A   ; None         ; 12.367 ns  ; encoder_1ch:inst1|count_reg[14] ; DATA[14] ; CLK_20M    ;
+; N/A   ; None         ; 12.032 ns  ; encoder_1ch:inst|count_reg[15]  ; DATA[15] ; CLK_20M    ;
+; N/A   ; None         ; 11.990 ns  ; encoder_1ch:inst1|count_reg[6]  ; DATA[6]  ; CLK_20M    ;
+; N/A   ; None         ; 11.920 ns  ; encoder_1ch:inst1|count_reg[10] ; DATA[10] ; CLK_20M    ;
+; N/A   ; None         ; 11.898 ns  ; encoder_1ch:inst1|count_reg[9]  ; DATA[9]  ; CLK_20M    ;
+; N/A   ; None         ; 11.889 ns  ; encoder_1ch:inst|count_reg[11]  ; DATA[11] ; CLK_20M    ;
+; N/A   ; None         ; 11.815 ns  ; encoder_1ch:inst1|count_reg[4]  ; DATA[4]  ; CLK_20M    ;
+; N/A   ; None         ; 11.716 ns  ; encoder_1ch:inst1|count_reg[12] ; DATA[12] ; CLK_20M    ;
+; N/A   ; None         ; 11.481 ns  ; encoder_1ch:inst1|count_reg[1]  ; DATA[1]  ; CLK_20M    ;
+; N/A   ; None         ; 11.302 ns  ; encoder_1ch:inst1|count_reg[7]  ; DATA[7]  ; CLK_20M    ;
+; N/A   ; None         ; 11.274 ns  ; encoder_1ch:inst|count_reg[4]   ; DATA[4]  ; CLK_20M    ;
+; N/A   ; None         ; 11.224 ns  ; encoder_1ch:inst|count_reg[8]   ; DATA[8]  ; CLK_20M    ;
+; N/A   ; None         ; 11.091 ns  ; encoder_1ch:inst1|count_reg[3]  ; DATA[3]  ; CLK_20M    ;
+; N/A   ; None         ; 11.080 ns  ; encoder_1ch:inst1|count_reg[13] ; DATA[13] ; CLK_20M    ;
+; N/A   ; None         ; 10.975 ns  ; encoder_1ch:inst|count_reg[9]   ; DATA[9]  ; CLK_20M    ;
+; N/A   ; None         ; 10.923 ns  ; encoder_1ch:inst|count_reg[7]   ; DATA[7]  ; CLK_20M    ;
+; N/A   ; None         ; 10.883 ns  ; encoder_1ch:inst|count_reg[14]  ; DATA[14] ; CLK_20M    ;
+; N/A   ; None         ; 10.841 ns  ; encoder_1ch:inst|count_reg[0]   ; DATA[0]  ; CLK_20M    ;
+; N/A   ; None         ; 10.836 ns  ; encoder_1ch:inst1|count_reg[5]  ; DATA[5]  ; CLK_20M    ;
+; N/A   ; None         ; 10.751 ns  ; encoder_1ch:inst|count_reg[1]   ; DATA[1]  ; CLK_20M    ;
+; N/A   ; None         ; 10.747 ns  ; encoder_1ch:inst|count_reg[12]  ; DATA[12] ; CLK_20M    ;
+; N/A   ; None         ; 10.628 ns  ; encoder_1ch:inst|count_reg[6]   ; DATA[6]  ; CLK_20M    ;
+; N/A   ; None         ; 10.238 ns  ; encoder_1ch:inst|count_reg[3]   ; DATA[3]  ; CLK_20M    ;
+; N/A   ; None         ; 10.207 ns  ; encoder_1ch:inst|count_reg[13]  ; DATA[13] ; CLK_20M    ;
+; N/A   ; None         ; 10.175 ns  ; encoder_1ch:inst1|count_reg[2]  ; DATA[2]  ; CLK_20M    ;
+; N/A   ; None         ; 10.092 ns  ; encoder_1ch:inst1|count_reg[11] ; DATA[11] ; CLK_20M    ;
+; N/A   ; None         ; 9.988 ns   ; encoder_1ch:inst|count_reg[10]  ; DATA[10] ; CLK_20M    ;
+; N/A   ; None         ; 9.882 ns   ; encoder_1ch:inst1|count_reg[8]  ; DATA[8]  ; CLK_20M    ;
+; N/A   ; None         ; 9.598 ns   ; encoder_1ch:inst1|count_reg[0]  ; DATA[0]  ; CLK_20M    ;
+; N/A   ; None         ; 9.477 ns   ; encoder_1ch:inst|count_reg[5]   ; DATA[5]  ; CLK_20M    ;
+; N/A   ; None         ; 9.315 ns   ; pwm_generator:inst3|dir_out     ; IN2B     ; CLK_20M    ;
+; N/A   ; None         ; 9.250 ns   ; pwm_generator:inst3|dir_out     ; IN2A     ; CLK_20M    ;
+; N/A   ; None         ; 8.837 ns   ; pwm_generator:inst2|dir_out     ; IN1A     ; CLK_20M    ;
+; N/A   ; None         ; 8.817 ns   ; pwm_generator:inst2|pwm_out     ; PWM1     ; CLK_20M    ;
+; N/A   ; None         ; 8.650 ns   ; pwm_generator:inst2|dir_out     ; IN1B     ; CLK_20M    ;
+; N/A   ; None         ; 8.515 ns   ; pwm_generator:inst3|pwm_out     ; PWM2     ; CLK_20M    ;
++-------+--------------+------------+---------------------------------+----------+------------+
+
+
++---------------------------------------------------------------+
+; tpd                                                           ;
++-------+-------------------+-----------------+------+----------+
+; Slack ; Required P2P Time ; Actual P2P Time ; From ; To       ;
++-------+-------------------+-----------------+------+----------+
+; N/A   ; None              ; 12.233 ns       ; NE1  ; DATA[8]  ;
+; N/A   ; None              ; 12.164 ns       ; NE1  ; DATA[15] ;
+; N/A   ; None              ; 12.146 ns       ; NE1  ; DATA[2]  ;
+; N/A   ; None              ; 12.088 ns       ; NE1  ; DATA[11] ;
+; N/A   ; None              ; 11.790 ns       ; NE1  ; DATA[14] ;
+; N/A   ; None              ; 11.749 ns       ; NE1  ; DATA[9]  ;
+; N/A   ; None              ; 11.738 ns       ; NE1  ; DATA[0]  ;
+; N/A   ; None              ; 11.643 ns       ; NE1  ; DATA[3]  ;
+; N/A   ; None              ; 11.615 ns       ; NE1  ; DATA[13] ;
+; N/A   ; None              ; 11.574 ns       ; NE1  ; DATA[10] ;
+; N/A   ; None              ; 11.528 ns       ; NE1  ; DATA[4]  ;
+; N/A   ; None              ; 11.524 ns       ; NE1  ; DATA[6]  ;
+; N/A   ; None              ; 11.439 ns       ; NE1  ; DATA[7]  ;
+; N/A   ; None              ; 11.432 ns       ; NE1  ; DATA[1]  ;
+; N/A   ; None              ; 11.305 ns       ; NE1  ; DATA[12] ;
+; N/A   ; None              ; 11.198 ns       ; NE1  ; DATA[5]  ;
+; N/A   ; None              ; 10.472 ns       ; NOE  ; DATA[8]  ;
+; N/A   ; None              ; 10.403 ns       ; NOE  ; DATA[15] ;
+; N/A   ; None              ; 10.385 ns       ; NOE  ; DATA[2]  ;
+; N/A   ; None              ; 10.327 ns       ; NOE  ; DATA[11] ;
+; N/A   ; None              ; 10.029 ns       ; NOE  ; DATA[14] ;
+; N/A   ; None              ; 9.988 ns        ; NOE  ; DATA[9]  ;
+; N/A   ; None              ; 9.977 ns        ; NOE  ; DATA[0]  ;
+; N/A   ; None              ; 9.882 ns        ; NOE  ; DATA[3]  ;
+; N/A   ; None              ; 9.854 ns        ; NOE  ; DATA[13] ;
+; N/A   ; None              ; 9.813 ns        ; NOE  ; DATA[10] ;
+; N/A   ; None              ; 9.767 ns        ; NOE  ; DATA[4]  ;
+; N/A   ; None              ; 9.763 ns        ; NOE  ; DATA[6]  ;
+; N/A   ; None              ; 9.678 ns        ; NOE  ; DATA[7]  ;
+; N/A   ; None              ; 9.671 ns        ; NOE  ; DATA[1]  ;
+; N/A   ; None              ; 9.544 ns        ; NOE  ; DATA[12] ;
+; N/A   ; None              ; 9.437 ns        ; NOE  ; DATA[5]  ;
++-------+-------------------+-----------------+------+----------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; th                                                                                                                                                                ;
++-----------------------------------------+-----------------------------------------------------+-----------+----------+---------------------------------+----------+
+; Minimum Slack                           ; Required th                                         ; Actual th ; From     ; To                              ; To Clock ;
++-----------------------------------------+-----------------------------------------------------+-----------+----------+---------------------------------+----------+
+; N/A                                     ; None                                                ; 2.857 ns  ; DATA[1]  ; 74373b:inst12|13                ; NADV     ;
+; N/A                                     ; None                                                ; 2.582 ns  ; DATA[2]  ; 74373b:inst12|14                ; NADV     ;
+; N/A                                     ; None                                                ; 2.252 ns  ; DATA[4]  ; 74373b:inst12|16                ; NADV     ;
+; N/A                                     ; None                                                ; 1.907 ns  ; DATA[5]  ; 74373b:inst12|17                ; NADV     ;
+; N/A                                     ; None                                                ; 1.793 ns  ; DATA[3]  ; 74373b:inst12|15                ; NADV     ;
+; N/A                                     ; None                                                ; 1.607 ns  ; DATA[0]  ; 74373b:inst12|12                ; NADV     ;
+; N/A                                     ; None                                                ; 1.206 ns  ; DATA[6]  ; 74373b:inst12|18                ; NADV     ;
+; N/A                                     ; None                                                ; 1.028 ns  ; DATA[7]  ; 74373b:inst12|19                ; NADV     ;
+; N/A                                     ; None                                                ; -1.187 ns ; DATA[9]  ; pwm_generator:inst2|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -1.242 ns ; ENC_1B   ; encoder_1ch:inst|b_s1           ; CLK_20M  ;
+; N/A                                     ; None                                                ; -1.256 ns ; DATA[2]  ; pwm_generator:inst2|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -1.256 ns ; DATA[6]  ; pwm_generator:inst2|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -1.277 ns ; ENC_1A   ; encoder_1ch:inst|a_s1           ; CLK_20M  ;
+; N/A                                     ; None                                                ; -1.337 ns ; ENC_2A   ; encoder_1ch:inst1|a_s1          ; CLK_20M  ;
+; N/A                                     ; None                                                ; -1.369 ns ; DATA[0]  ; pwm_generator:inst2|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -1.377 ns ; DATA[4]  ; pwm_generator:inst2|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -1.402 ns ; DATA[5]  ; pwm_generator:inst2|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -1.413 ns ; DATA[0]  ; pwm_generator:inst3|dir_out     ; CLK_20M  ;
+; N/A                                     ; None                                                ; -1.759 ns ; DATA[0]  ; pwm_generator:inst2|dir_out     ; CLK_20M  ;
+; N/A                                     ; None                                                ; -1.779 ns ; DATA[11] ; pwm_generator:inst2|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -1.820 ns ; DATA[1]  ; pwm_generator:inst2|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -1.848 ns ; ENC_2B   ; encoder_1ch:inst1|b_s1          ; CLK_20M  ;
+; N/A                                     ; None                                                ; -1.850 ns ; DATA[3]  ; pwm_generator:inst2|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -1.885 ns ; DATA[7]  ; pwm_generator:inst2|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -1.947 ns ; DATA[9]  ; pwm_generator:inst3|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -1.952 ns ; DATA[4]  ; pwm_generator:inst3|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -1.996 ns ; DATA[0]  ; pwm_generator:inst3|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -2.027 ns ; DATA[2]  ; pwm_generator:inst3|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -2.155 ns ; DATA[10] ; pwm_generator:inst2|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -2.284 ns ; DATA[6]  ; pwm_generator:inst3|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -2.457 ns ; DATA[5]  ; pwm_generator:inst3|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -2.460 ns ; DATA[11] ; pwm_generator:inst2|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -2.636 ns ; DATA[11] ; pwm_generator:inst2|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -2.703 ns ; DATA[11] ; pwm_generator:inst3|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -2.836 ns ; DATA[10] ; pwm_generator:inst2|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -2.884 ns ; DATA[7]  ; pwm_generator:inst3|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -2.893 ns ; DATA[5]  ; pwm_generator:inst2|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -2.896 ns ; DATA[3]  ; pwm_generator:inst3|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -2.965 ns ; DATA[8]  ; pwm_generator:inst2|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -3.012 ns ; DATA[10] ; pwm_generator:inst2|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -3.031 ns ; DATA[4]  ; pwm_generator:inst2|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -3.079 ns ; DATA[10] ; pwm_generator:inst3|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -3.141 ns ; DATA[11] ; pwm_generator:inst3|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -3.257 ns ; DATA[13] ; pwm_generator:inst2|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -3.313 ns ; DATA[14] ; pwm_generator:inst2|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -3.400 ns ; NWE      ; pwm_generator:inst3|dir_out     ; CLK_20M  ;
+; N/A                                     ; None                                                ; -3.414 ns ; DATA[15] ; pwm_generator:inst2|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -3.415 ns ; NWE      ; pwm_generator:inst3|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -3.415 ns ; NWE      ; pwm_generator:inst3|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -3.415 ns ; NWE      ; pwm_generator:inst3|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -3.456 ns ; NWE      ; pwm_generator:inst2|dir_out     ; CLK_20M  ;
+; N/A                                     ; None                                                ; -3.517 ns ; DATA[10] ; pwm_generator:inst3|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -3.564 ns ; DATA[12] ; pwm_generator:inst2|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -3.574 ns ; DATA[5]  ; pwm_generator:inst2|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -3.602 ns ; DATA[8]  ; pwm_generator:inst2|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -3.682 ns ; DATA[8]  ; pwm_generator:inst3|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -3.707 ns ; DATA[1]  ; pwm_generator:inst2|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -3.712 ns ; DATA[4]  ; pwm_generator:inst2|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -3.750 ns ; DATA[5]  ; pwm_generator:inst2|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -3.817 ns ; DATA[5]  ; pwm_generator:inst3|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -3.860 ns ; DATA[11] ; pwm_generator:inst2|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -3.860 ns ; DATA[11] ; pwm_generator:inst2|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -3.862 ns ; DATA[11] ; pwm_generator:inst2|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -3.866 ns ; DATA[11] ; pwm_generator:inst2|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -3.869 ns ; DATA[11] ; pwm_generator:inst2|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -3.901 ns ; NWE      ; pwm_generator:inst3|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -3.901 ns ; NWE      ; pwm_generator:inst3|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -3.911 ns ; DATA[11] ; pwm_generator:inst2|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -3.912 ns ; DATA[11] ; pwm_generator:inst2|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -3.935 ns ; DATA[6]  ; pwm_generator:inst2|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -3.938 ns ; DATA[13] ; pwm_generator:inst2|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -3.955 ns ; DATA[4]  ; pwm_generator:inst3|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -3.994 ns ; DATA[14] ; pwm_generator:inst2|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.051 ns ; DATA[0]  ; pwm_generator:inst2|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.062 ns ; NWE      ; pwm_generator:inst3|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.062 ns ; NWE      ; pwm_generator:inst3|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.062 ns ; NWE      ; pwm_generator:inst3|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.062 ns ; NWE      ; pwm_generator:inst3|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.062 ns ; NWE      ; pwm_generator:inst3|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.095 ns ; DATA[15] ; pwm_generator:inst2|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.108 ns ; DATA[7]  ; pwm_generator:inst2|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.114 ns ; DATA[13] ; pwm_generator:inst2|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.170 ns ; DATA[14] ; pwm_generator:inst2|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.181 ns ; DATA[13] ; pwm_generator:inst3|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.193 ns ; DATA[2]  ; pwm_generator:inst2|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.233 ns ; DATA[1]  ; pwm_generator:inst3|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.236 ns ; DATA[10] ; pwm_generator:inst2|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.236 ns ; DATA[10] ; pwm_generator:inst2|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.237 ns ; DATA[14] ; pwm_generator:inst3|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.238 ns ; DATA[10] ; pwm_generator:inst2|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.242 ns ; DATA[10] ; pwm_generator:inst2|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.245 ns ; DATA[10] ; pwm_generator:inst2|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.245 ns ; DATA[12] ; pwm_generator:inst2|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.255 ns ; DATA[5]  ; pwm_generator:inst3|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.271 ns ; DATA[15] ; pwm_generator:inst2|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.283 ns ; DATA[8]  ; pwm_generator:inst2|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.287 ns ; DATA[10] ; pwm_generator:inst2|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.288 ns ; DATA[10] ; pwm_generator:inst2|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.307 ns ; DATA[9]  ; pwm_generator:inst2|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.338 ns ; DATA[15] ; pwm_generator:inst3|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.416 ns ; DATA[11] ; pwm_generator:inst3|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.421 ns ; DATA[12] ; pwm_generator:inst2|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.459 ns ; DATA[8]  ; pwm_generator:inst2|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.488 ns ; DATA[12] ; pwm_generator:inst3|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.513 ns ; DATA[11] ; pwm_generator:inst3|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.514 ns ; NE1      ; pwm_generator:inst2|dir_out     ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.522 ns ; DATA[11] ; pwm_generator:inst3|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.526 ns ; DATA[8]  ; pwm_generator:inst3|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.561 ns ; DATA[11] ; pwm_generator:inst3|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.564 ns ; DATA[1]  ; pwm_generator:inst2|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.616 ns ; DATA[6]  ; pwm_generator:inst2|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.619 ns ; DATA[13] ; pwm_generator:inst3|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.631 ns ; DATA[1]  ; pwm_generator:inst3|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.675 ns ; DATA[14] ; pwm_generator:inst3|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.732 ns ; DATA[0]  ; pwm_generator:inst2|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.776 ns ; DATA[15] ; pwm_generator:inst3|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.789 ns ; DATA[11] ; pwm_generator:inst3|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.789 ns ; DATA[7]  ; pwm_generator:inst2|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.792 ns ; DATA[10] ; pwm_generator:inst3|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.792 ns ; DATA[6]  ; pwm_generator:inst2|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.795 ns ; DATA[11] ; pwm_generator:inst3|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.799 ns ; DATA[11] ; pwm_generator:inst3|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.859 ns ; DATA[6]  ; pwm_generator:inst3|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.874 ns ; DATA[2]  ; pwm_generator:inst2|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.889 ns ; DATA[10] ; pwm_generator:inst3|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.898 ns ; DATA[10] ; pwm_generator:inst3|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.901 ns ; DATA[11] ; pwm_generator:inst3|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.908 ns ; DATA[0]  ; pwm_generator:inst2|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.926 ns ; DATA[12] ; pwm_generator:inst3|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.937 ns ; DATA[10] ; pwm_generator:inst3|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.964 ns ; DATA[8]  ; pwm_generator:inst3|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.965 ns ; DATA[7]  ; pwm_generator:inst2|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.974 ns ; DATA[5]  ; pwm_generator:inst2|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.974 ns ; DATA[5]  ; pwm_generator:inst2|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.975 ns ; DATA[0]  ; pwm_generator:inst3|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.980 ns ; DATA[5]  ; pwm_generator:inst2|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.983 ns ; DATA[5]  ; pwm_generator:inst2|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -4.988 ns ; DATA[9]  ; pwm_generator:inst2|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.004 ns ; DATA[3]  ; pwm_generator:inst2|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.025 ns ; DATA[5]  ; pwm_generator:inst2|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.026 ns ; DATA[5]  ; pwm_generator:inst2|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.032 ns ; DATA[7]  ; pwm_generator:inst3|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.050 ns ; DATA[2]  ; pwm_generator:inst2|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.069 ns ; DATA[1]  ; pwm_generator:inst3|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.112 ns ; DATA[4]  ; pwm_generator:inst2|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.112 ns ; DATA[4]  ; pwm_generator:inst2|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.114 ns ; DATA[4]  ; pwm_generator:inst2|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.117 ns ; DATA[2]  ; pwm_generator:inst3|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.118 ns ; DATA[4]  ; pwm_generator:inst2|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.121 ns ; DATA[4]  ; pwm_generator:inst2|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.163 ns ; DATA[4]  ; pwm_generator:inst2|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.164 ns ; DATA[9]  ; pwm_generator:inst2|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.164 ns ; DATA[4]  ; pwm_generator:inst2|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.165 ns ; DATA[10] ; pwm_generator:inst3|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.171 ns ; DATA[10] ; pwm_generator:inst3|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.175 ns ; DATA[10] ; pwm_generator:inst3|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.180 ns ; DATA[3]  ; pwm_generator:inst2|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.231 ns ; DATA[9]  ; pwm_generator:inst3|duty_reg[3] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.277 ns ; DATA[10] ; pwm_generator:inst3|duty_reg[1] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.297 ns ; DATA[6]  ; pwm_generator:inst3|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.338 ns ; DATA[13] ; pwm_generator:inst2|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.338 ns ; DATA[13] ; pwm_generator:inst2|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.340 ns ; DATA[13] ; pwm_generator:inst2|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.344 ns ; DATA[13] ; pwm_generator:inst2|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.347 ns ; DATA[13] ; pwm_generator:inst2|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.389 ns ; DATA[13] ; pwm_generator:inst2|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.390 ns ; DATA[13] ; pwm_generator:inst2|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.394 ns ; DATA[14] ; pwm_generator:inst2|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.394 ns ; DATA[14] ; pwm_generator:inst2|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.396 ns ; DATA[14] ; pwm_generator:inst2|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.400 ns ; DATA[14] ; pwm_generator:inst2|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.403 ns ; DATA[14] ; pwm_generator:inst2|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.413 ns ; DATA[0]  ; pwm_generator:inst3|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.445 ns ; DATA[14] ; pwm_generator:inst2|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.446 ns ; DATA[14] ; pwm_generator:inst2|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.470 ns ; DATA[7]  ; pwm_generator:inst3|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.495 ns ; DATA[15] ; pwm_generator:inst2|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.495 ns ; DATA[15] ; pwm_generator:inst2|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.497 ns ; DATA[15] ; pwm_generator:inst2|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.501 ns ; DATA[15] ; pwm_generator:inst2|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.504 ns ; DATA[15] ; pwm_generator:inst2|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.530 ns ; DATA[5]  ; pwm_generator:inst3|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.546 ns ; DATA[15] ; pwm_generator:inst2|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.547 ns ; DATA[15] ; pwm_generator:inst2|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.555 ns ; DATA[2]  ; pwm_generator:inst3|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.627 ns ; DATA[5]  ; pwm_generator:inst3|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.636 ns ; DATA[5]  ; pwm_generator:inst3|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.645 ns ; DATA[12] ; pwm_generator:inst2|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.645 ns ; DATA[12] ; pwm_generator:inst2|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.647 ns ; DATA[12] ; pwm_generator:inst2|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.651 ns ; DATA[12] ; pwm_generator:inst2|duty_reg[8] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.654 ns ; DATA[12] ; pwm_generator:inst2|duty_reg[6] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.668 ns ; DATA[4]  ; pwm_generator:inst3|duty_reg[0] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.669 ns ; DATA[9]  ; pwm_generator:inst3|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.675 ns ; DATA[5]  ; pwm_generator:inst3|duty_reg[2] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.683 ns ; DATA[8]  ; pwm_generator:inst2|duty_reg[9] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.683 ns ; DATA[8]  ; pwm_generator:inst2|duty_reg[7] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.685 ns ; DATA[3]  ; pwm_generator:inst3|duty_reg[4] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.685 ns ; DATA[8]  ; pwm_generator:inst2|duty_reg[5] ; CLK_20M  ;
+; N/A                                     ; None                                                ; -5.692 ns ; DATA[8]  ; pwm_generator:inst2|duty_reg[6] ; CLK_20M  ;
+; Timing analysis restricted to 200 rows. ; To change the limit use Settings (Assignments menu) ;           ;          ;                                 ;          ;
++-----------------------------------------+-----------------------------------------------------+-----------+----------+---------------------------------+----------+
+
+
++--------------------------+
+; Timing Analyzer Messages ;
++--------------------------+
+Info: *******************************************************************
+Info: Running Quartus II Classic Timing Analyzer
+    Info: Version 9.1 Build 350 03/24/2010 Service Pack 2 SJ Web Edition
+    Info: Processing started: Sun Nov 29 21:52:17 2026
+Info: Command: quartus_tan --read_settings_files=off --write_settings_files=off MAXII -c MAXII
+Info: Started post-fitting delay annotation
+Info: Delay annotation completed successfully
+Warning: Timing Analysis is analyzing one or more combinational loops as latches
+    Warning: Node "74373b:inst12|12" is a latch
+    Warning: Node "74373b:inst12|19" is a latch
+    Warning: Node "74373b:inst12|18" is a latch
+    Warning: Node "74373b:inst12|17" is a latch
+    Warning: Node "74373b:inst12|15" is a latch
+    Warning: Node "74373b:inst12|14" is a latch
+    Warning: Node "74373b:inst12|13" is a latch
+    Warning: Node "74373b:inst12|16" is a latch
+Warning: Found pins functioning as undefined clocks and/or memory enables
+    Info: Assuming node "CLK_20M" is an undefined clock
+    Info: Assuming node "NADV" is a latch enable. Will not compute fmax for this pin.
+Info: Clock "CLK_20M" has Internal fmax of 121.21 MHz between source register "pwm_generator:inst3|cnt[5]" and destination register "pwm_generator:inst3|cnt[9]" (period= 8.25 ns)
+    Info: + Longest register to register delay is 7.541 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LC_X3_Y2_N5; Fanout = 6; REG Node = 'pwm_generator:inst3|cnt[5]'
+        Info: 2: + IC(1.912 ns) + CELL(0.914 ns) = 2.826 ns; Loc. = LC_X6_Y2_N0; Fanout = 1; COMB Node = 'pwm_generator:inst3|LessThan1~0'
+        Info: 3: + IC(0.767 ns) + CELL(0.511 ns) = 4.104 ns; Loc. = LC_X6_Y2_N2; Fanout = 10; COMB Node = 'pwm_generator:inst3|LessThan1~2'
+        Info: 4: + IC(1.677 ns) + CELL(1.760 ns) = 7.541 ns; Loc. = LC_X3_Y2_N9; Fanout = 3; REG Node = 'pwm_generator:inst3|cnt[9]'
+        Info: Total cell delay = 3.185 ns ( 42.24 % )
+        Info: Total interconnect delay = 4.356 ns ( 57.76 % )
+    Info: - Smallest clock skew is 0.000 ns
+        Info: + Shortest clock path from clock "CLK_20M" to destination register is 3.348 ns
+            Info: 1: + IC(0.000 ns) + CELL(1.163 ns) = 1.163 ns; Loc. = PIN_12; Fanout = 88; CLK Node = 'CLK_20M'
+            Info: 2: + IC(1.267 ns) + CELL(0.918 ns) = 3.348 ns; Loc. = LC_X3_Y2_N9; Fanout = 3; REG Node = 'pwm_generator:inst3|cnt[9]'
+            Info: Total cell delay = 2.081 ns ( 62.16 % )
+            Info: Total interconnect delay = 1.267 ns ( 37.84 % )
+        Info: - Longest clock path from clock "CLK_20M" to source register is 3.348 ns
+            Info: 1: + IC(0.000 ns) + CELL(1.163 ns) = 1.163 ns; Loc. = PIN_12; Fanout = 88; CLK Node = 'CLK_20M'
+            Info: 2: + IC(1.267 ns) + CELL(0.918 ns) = 3.348 ns; Loc. = LC_X3_Y2_N5; Fanout = 6; REG Node = 'pwm_generator:inst3|cnt[5]'
+            Info: Total cell delay = 2.081 ns ( 62.16 % )
+            Info: Total interconnect delay = 1.267 ns ( 37.84 % )
+    Info: + Micro clock to output delay of source is 0.376 ns
+    Info: + Micro setup delay of destination is 0.333 ns
+Info: tsu for register "pwm_generator:inst2|duty_reg[9]" (data pin = "NE1", clock pin = "CLK_20M") is 8.043 ns
+    Info: + Longest pin to register delay is 11.058 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.132 ns) = 1.132 ns; Loc. = PIN_58; Fanout = 1; PIN Node = 'NE1'
+        Info: 2: + IC(2.047 ns) + CELL(0.740 ns) = 3.919 ns; Loc. = LC_X7_Y3_N0; Fanout = 1; COMB Node = 'pwm_generator:inst3|write_enable~0'
+        Info: 3: + IC(0.305 ns) + CELL(0.200 ns) = 4.424 ns; Loc. = LC_X7_Y3_N1; Fanout = 3; COMB Node = 'pwm_generator:inst3|write_enable~1'
+        Info: 4: + IC(1.666 ns) + CELL(0.200 ns) = 6.290 ns; Loc. = LC_X6_Y4_N2; Fanout = 2; COMB Node = 'pwm_generator:inst2|write_enable~0'
+        Info: 5: + IC(0.729 ns) + CELL(0.200 ns) = 7.219 ns; Loc. = LC_X6_Y4_N0; Fanout = 10; COMB Node = 'pwm_generator:inst2|duty_reg[9]~1'
+        Info: 6: + IC(2.596 ns) + CELL(1.243 ns) = 11.058 ns; Loc. = LC_X4_Y1_N0; Fanout = 1; REG Node = 'pwm_generator:inst2|duty_reg[9]'
+        Info: Total cell delay = 3.715 ns ( 33.60 % )
+        Info: Total interconnect delay = 7.343 ns ( 66.40 % )
+    Info: + Micro setup delay of destination is 0.333 ns
+    Info: - Shortest clock path from clock "CLK_20M" to destination register is 3.348 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.163 ns) = 1.163 ns; Loc. = PIN_12; Fanout = 88; CLK Node = 'CLK_20M'
+        Info: 2: + IC(1.267 ns) + CELL(0.918 ns) = 3.348 ns; Loc. = LC_X4_Y1_N0; Fanout = 1; REG Node = 'pwm_generator:inst2|duty_reg[9]'
+        Info: Total cell delay = 2.081 ns ( 62.16 % )
+        Info: Total interconnect delay = 1.267 ns ( 37.84 % )
+Info: tco from clock "NADV" to destination pin "DATA[8]" through register "74373b:inst12|19" is 17.278 ns
+    Info: + Longest clock path from clock "NADV" to source register is 7.299 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.132 ns) = 1.132 ns; Loc. = PIN_57; Fanout = 8; CLK Node = 'NADV'
+        Info: 2: + IC(5.427 ns) + CELL(0.740 ns) = 7.299 ns; Loc. = LC_X7_Y3_N4; Fanout = 1; REG Node = '74373b:inst12|19'
+        Info: Total cell delay = 1.872 ns ( 25.65 % )
+        Info: Total interconnect delay = 5.427 ns ( 74.35 % )
+    Info: + Micro clock to output delay of source is 0.000 ns
+    Info: + Longest register to pin delay is 9.979 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LC_X7_Y3_N4; Fanout = 1; REG Node = '74373b:inst12|19'
+        Info: 2: + IC(0.751 ns) + CELL(0.914 ns) = 1.665 ns; Loc. = LC_X7_Y3_N0; Fanout = 1; COMB Node = 'pwm_generator:inst3|write_enable~0'
+        Info: 3: + IC(0.305 ns) + CELL(0.200 ns) = 2.170 ns; Loc. = LC_X7_Y3_N1; Fanout = 3; COMB Node = 'pwm_generator:inst3|write_enable~1'
+        Info: 4: + IC(0.305 ns) + CELL(0.200 ns) = 2.675 ns; Loc. = LC_X7_Y3_N2; Fanout = 32; COMB Node = 'encoder_1ch:inst1|data_out~0'
+        Info: 5: + IC(2.413 ns) + CELL(0.200 ns) = 5.288 ns; Loc. = LC_X4_Y4_N9; Fanout = 1; COMB Node = 'encoder_1ch:inst|data_out[8]~23'
+        Info: 6: + IC(2.369 ns) + CELL(2.322 ns) = 9.979 ns; Loc. = PIN_86; Fanout = 0; PIN Node = 'DATA[8]'
+        Info: Total cell delay = 3.836 ns ( 38.44 % )
+        Info: Total interconnect delay = 6.143 ns ( 61.56 % )
+Info: Longest tpd from source pin "NE1" to destination pin "DATA[8]" is 12.233 ns
+    Info: 1: + IC(0.000 ns) + CELL(1.132 ns) = 1.132 ns; Loc. = PIN_58; Fanout = 1; PIN Node = 'NE1'
+    Info: 2: + IC(2.047 ns) + CELL(0.740 ns) = 3.919 ns; Loc. = LC_X7_Y3_N0; Fanout = 1; COMB Node = 'pwm_generator:inst3|write_enable~0'
+    Info: 3: + IC(0.305 ns) + CELL(0.200 ns) = 4.424 ns; Loc. = LC_X7_Y3_N1; Fanout = 3; COMB Node = 'pwm_generator:inst3|write_enable~1'
+    Info: 4: + IC(0.305 ns) + CELL(0.200 ns) = 4.929 ns; Loc. = LC_X7_Y3_N2; Fanout = 32; COMB Node = 'encoder_1ch:inst1|data_out~0'
+    Info: 5: + IC(2.413 ns) + CELL(0.200 ns) = 7.542 ns; Loc. = LC_X4_Y4_N9; Fanout = 1; COMB Node = 'encoder_1ch:inst|data_out[8]~23'
+    Info: 6: + IC(2.369 ns) + CELL(2.322 ns) = 12.233 ns; Loc. = PIN_86; Fanout = 0; PIN Node = 'DATA[8]'
+    Info: Total cell delay = 4.794 ns ( 39.19 % )
+    Info: Total interconnect delay = 7.439 ns ( 60.81 % )
+Info: th for register "74373b:inst12|13" (data pin = "DATA[1]", clock pin = "NADV") is 2.857 ns
+    Info: + Longest clock path from clock "NADV" to destination register is 7.174 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.132 ns) = 1.132 ns; Loc. = PIN_57; Fanout = 8; CLK Node = 'NADV'
+        Info: 2: + IC(5.302 ns) + CELL(0.740 ns) = 7.174 ns; Loc. = LC_X6_Y3_N6; Fanout = 18; REG Node = '74373b:inst12|13'
+        Info: Total cell delay = 1.872 ns ( 26.09 % )
+        Info: Total interconnect delay = 5.302 ns ( 73.91 % )
+    Info: + Micro hold delay of destination is 0.000 ns
+    Info: - Shortest pin to register delay is 4.317 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = PIN_72; Fanout = 1; PIN Node = 'DATA[1]'
+        Info: 2: + IC(0.000 ns) + CELL(1.132 ns) = 1.132 ns; Loc. = IOC_X8_Y4_N2; Fanout = 4; COMB Node = 'DATA~14'
+        Info: 3: + IC(2.674 ns) + CELL(0.511 ns) = 4.317 ns; Loc. = LC_X6_Y3_N6; Fanout = 18; REG Node = '74373b:inst12|13'
+        Info: Total cell delay = 1.643 ns ( 38.06 % )
+        Info: Total interconnect delay = 2.674 ns ( 61.94 % )
+Info: Quartus II Classic Timing Analyzer was successful. 0 errors, 10 warnings
+    Info: Peak virtual memory: 196 megabytes
+    Info: Processing ended: Sun Nov 29 21:52:17 2026
+    Info: Elapsed time: 00:00:00
+    Info: Total CPU time (on all processors): 00:00:01
+
+

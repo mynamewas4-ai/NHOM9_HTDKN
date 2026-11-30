@@ -1,0 +1,12 @@
+.\objects\motor.o: motor.c
+.\objects\motor.o: motor.h
+.\objects\motor.o: fsmc.h
+.\objects\motor.o: D:\software\installed\KEILC\keilc_core\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\motor.o: D:\software\installed\KEILC\keilc_core\ARM\ARMCC\Bin\..\include\stdbool.h
+.\objects\motor.o: stm32f4xx.h
+.\objects\motor.o: D:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include\core_cm4.h
+.\objects\motor.o: D:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include\cmsis_version.h
+.\objects\motor.o: D:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include\cmsis_compiler.h
+.\objects\motor.o: D:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include\cmsis_armcc.h
+.\objects\motor.o: D:\software\installed\KEILC\keilc_packs\ARM\CMSIS\5.6.0\CMSIS\Core\Include\mpu_armv7.h
+.\objects\motor.o: system_stm32f4xx.h
