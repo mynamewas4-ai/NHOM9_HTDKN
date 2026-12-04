@@ -1,4 +1,4 @@
-/**
+	/**
   ******************************************************************************
   * @file    USART/USART_HyperTerminal/system_stm32f4xx.c
   * @author  MCD Application Team
@@ -559,13 +559,34 @@ static void SetSysClock(void)
     RCC->CFGR |= RCC_CFGR_SW_PLL;
 
     /* Wait till the main PLL is used as system clock source */
-    while ((RCC->CFGR & (uint32_t)RCC_CFGR_SWS ) != RCC_CFGR_SWS_PLL);
+    while ((RCC->CFGR & (uint32_t)RCC_CFGR_SWS ) != RCC_CFGR_SWS_PLL)
     {
     }
   }
   else
-  { /* If HSE fails to start-up, the application will have wrong clock
-         configuration. User can add here some code to deal with this error */
+  {
+    /* HSE failed to start: fall back to internal 16 MHz HSI -> 168 MHz PLL so UART/TIM1 timing stays exact */
+    RCC->APB1ENR |= RCC_APB1ENR_PWREN;
+    PWR->CR |= PWR_CR_VOS;
+
+    RCC->CFGR |= RCC_CFGR_HPRE_DIV1;
+#if defined (STM32F40_41xxx) || defined (STM32F427_437xx) || defined (STM32F429_439xx)
+    RCC->CFGR |= RCC_CFGR_PPRE2_DIV2;
+    RCC->CFGR |= RCC_CFGR_PPRE1_DIV4;
+#endif
+    /* HSI = 16 MHz, PLLM = 16 -> 1 MHz VCO input, PLLN = 336, PLLP = 2 -> 168 MHz */
+    RCC->PLLCFGR = 16U | (PLL_N << 6) | (((PLL_P >> 1) - 1) << 16) |
+                   (RCC_PLLCFGR_PLLSRC_HSI) | (PLL_Q << 24);
+    RCC->CR |= RCC_CR_PLLON;
+    while ((RCC->CR & RCC_CR_PLLRDY) == 0)
+    {
+    }
+    FLASH->ACR = FLASH_ACR_PRFTEN | FLASH_ACR_ICEN | FLASH_ACR_DCEN | FLASH_ACR_LATENCY_5WS;
+    RCC->CFGR &= (uint32_t)((uint32_t)~(RCC_CFGR_SW));
+    RCC->CFGR |= RCC_CFGR_SW_PLL;
+    while ((RCC->CFGR & (uint32_t)RCC_CFGR_SWS) != RCC_CFGR_SWS_PLL)
+    {
+    }
   }
 
 }

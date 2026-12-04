@@ -72,7 +72,7 @@
 	}
 
 
-	void FSMC_Init()
+	void FSMC_Init(void)
 	{
 		// enable clock for fsmc
 		RCC->AHB3ENR |= (1U<<0U);
@@ -92,8 +92,6 @@
 		FSMC_BCR1 = 0;
 		FSMC_BCR1 |= (1U<<12U)|(1U<<6U)|(1U<<4U)|(2U<<2U)|(1U<<1U);
 		
-		// enable Bank1
-		FSMC_BCR1 |= (1U<<0U);
-	
-	}
-	
+	// enable Bank1
+	FSMC_BCR1 |= (1U<<0U);
+}

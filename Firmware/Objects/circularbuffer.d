@@ -1,4 +1,11 @@
 .\objects\circularbuffer.o: circularBuffer.c
 .\objects\circularbuffer.o: circularBuffer.h
-.\objects\circularbuffer.o: D:\software\installed\KEILC\keilc_core\ARM\ARMCC\Bin\..\include\stdint.h
-.\objects\circularbuffer.o: D:\software\installed\KEILC\keilc_core\ARM\ARMCC\Bin\..\include\stdbool.h
+.\objects\circularbuffer.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\circularbuffer.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdbool.h
+.\objects\circularbuffer.o: stm32f4xx.h
+.\objects\circularbuffer.o: C:\Keil_v5\ARM\PACK\ARM\CMSIS\5.3.0\CMSIS\Include\core_cm4.h
+.\objects\circularbuffer.o: C:\Keil_v5\ARM\PACK\ARM\CMSIS\5.3.0\CMSIS\Include\cmsis_version.h
+.\objects\circularbuffer.o: C:\Keil_v5\ARM\PACK\ARM\CMSIS\5.3.0\CMSIS\Include\cmsis_compiler.h
+.\objects\circularbuffer.o: C:\Keil_v5\ARM\PACK\ARM\CMSIS\5.3.0\CMSIS\Include\cmsis_armcc.h
+.\objects\circularbuffer.o: C:\Keil_v5\ARM\PACK\ARM\CMSIS\5.3.0\CMSIS\Include\mpu_armv7.h
+.\objects\circularbuffer.o: system_stm32f4xx.h

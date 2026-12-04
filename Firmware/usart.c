@@ -25,8 +25,12 @@ void USART_Init(void)
     // enable USART1 clock 
     RCC->APB2ENR |= (1<<4);
     // PA9 and PA10 alt func mode
-    GPIOA->MODER &= ~((3<<18)|(3<<20));
-    GPIOA->MODER |=  ((2<<18)|(2<<20));
+    GPIOA->MODER &= ~((3U<<18)|(3U<<20));
+    GPIOA->MODER |=  ((2U<<18)|(2U<<20));
+    // High speed and pull-up on PA9 (TX) / PA10 (RX) to prevent floating RX glitches
+    GPIOA->OSPEEDR |= ((3U<<18)|(3U<<20));
+    GPIOA->PUPDR &= ~((3U<<18)|(3U<<20));
+    GPIOA->PUPDR |=  ((1U<<18)|(1U<<20));
     // AF7 for both PA9 and 10
     GPIOA->AFR[1] &= ~((15<<4)|(15<<8));
     GPIOA->AFR[1] |=  ((7<<4)|(7U<<8));
@@ -47,14 +51,14 @@ void USART_Init(void)
 }
 
 // a read from SR and a write to DR clear TC flag
-void USART_SendBuffer(const uint8_t *data, uint8_t length)
+void USART_SendBuffer(const uint8_t *data, uint16_t length)
 {
-	for (int i=0;i<length;i++)
+	for (uint16_t i = 0U; i < length; i++)
 	{
-		while (!(USART1->SR & (1<<7))); // TXE flag
+		while (!(USART1->SR & (1U << 7))); // TXE flag
 		USART1->DR = data[i];
 	}
-	while(!(USART1->SR & (1<<6))); // TC flag
+	while (!(USART1->SR & (1U << 6))); // TC flag
 }
 
 // DMA funcs
@@ -83,11 +87,14 @@ void USART_DMA_RX_Init(CircularBuffer *pCBuffer)
 			DMA2_Stream2->CR |= (1<<10)|(1<<8); 
 			// active DMA
 			DMA2_Stream2->CR |= (1<<0);
-			// enable USART1 DMAR bit
-			USART1->CR3 |= (1<<6);        
+			// clear any stale RXNE/ORE/FE/NE/PE/IDLE before enabling DMA RX & Error IRQ
+			(void)USART1->SR;
+			(void)USART1->DR;
+			// enable USART1 DMAR (bit 6) and EIE error interrupt (bit 0)
+			USART1->CR3 |= (1U<<6)|(1U<<0);
 }
 
-void USART_DMA_TX_Init()
+void USART_DMA_TX_Init(void)
 {
 		 // enable clock for DMA
 		 RCC->AHB1ENR |= (1<<22);
@@ -108,65 +115,64 @@ void USART_DMA_TX_Init()
 		 NVIC_EnableIRQ(DMA2_Stream7_IRQn);
 }
 
-static bool USART_DMA_Receive()
+static bool USART_DMA_Receive(void)
 {
-	uint8_t static old_pos = 0;
-	uint8_t new_pos = RX_BUFFER_SIZE - DMA2_Stream2->NDTR;	
-	uint8_t length;
-	
+	static uint16_t old_pos = 0U;
+	uint16_t new_pos = (uint16_t)(RX_BUFFER_SIZE - DMA2_Stream2->NDTR);
+	uint16_t length;
+
 	if (new_pos == old_pos)
 		return false;
-	
-	else if (new_pos > old_pos)
+
+	if (new_pos > old_pos)
 	{
-		length = new_pos - old_pos;
+		length = (uint16_t)(new_pos - old_pos);
 		if (!bufferPushArray(pRxBuff, (rxBuffer + old_pos), length))
 		{
 			return false;
 		}
 	}
-	
 	else // RX_DMA_BUFFER has wrapped around
 	{
-		length = RX_BUFFER_SIZE - old_pos + new_pos;
+		length = (uint16_t)(RX_BUFFER_SIZE - old_pos + new_pos);
 		if (length > (CBUFFER_SIZE - pRxBuff->count))
 			return false;
-		
-			if (!bufferPushArray(pRxBuff, (rxBuffer + old_pos), RX_BUFFER_SIZE - old_pos))
-				return false;
-			if (new_pos > 0)
-			{
+
+		if (!bufferPushArray(pRxBuff, (rxBuffer + old_pos), (uint16_t)(RX_BUFFER_SIZE - old_pos)))
+			return false;
+		if (new_pos > 0U)
+		{
 			if (!bufferPushArray(pRxBuff, rxBuffer, new_pos))
 				return false;
-			}
+		}
 	}
 	old_pos = new_pos;
 	return true;
 }
 
-bool USART_DMA_Transmit(const uint8_t *pBuff, uint8_t length)
+bool USART_DMA_Transmit(const uint8_t *pBuff, uint16_t length)
 {
-	if (usart_tx_busy)
+	if (usart_tx_busy || !pBuff || length == 0U)
 		return false;
 	// disable USART DMA TX request (bit DMAT)
-	USART1->CR3 &= ~(1<<7);
+	USART1->CR3 &= ~(1U<<7);
 	// disable DMA 
-	DMA2_Stream7->CR &= ~(1<<0);
-	while (DMA2_Stream7->CR & (1<<0));
+	DMA2_Stream7->CR &= ~(1U<<0);
+	while (DMA2_Stream7->CR & (1U<<0));
 	// set memory address and NDTR
 	DMA2_Stream7->M0AR = (uint32_t)pBuff;
 	DMA2_Stream7->NDTR = length;
 	// clear flags
-	DMA2->HIFCR = (0x3F<<22);
-	usart_tx_busy = 1;
+	DMA2->HIFCR = (0x3DU<<22);
+	usart_tx_busy = true;
 	// enable DMA
-	DMA2_Stream7->CR |= (1<<0);
+	DMA2_Stream7->CR |= (1U<<0);
 	// enable USART DMA TX request
-	USART1->CR3 |= (1<<7);
+	USART1->CR3 |= (1U<<7);
 	return true;
 }
 
-bool USART_DMA_TX_IsBusy()
+bool USART_DMA_TX_IsBusy(void)
 {
 	return usart_tx_busy;
 }
@@ -174,21 +180,20 @@ bool USART_DMA_TX_IsBusy()
 
 /* Interrupt handlers */
 
-// IDLE flag is clear by a read to SR follow by a read to DR
-void USART1_IRQHandler()
+// IDLE and error flags (ORE/NE/FE/PE) are cleared by reading SR then DR
+void USART1_IRQHandler(void)
 {
-	if (USART1->SR & (1<<4))  // IDLE
+	uint32_t sr = USART1->SR;
+	if (sr & ((1U<<4) | (1U<<3) | (1U<<2) | (1U<<1) | (1U<<0)))  // IDLE or ORE/NE/FE/PE
 	{
 		volatile uint32_t dr = USART1->DR;
-    (void)dr;
+		(void)dr;
 		USART_DMA_Receive();
-		USART_DMA_Receive();
-//		USART_SendBuffer(&pRxBuff->buffer[pRxBuff->tail],pRxBuff->count);
 	}
 }
 
 
-void DMA2_Stream7_IRQHandler()
+void DMA2_Stream7_IRQHandler(void)
 {
 	uint32_t status = DMA2->HISR;
 	if (status & (1<<25))  // transfer error 
@@ -210,6 +215,8 @@ void DMA2_Stream7_IRQHandler()
 	}
 }
 #endif
+
+
 
 #if defined DISCOVERY
 // USART2 init and blocking funcs
@@ -282,7 +289,7 @@ void USART_DMA_RX_Init(CircularBuffer *pCBuffer)
 			USART2->CR3 |= (1<<6);        
 }
 
-void USART_DMA_TX_Init()
+void USART_DMA_TX_Init(void)
 {
 		 // enable clock for DMA1
 		 RCC->AHB1ENR |= (1<<21);
@@ -404,3 +411,4 @@ void DMA1_Stream6_IRQHandler()
 	}
 }
 #endif
+

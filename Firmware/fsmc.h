@@ -9,5 +9,6 @@
 #define getBank1Adress_16(ADDR) (BANK1_BASE_ADDR + 2U * (ADDR))
 #define getBank1Adress_32(ADDR) (BANK1_BASE_ADDR + 4U * (ADDR))
 
-void FSMC_Init();
+void FSMC_Init(void);
+
 #endif

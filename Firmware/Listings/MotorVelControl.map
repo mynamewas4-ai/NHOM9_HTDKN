@@ -6,40 +6,107 @@ Section Cross References
 
     system_stm32f4xx.o(i.SystemCoreClockUpdate) refers to system_stm32f4xx.o(.data) for SystemCoreClock
     system_stm32f4xx.o(i.SystemInit) refers to system_stm32f4xx.o(i.SetSysClock) for SetSysClock
-    startup_stm32f40_41xxx.o(STACK) refers (Special) to heapauxi.o(.text) for __use_two_region_memory
-    startup_stm32f40_41xxx.o(HEAP) refers (Special) to heapauxi.o(.text) for __use_two_region_memory
-    startup_stm32f40_41xxx.o(RESET) refers (Special) to heapauxi.o(.text) for __use_two_region_memory
     startup_stm32f40_41xxx.o(RESET) refers to startup_stm32f40_41xxx.o(STACK) for __initial_sp
     startup_stm32f40_41xxx.o(RESET) refers to startup_stm32f40_41xxx.o(.text) for Reset_Handler
+    startup_stm32f40_41xxx.o(RESET) refers to timer.o(i.TIM1_UP_TIM10_IRQHandler) for TIM1_UP_TIM10_IRQHandler
     startup_stm32f40_41xxx.o(RESET) refers to usart.o(i.USART1_IRQHandler) for USART1_IRQHandler
     startup_stm32f40_41xxx.o(RESET) refers to usart.o(i.DMA2_Stream7_IRQHandler) for DMA2_Stream7_IRQHandler
-    startup_stm32f40_41xxx.o(.text) refers (Special) to heapauxi.o(.text) for __use_two_region_memory
     startup_stm32f40_41xxx.o(.text) refers to system_stm32f4xx.o(i.SystemInit) for SystemInit
-    startup_stm32f40_41xxx.o(.text) refers to __main.o(!!!main) for __main
-    startup_stm32f40_41xxx.o(.text) refers to startup_stm32f40_41xxx.o(HEAP) for Heap_Mem
-    startup_stm32f40_41xxx.o(.text) refers to startup_stm32f40_41xxx.o(STACK) for Stack_Mem
-    main.o(i.main) refers to _printf_percent.o(.ARM.Collect$$_printf_percent$$00000000) for _printf_percent
-    main.o(i.main) refers to _printf_u.o(.ARM.Collect$$_printf_percent$$0000000A) for _printf_u
-    main.o(i.main) refers to _printf_dec.o(.text) for _printf_int_dec
+    startup_stm32f40_41xxx.o(.text) refers to entry.o(.ARM.Collect$$$$00000000) for __main
+    main.o(i.handle_command) refers to serial.o(i.SerialSendNak) for SerialSendNak
+    main.o(i.handle_command) refers to memcmp.o(.text) for memcmp
+    main.o(i.handle_command) refers to main.o(i.decode_kd_value) for decode_kd_value
+    main.o(i.handle_command) refers to motor.o(i.Motor_SetPID) for Motor_SetPID
+    main.o(i.handle_command) refers to serial.o(i.SerialSendAck) for SerialSendAck
+    main.o(i.handle_command) refers to motor.o(i.Motor_StartTuning) for Motor_StartTuning
+    main.o(i.handle_command) refers to motor.o(i.Motor_GetTuningSnapshot) for Motor_GetTuningSnapshot
+    main.o(i.handle_command) refers to serial.o(i.SerialSendGraphPoint) for SerialSendGraphPoint
+    main.o(i.handle_command) refers to motor.o(i.Motor_SetDirection) for Motor_SetDirection
+    main.o(i.handle_command) refers to motor.o(i.Motor_SetTargetVel) for Motor_SetTargetVel
+    main.o(i.handle_command) refers to motor.o(i.Motor_StartRun) for Motor_StartRun
+    main.o(i.handle_command) refers to motor.o(i.Motor_GetRunSnapshot) for Motor_GetRunSnapshot
+    main.o(i.handle_command) refers to serial.o(.data) for Option
+    main.o(i.handle_command) refers to main.o(.bss) for g_txSampleBuf
     main.o(i.main) refers to serial.o(i.SerialInit) for SerialInit
     main.o(i.main) refers to motor.o(i.MotorInit) for MotorInit
-    main.o(i.main) refers to usart.o(i.USART_SendBuffer) for USART_SendBuffer
-    main.o(i.main) refers to serial.o(i.SerialWrite) for SerialWrite
-    main.o(i.main) refers to __2snprintf.o(.text) for __2snprintf
+    main.o(i.main) refers to timer.o(i.TIMER1_Init) for TIMER1_Init
+    main.o(i.main) refers to serial.o(i.SerialSendAck) for SerialSendAck
+    main.o(i.main) refers to main.o(i.handle_command) for handle_command
+    main.o(i.main) refers to serial.o(i.SerialParse) for SerialParse
     main.o(i.main) refers to main.o(.bss) for CBuffer
+    main.o(i.main) refers to main.o(.constdata) for bootData
     serial.o(i.SerialInit) refers to circularbuffer.o(i.init_buffer) for init_buffer
     serial.o(i.SerialInit) refers to usart.o(i.USART_Init) for USART_Init
     serial.o(i.SerialInit) refers to usart.o(i.USART_DMA_RX_Init) for USART_DMA_RX_Init
     serial.o(i.SerialInit) refers to usart.o(i.USART_DMA_TX_Init) for USART_DMA_TX_Init
+    serial.o(i.SerialParse) refers to circularbuffer.o(i.bufferPeek) for bufferPeek
     serial.o(i.SerialParse) refers to circularbuffer.o(i.bufferPop) for bufferPop
     serial.o(i.SerialParse) refers to circularbuffer.o(i.bufferPeekArray) for bufferPeekArray
     serial.o(i.SerialParse) refers to circularbuffer.o(i.bufferPopArray) for bufferPopArray
     serial.o(i.SerialParse) refers to serial.o(.bss) for rxPacket
     serial.o(i.SerialParse) refers to serial.o(.data) for Command
-    serial.o(i.SerialWrite) refers to usart.o(i.USART_DMA_TX_IsBusy) for USART_DMA_TX_IsBusy
-    serial.o(i.SerialWrite) refers to usart.o(i.USART_DMA_Transmit) for USART_DMA_Transmit
-    serial.o(i.SerialWrite) refers to serial.o(.bss) for txPacket
+    serial.o(i.SerialSendAck) refers to serial.o(i.SerialWriteFrame) for SerialWriteFrame
+    serial.o(i.SerialSendGraphPoint) refers to serial.o(i.SerialWriteFrame) for SerialWriteFrame
+    serial.o(i.SerialSendGraphPoint) refers to usart.o(i.USART_DMA_TX_IsBusy) for USART_DMA_TX_IsBusy
+    serial.o(i.SerialSendNak) refers to serial.o(i.SerialWriteFrame) for SerialWriteFrame
+    serial.o(i.SerialWrite) refers to serial.o(i.SerialWriteFrame) for SerialWriteFrame
+    serial.o(i.SerialWriteFrame) refers to usart.o(i.USART_DMA_TX_IsBusy) for USART_DMA_TX_IsBusy
+    serial.o(i.SerialWriteFrame) refers to usart.o(i.USART_DMA_Transmit) for USART_DMA_Transmit
+    serial.o(i.SerialWriteFrame) refers to serial.o(.bss) for txPacket
     motor.o(i.MotorInit) refers to fsmc.o(i.FSMC_Init) for FSMC_Init
+    motor.o(i.MotorInit) refers to motor.o(i.Motor_ResetHardware) for Motor_ResetHardware
+    motor.o(i.MotorInit) refers to pid.o(i.PID_Init) for PID_Init
+    motor.o(i.MotorInit) refers to motor.o(i.motor_reset_vel_history) for motor_reset_vel_history
+    motor.o(i.MotorInit) refers to motor.o(.bss) for g_motors
+    motor.o(i.Motor_ControlTick10ms) refers to motor.o(i.motor_step_10ms) for motor_step_10ms
+    motor.o(i.Motor_ControlTick10ms) refers to motor.o(.bss) for g_motors
+    motor.o(i.Motor_GetRunSnapshot) refers to motor.o(i.motor_get_ctx) for motor_get_ctx
+    motor.o(i.Motor_GetRunSnapshot) refers to motor.o(i.motor_enter_critical) for motor_enter_critical
+    motor.o(i.Motor_GetRunSnapshot) refers to motor.o(i.motor_exit_critical) for motor_exit_critical
+    motor.o(i.Motor_GetRunSnapshot) refers to sqrtf.o(i.__hardfp_sqrtf) for __hardfp_sqrtf
+    motor.o(i.Motor_GetTuningSnapshot) refers to motor.o(i.motor_get_ctx) for motor_get_ctx
+    motor.o(i.Motor_GetTuningSnapshot) refers to motor.o(i.motor_enter_critical) for motor_enter_critical
+    motor.o(i.Motor_GetTuningSnapshot) refers to motor.o(i.motor_exit_critical) for motor_exit_critical
+    motor.o(i.Motor_ResetHardware) refers to motor.o(i.motor_write_pwm_hw) for motor_write_pwm_hw
+    motor.o(i.Motor_SetCommand) refers to motor.o(i.motor_write_pwm_hw) for motor_write_pwm_hw
+    motor.o(i.Motor_SetCommand) refers to motor.o(i.motor_get_ctx) for motor_get_ctx
+    motor.o(i.Motor_SetDirection) refers to motor.o(i.motor_get_ctx) for motor_get_ctx
+    motor.o(i.Motor_SetDirection) refers to motor.o(i.motor_enter_critical) for motor_enter_critical
+    motor.o(i.Motor_SetDirection) refers to motor.o(i.motor_exit_critical) for motor_exit_critical
+    motor.o(i.Motor_SetPID) refers to motor.o(i.motor_get_ctx) for motor_get_ctx
+    motor.o(i.Motor_SetPID) refers to motor.o(i.motor_enter_critical) for motor_enter_critical
+    motor.o(i.Motor_SetPID) refers to pid.o(i.PID_SetGains) for PID_SetGains
+    motor.o(i.Motor_SetPID) refers to motor.o(i.motor_exit_critical) for motor_exit_critical
+    motor.o(i.Motor_SetTargetVel) refers to motor.o(i.motor_get_ctx) for motor_get_ctx
+    motor.o(i.Motor_SetTargetVel) refers to motor.o(i.motor_enter_critical) for motor_enter_critical
+    motor.o(i.Motor_SetTargetVel) refers to pid.o(i.PID_Reset) for PID_Reset
+    motor.o(i.Motor_SetTargetVel) refers to motor.o(i.motor_write_pwm_hw) for motor_write_pwm_hw
+    motor.o(i.Motor_SetTargetVel) refers to motor.o(i.motor_exit_critical) for motor_exit_critical
+    motor.o(i.Motor_StartRun) refers to motor.o(i.motor_get_ctx) for motor_get_ctx
+    motor.o(i.Motor_StartRun) refers to motor.o(i.motor_enter_critical) for motor_enter_critical
+    motor.o(i.Motor_StartRun) refers to pid.o(i.PID_Reset) for PID_Reset
+    motor.o(i.Motor_StartRun) refers to motor.o(i.motor_reset_vel_history) for motor_reset_vel_history
+    motor.o(i.Motor_StartRun) refers to motor.o(i.motor_write_pwm_hw) for motor_write_pwm_hw
+    motor.o(i.Motor_StartRun) refers to motor.o(i.motor_exit_critical) for motor_exit_critical
+    motor.o(i.Motor_StartTuning) refers to motor.o(i.motor_get_ctx) for motor_get_ctx
+    motor.o(i.Motor_StartTuning) refers to motor.o(i.motor_enter_critical) for motor_enter_critical
+    motor.o(i.Motor_StartTuning) refers to pid.o(i.PID_Reset) for PID_Reset
+    motor.o(i.Motor_StartTuning) refers to motor.o(i.motor_reset_vel_history) for motor_reset_vel_history
+    motor.o(i.Motor_StartTuning) refers to motor.o(i.motor_exit_critical) for motor_exit_critical
+    motor.o(i.Motor_Stop) refers to motor.o(i.motor_get_ctx) for motor_get_ctx
+    motor.o(i.Motor_Stop) refers to motor.o(i.motor_enter_critical) for motor_enter_critical
+    motor.o(i.Motor_Stop) refers to pid.o(i.PID_Reset) for PID_Reset
+    motor.o(i.Motor_Stop) refers to motor.o(i.motor_write_pwm_hw) for motor_write_pwm_hw
+    motor.o(i.Motor_Stop) refers to motor.o(i.motor_exit_critical) for motor_exit_critical
+    motor.o(i.motor_get_ctx) refers to motor.o(.bss) for g_motors
+    motor.o(i.motor_reset_vel_history) refers to motor.o(i.motor_read_raw_encoder) for motor_read_raw_encoder
+    motor.o(i.motor_step_10ms) refers to motor.o(i.motor_update_velocity_rpm) for motor_update_velocity_rpm
+    motor.o(i.motor_step_10ms) refers to motor.o(i.motor_write_pwm_hw) for motor_write_pwm_hw
+    motor.o(i.motor_step_10ms) refers to pid.o(i.PID_Compute) for PID_Compute
+    motor.o(i.motor_step_10ms) refers to pid.o(i.PID_Reset) for PID_Reset
+    motor.o(i.motor_update_velocity_rpm) refers to motor.o(i.motor_read_raw_encoder) for motor_read_raw_encoder
+    pid.o(i.PID_Compute) refers to pid.o(i.pid_clamp) for pid_clamp
+    pid.o(i.PID_Init) refers to pid.o(i.PID_Reset) for PID_Reset
     usart.o(i.DMA2_Stream7_IRQHandler) refers to usart.o(.data) for usart_tx_busy
     usart.o(i.USART1_IRQHandler) refers to usart.o(i.USART_DMA_Receive) for USART_DMA_Receive
     usart.o(i.USART_DMA_RX_Init) refers to usart.o(.data) for pRxBuff
@@ -51,133 +118,55 @@ Section Cross References
     usart.o(i.USART_DMA_TX_IsBusy) refers to usart.o(.data) for usart_tx_busy
     usart.o(i.USART_DMA_Transmit) refers to usart.o(.data) for usart_tx_busy
     usart.o(i.USART_Init) refers to usart.o(i.__NVIC_EnableIRQ) for __NVIC_EnableIRQ
+    timer.o(i.TIM1_UP_TIM10_IRQHandler) refers to motor.o(i.Motor_ControlTick10ms) for Motor_ControlTick10ms
+    timer.o(i.TIM1_UP_TIM10_IRQHandler) refers to timer.o(.data) for g_sys_tick_ms
+    timer.o(i.Timer_GetTickMs) refers to timer.o(.data) for g_sys_tick_ms
     fsmc.o(i.FSMC_GPIO_Init) refers to fsmc.o(i.GPIO_AF12_Config) for GPIO_AF12_Config
     fsmc.o(i.FSMC_Init) refers to fsmc.o(i.FSMC_GPIO_Init) for FSMC_GPIO_Init
-    __2snprintf.o(.text) refers to _printf_char_common.o(.text) for _printf_char_common
-    __2snprintf.o(.text) refers to _sputc.o(.text) for _sputc
-    __2snprintf.o(.text) refers to _snputc.o(.text) for _snputc
-    noretval__2snprintf.o(.text) refers to _printf_char_common.o(.text) for _printf_char_common
-    noretval__2snprintf.o(.text) refers to _sputc.o(.text) for _sputc
-    noretval__2snprintf.o(.text) refers to _snputc.o(.text) for _snputc
-    __printf.o(.text) refers to _printf_percent.o(.ARM.Collect$$_printf_percent$$00000000) for _printf_percent
-    _printf_dec.o(.text) refers to _printf_intcommon.o(.text) for _printf_int_common
-    __printf_flags.o(.text) refers to _printf_percent.o(.ARM.Collect$$_printf_percent$$00000000) for _printf_percent
-    __printf_flags.o(.text) refers to __printf_flags.o(.constdata) for .constdata
-    __printf_ss.o(.text) refers to _printf_percent.o(.ARM.Collect$$_printf_percent$$00000000) for _printf_percent
-    __printf_flags_ss.o(.text) refers to _printf_percent.o(.ARM.Collect$$_printf_percent$$00000000) for _printf_percent
-    __printf_flags_ss.o(.text) refers to __printf_flags_ss.o(.constdata) for .constdata
-    __printf_wp.o(.text) refers to __printf_wp.o(i._is_digit) for _is_digit
-    __printf_wp.o(.text) refers to _printf_percent.o(.ARM.Collect$$_printf_percent$$00000000) for _printf_percent
-    __printf_flags_wp.o(.text) refers to __printf_wp.o(i._is_digit) for _is_digit
-    __printf_flags_wp.o(.text) refers to _printf_percent.o(.ARM.Collect$$_printf_percent$$00000000) for _printf_percent
-    __printf_flags_wp.o(.text) refers to __printf_flags_wp.o(.constdata) for .constdata
-    __printf_ss_wp.o(.text) refers to __printf_wp.o(i._is_digit) for _is_digit
-    __printf_ss_wp.o(.text) refers to _printf_percent.o(.ARM.Collect$$_printf_percent$$00000000) for _printf_percent
-    __printf_flags_ss_wp.o(.text) refers to __printf_wp.o(i._is_digit) for _is_digit
-    __printf_flags_ss_wp.o(.text) refers to _printf_percent.o(.ARM.Collect$$_printf_percent$$00000000) for _printf_percent
-    __printf_flags_ss_wp.o(.text) refers to __printf_flags_ss_wp.o(.constdata) for .constdata
-    _printf_u.o(.ARM.Collect$$_printf_percent$$0000000A) refers (Weak) to _printf_dec.o(.text) for _printf_int_dec
-    _printf_percent.o(.ARM.Collect$$_printf_percent$$00000000) refers (Special) to _printf_percent_end.o(.ARM.Collect$$_printf_percent$$00000017) for _printf_percent_end
-    __main.o(!!!main) refers to __rtentry.o(.ARM.Collect$$rtentry$$00000000) for __rt_entry
-    __rtentry.o(.ARM.Collect$$rtentry$$00000000) refers (Special) to __rtentry2.o(.ARM.Collect$$rtentry$$0000000A) for __rt_entry_li
-    __rtentry.o(.ARM.Collect$$rtentry$$00000000) refers (Special) to __rtentry2.o(.ARM.Collect$$rtentry$$0000000D) for __rt_entry_main
-    __rtentry.o(.ARM.Collect$$rtentry$$00000000) refers (Special) to __rtentry2.o(.ARM.Collect$$rtentry$$0000000C) for __rt_entry_postli_1
-    __rtentry.o(.ARM.Collect$$rtentry$$00000000) refers (Special) to __rtentry2.o(.ARM.Collect$$rtentry$$00000009) for __rt_entry_postsh_1
-    __rtentry.o(.ARM.Collect$$rtentry$$00000000) refers (Special) to __rtentry2.o(.ARM.Collect$$rtentry$$00000002) for __rt_entry_presh_1
-    __rtentry.o(.ARM.Collect$$rtentry$$00000000) refers (Special) to __rtentry4.o(.ARM.Collect$$rtentry$$00000004) for __rt_entry_sh
-    _printf_char_common.o(.text) refers to __printf.o(.text) for __printf
-    __rtentry2.o(.ARM.Collect$$rtentry$$00000008) refers to boardinit2.o(.text) for _platform_post_stackheap_init
-    __rtentry2.o(.ARM.Collect$$rtentry$$0000000A) refers to libinit.o(.ARM.Collect$$libinit$$00000000) for __rt_lib_init
-    __rtentry2.o(.ARM.Collect$$rtentry$$0000000B) refers to boardinit3.o(.text) for _platform_post_lib_init
-    __rtentry2.o(.ARM.Collect$$rtentry$$0000000D) refers to main.o(i.main) for main
-    __rtentry2.o(.ARM.Collect$$rtentry$$0000000D) refers to exit.o(.text) for exit
-    __rtentry2.o(.ARM.exidx) refers to __rtentry2.o(.ARM.Collect$$rtentry$$00000001) for .ARM.Collect$$rtentry$$00000001
-    __rtentry2.o(.ARM.exidx) refers to __rtentry2.o(.ARM.Collect$$rtentry$$00000008) for .ARM.Collect$$rtentry$$00000008
-    __rtentry2.o(.ARM.exidx) refers to __rtentry2.o(.ARM.Collect$$rtentry$$0000000A) for .ARM.Collect$$rtentry$$0000000A
-    __rtentry2.o(.ARM.exidx) refers to __rtentry2.o(.ARM.Collect$$rtentry$$0000000B) for .ARM.Collect$$rtentry$$0000000B
-    __rtentry2.o(.ARM.exidx) refers to __rtentry2.o(.ARM.Collect$$rtentry$$0000000D) for .ARM.Collect$$rtentry$$0000000D
-    __rtentry4.o(.ARM.Collect$$rtentry$$00000004) refers to sys_stackheap_outer.o(.text) for __user_setup_stackheap
-    __rtentry4.o(.ARM.exidx) refers to __rtentry4.o(.ARM.Collect$$rtentry$$00000004) for .ARM.Collect$$rtentry$$00000004
-    sys_stackheap_outer.o(.text) refers to libspace.o(.text) for __user_perproc_libspace
-    sys_stackheap_outer.o(.text) refers to startup_stm32f40_41xxx.o(.text) for __user_initial_stackheap
-    exit.o(.text) refers to rtexit.o(.ARM.Collect$$rtexit$$00000000) for __rt_exit
-    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$0000002E) for __rt_lib_init_alloca_1
-    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$0000002C) for __rt_lib_init_argv_1
-    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$0000001B) for __rt_lib_init_atexit_1
-    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000021) for __rt_lib_init_clock_1
-    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000032) for __rt_lib_init_cpp_1
-    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000030) for __rt_lib_init_exceptions_1
-    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000001) for __rt_lib_init_fp_1
-    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$0000001F) for __rt_lib_init_fp_trap_1
-    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000023) for __rt_lib_init_getenv_1
-    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$0000000A) for __rt_lib_init_heap_1
-    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000011) for __rt_lib_init_lc_collate_1
-    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000013) for __rt_lib_init_lc_ctype_1
-    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000015) for __rt_lib_init_lc_monetary_1
-    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000017) for __rt_lib_init_lc_numeric_1
-    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000019) for __rt_lib_init_lc_time_1
-    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000004) for __rt_lib_init_preinit_1
-    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$0000000E) for __rt_lib_init_rand_1
-    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000033) for __rt_lib_init_return
-    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$0000001D) for __rt_lib_init_signal_1
-    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000025) for __rt_lib_init_stdio_1
-    libinit.o(.ARM.Collect$$libinit$$00000000) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$0000000C) for __rt_lib_init_user_alloc_1
-    libspace.o(.text) refers to libspace.o(.bss) for __libspace_start
-    rtexit.o(.ARM.Collect$$rtexit$$00000000) refers (Special) to rtexit2.o(.ARM.Collect$$rtexit$$00000004) for __rt_exit_exit
-    rtexit.o(.ARM.Collect$$rtexit$$00000000) refers (Special) to rtexit2.o(.ARM.Collect$$rtexit$$00000003) for __rt_exit_ls
-    rtexit.o(.ARM.Collect$$rtexit$$00000000) refers (Special) to rtexit2.o(.ARM.Collect$$rtexit$$00000002) for __rt_exit_prels_1
-    rtexit.o(.ARM.exidx) refers (Special) to rtexit2.o(.ARM.Collect$$rtexit$$00000004) for __rt_exit_exit
-    rtexit.o(.ARM.exidx) refers (Special) to rtexit2.o(.ARM.Collect$$rtexit$$00000003) for __rt_exit_ls
-    rtexit.o(.ARM.exidx) refers (Special) to rtexit2.o(.ARM.Collect$$rtexit$$00000002) for __rt_exit_prels_1
-    rtexit.o(.ARM.exidx) refers to rtexit.o(.ARM.Collect$$rtexit$$00000000) for .ARM.Collect$$rtexit$$00000000
-    libinit2.o(.ARM.Collect$$libinit$$00000001) refers to fpinit.o(x$fpl$fpinit) for _fp_init
-    libinit2.o(.ARM.Collect$$libinit$$00000010) refers to libinit2.o(.ARM.Collect$$libinit$$0000000F) for .ARM.Collect$$libinit$$0000000F
-    libinit2.o(.ARM.Collect$$libinit$$00000012) refers to libinit2.o(.ARM.Collect$$libinit$$0000000F) for .ARM.Collect$$libinit$$0000000F
-    libinit2.o(.ARM.Collect$$libinit$$00000014) refers to libinit2.o(.ARM.Collect$$libinit$$0000000F) for .ARM.Collect$$libinit$$0000000F
-    libinit2.o(.ARM.Collect$$libinit$$00000016) refers to libinit2.o(.ARM.Collect$$libinit$$0000000F) for .ARM.Collect$$libinit$$0000000F
-    libinit2.o(.ARM.Collect$$libinit$$00000018) refers to libinit2.o(.ARM.Collect$$libinit$$0000000F) for .ARM.Collect$$libinit$$0000000F
-    libinit2.o(.ARM.Collect$$libinit$$00000026) refers to argv_veneer.o(.emb_text) for __ARM_argv_veneer
-    libinit2.o(.ARM.Collect$$libinit$$00000027) refers to argv_veneer.o(.emb_text) for __ARM_argv_veneer
-    rtexit2.o(.ARM.Collect$$rtexit$$00000003) refers to libshutdown.o(.ARM.Collect$$libshutdown$$00000000) for __rt_lib_shutdown
-    rtexit2.o(.ARM.Collect$$rtexit$$00000004) refers to sys_exit.o(.text) for _sys_exit
-    rtexit2.o(.ARM.exidx) refers to rtexit2.o(.ARM.Collect$$rtexit$$00000001) for .ARM.Collect$$rtexit$$00000001
-    rtexit2.o(.ARM.exidx) refers to rtexit2.o(.ARM.Collect$$rtexit$$00000003) for .ARM.Collect$$rtexit$$00000003
-    rtexit2.o(.ARM.exidx) refers to rtexit2.o(.ARM.Collect$$rtexit$$00000004) for .ARM.Collect$$rtexit$$00000004
-    argv_veneer.o(.emb_text) refers to no_argv.o(.text) for __ARM_get_argv
-    sys_exit.o(.text) refers (Special) to use_no_semi.o(.text) for __I$use$semihosting
-    sys_exit.o(.text) refers (Special) to indicate_semi.o(.text) for __semihosting_library_function
-    _get_argv_nomalloc.o(.text) refers (Special) to hrguard.o(.text) for __heap_region$guard
-    _get_argv_nomalloc.o(.text) refers to defsig_rtmem_outer.o(.text) for __rt_SIGRTMEM
-    _get_argv_nomalloc.o(.text) refers to sys_command.o(.text) for _sys_command_string
-    libshutdown.o(.ARM.Collect$$libshutdown$$00000000) refers (Special) to libshutdown2.o(.ARM.Collect$$libshutdown$$00000002) for __rt_lib_shutdown_cpp_1
-    libshutdown.o(.ARM.Collect$$libshutdown$$00000000) refers (Special) to libshutdown2.o(.ARM.Collect$$libshutdown$$00000007) for __rt_lib_shutdown_fp_trap_1
-    libshutdown.o(.ARM.Collect$$libshutdown$$00000000) refers (Special) to libshutdown2.o(.ARM.Collect$$libshutdown$$0000000F) for __rt_lib_shutdown_heap_1
-    libshutdown.o(.ARM.Collect$$libshutdown$$00000000) refers (Special) to libshutdown2.o(.ARM.Collect$$libshutdown$$00000010) for __rt_lib_shutdown_return
-    libshutdown.o(.ARM.Collect$$libshutdown$$00000000) refers (Special) to libshutdown2.o(.ARM.Collect$$libshutdown$$0000000A) for __rt_lib_shutdown_signal_1
-    libshutdown.o(.ARM.Collect$$libshutdown$$00000000) refers (Special) to libshutdown2.o(.ARM.Collect$$libshutdown$$00000004) for __rt_lib_shutdown_stdio_1
-    libshutdown.o(.ARM.Collect$$libshutdown$$00000000) refers (Special) to libshutdown2.o(.ARM.Collect$$libshutdown$$0000000C) for __rt_lib_shutdown_user_alloc_1
-    sys_command.o(.text) refers (Special) to use_no_semi.o(.text) for __I$use$semihosting
-    sys_command.o(.text) refers (Special) to indicate_semi.o(.text) for __semihosting_library_function
-    defsig_rtmem_outer.o(.text) refers to defsig_rtmem_inner.o(.text) for __rt_SIGRTMEM_inner
-    defsig_rtmem_outer.o(.text) refers to defsig_exit.o(.text) for __sig_exit
-    defsig_rtmem_formal.o(.text) refers to rt_raise.o(.text) for __rt_raise
-    rt_raise.o(.text) refers to __raise.o(.text) for __raise
-    rt_raise.o(.text) refers to sys_exit.o(.text) for _sys_exit
-    defsig_exit.o(.text) refers to sys_exit.o(.text) for _sys_exit
-    defsig_rtmem_inner.o(.text) refers to defsig_general.o(.text) for __default_signal_display
-    __raise.o(.text) refers to defsig.o(CL$$defsig) for __default_signal_handler
-    defsig_general.o(.text) refers to sys_wrch.o(.text) for _ttywrch
-    sys_wrch.o(.text) refers (Special) to use_no_semi.o(.text) for __I$use$semihosting
-    sys_wrch.o(.text) refers (Special) to indicate_semi.o(.text) for __semihosting_library_function
-    defsig.o(CL$$defsig) refers to defsig_rtmem_inner.o(.text) for __rt_SIGRTMEM_inner
-    defsig_abrt_inner.o(.text) refers to defsig_general.o(.text) for __default_signal_display
-    defsig_fpe_inner.o(.text) refers to defsig_general.o(.text) for __default_signal_display
-    defsig_rtred_inner.o(.text) refers to defsig_general.o(.text) for __default_signal_display
-    defsig_stak_inner.o(.text) refers to defsig_general.o(.text) for __default_signal_display
-    defsig_pvfn_inner.o(.text) refers to defsig_general.o(.text) for __default_signal_display
-    defsig_cppl_inner.o(.text) refers to defsig_general.o(.text) for __default_signal_display
-    defsig_segv_inner.o(.text) refers to defsig_general.o(.text) for __default_signal_display
-    defsig_other.o(.text) refers to defsig_general.o(.text) for __default_signal_display
+    circularbuffer.o(i.bufferPeek) refers to circularbuffer.o(i.cb_enter_critical) for cb_enter_critical
+    circularbuffer.o(i.bufferPeek) refers to circularbuffer.o(i.cb_exit_critical) for cb_exit_critical
+    circularbuffer.o(i.bufferPeekArray) refers to circularbuffer.o(i.cb_enter_critical) for cb_enter_critical
+    circularbuffer.o(i.bufferPeekArray) refers to circularbuffer.o(i.cb_exit_critical) for cb_exit_critical
+    circularbuffer.o(i.bufferPop) refers to circularbuffer.o(i.cb_enter_critical) for cb_enter_critical
+    circularbuffer.o(i.bufferPop) refers to circularbuffer.o(i.cb_exit_critical) for cb_exit_critical
+    circularbuffer.o(i.bufferPopArray) refers to circularbuffer.o(i.cb_enter_critical) for cb_enter_critical
+    circularbuffer.o(i.bufferPopArray) refers to circularbuffer.o(i.cb_exit_critical) for cb_exit_critical
+    circularbuffer.o(i.bufferPush) refers to circularbuffer.o(i.cb_enter_critical) for cb_enter_critical
+    circularbuffer.o(i.bufferPush) refers to circularbuffer.o(i.cb_exit_critical) for cb_exit_critical
+    circularbuffer.o(i.bufferPushArray) refers to circularbuffer.o(i.cb_enter_critical) for cb_enter_critical
+    circularbuffer.o(i.bufferPushArray) refers to circularbuffer.o(i.cb_exit_critical) for cb_exit_critical
+    circularbuffer.o(i.init_buffer) refers to circularbuffer.o(i.cb_enter_critical) for cb_enter_critical
+    circularbuffer.o(i.init_buffer) refers to circularbuffer.o(i.cb_exit_critical) for cb_exit_critical
+    sqrtf.o(i.__hardfp_sqrtf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    sqrtf.o(i.__hardfp_sqrtf) refers to errno.o(i.__set_errno) for __set_errno
+    sqrtf.o(i.__softfp_sqrtf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    sqrtf.o(i.__softfp_sqrtf) refers to errno.o(i.__set_errno) for __set_errno
+    sqrtf.o(i.sqrtf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    sqrtf.o(i.sqrtf) refers to errno.o(i.__set_errno) for __set_errno
+    sqrtf_x.o(i.____hardfp_sqrtf$lsc) refers (Special) to iusefp.o(.text) for __I$use$fp
+    sqrtf_x.o(i.____hardfp_sqrtf$lsc) refers to errno.o(i.__set_errno) for __set_errno
+    sqrtf_x.o(i.____softfp_sqrtf$lsc) refers (Special) to iusefp.o(.text) for __I$use$fp
+    sqrtf_x.o(i.____softfp_sqrtf$lsc) refers to errno.o(i.__set_errno) for __set_errno
+    sqrtf_x.o(i.__sqrtf$lsc) refers (Special) to iusefp.o(.text) for __I$use$fp
+    sqrtf_x.o(i.__sqrtf$lsc) refers to errno.o(i.__set_errno) for __set_errno
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry10a.o(.ARM.Collect$$$$0000000D) for __rt_final_cpp
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry11a.o(.ARM.Collect$$$$0000000F) for __rt_final_exit
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry7b.o(.ARM.Collect$$$$00000008) for _main_clock
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry8b.o(.ARM.Collect$$$$0000000A) for _main_cpp_init
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry9a.o(.ARM.Collect$$$$0000000B) for _main_init
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry5.o(.ARM.Collect$$$$00000004) for _main_scatterload
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry2.o(.ARM.Collect$$$$00000001) for _main_stk
+    entry2.o(.ARM.Collect$$$$00000001) refers to entry2.o(.ARM.Collect$$$$00002712) for __lit__00000000
+    entry2.o(.ARM.Collect$$$$00002712) refers to startup_stm32f40_41xxx.o(STACK) for __initial_sp
+    entry2.o(__vectab_stack_and_reset_area) refers to startup_stm32f40_41xxx.o(STACK) for __initial_sp
+    entry2.o(__vectab_stack_and_reset_area) refers to entry.o(.ARM.Collect$$$$00000000) for __main
+    entry5.o(.ARM.Collect$$$$00000004) refers to init.o(.text) for __scatterload
+    entry9a.o(.ARM.Collect$$$$0000000B) refers to main.o(i.main) for main
+    entry9b.o(.ARM.Collect$$$$0000000C) refers to main.o(i.main) for main
+    errno.o(i.__aeabi_errno_addr) refers to errno.o(.data) for .data
+    errno.o(i.__read_errno) refers to errno.o(.data) for .data
+    errno.o(i.__set_errno) refers to errno.o(.data) for .data
+    init.o(.text) refers to entry5.o(.ARM.Collect$$$$00000004) for __main_after_scatterload
 
 
 ==============================================================================
@@ -189,33 +178,34 @@ Removing Unused input sections from the image.
     Removing system_stm32f4xx.o(.rrx_text), (6 bytes).
     Removing system_stm32f4xx.o(i.SystemCoreClockUpdate), (192 bytes).
     Removing system_stm32f4xx.o(.data), (20 bytes).
+    Removing startup_stm32f40_41xxx.o(HEAP), (512 bytes).
     Removing main.o(.rev16_text), (4 bytes).
     Removing main.o(.revsh_text), (4 bytes).
     Removing main.o(.rrx_text), (6 bytes).
-    Removing main.o(.data), (1 bytes).
-    Removing serial.o(i.SerialParse), (188 bytes).
-    Removing serial.o(.data), (15 bytes).
+    Removing serial.o(i.SerialWrite), (22 bytes).
     Removing motor.o(.rev16_text), (4 bytes).
     Removing motor.o(.revsh_text), (4 bytes).
     Removing motor.o(.rrx_text), (6 bytes).
-    Removing motor.o(i.EncoderReset), (2 bytes).
-    Removing motor.o(i.PWMReset), (2 bytes).
+    Removing motor.o(i.Motor_SetCommand), (60 bytes).
+    Removing motor.o(i.Motor_Stop), (58 bytes).
     Removing usart.o(.rev16_text), (4 bytes).
     Removing usart.o(.revsh_text), (4 bytes).
     Removing usart.o(.rrx_text), (6 bytes).
+    Removing usart.o(i.USART_SendBuffer), (56 bytes).
     Removing timer.o(.rev16_text), (4 bytes).
     Removing timer.o(.revsh_text), (4 bytes).
     Removing timer.o(.rrx_text), (6 bytes).
+    Removing timer.o(i.Motor_ControlTick10ms), (2 bytes).
+    Removing timer.o(i.Timer_GetTickMs), (12 bytes).
     Removing fsmc.o(.rev16_text), (4 bytes).
     Removing fsmc.o(.revsh_text), (4 bytes).
     Removing fsmc.o(.rrx_text), (6 bytes).
-    Removing circularbuffer.o(i.bufferPeek), (24 bytes).
-    Removing circularbuffer.o(i.bufferPeekArray), (62 bytes).
-    Removing circularbuffer.o(i.bufferPop), (56 bytes).
-    Removing circularbuffer.o(i.bufferPopArray), (78 bytes).
-    Removing circularbuffer.o(i.bufferPush), (58 bytes).
+    Removing circularbuffer.o(.rev16_text), (4 bytes).
+    Removing circularbuffer.o(.revsh_text), (4 bytes).
+    Removing circularbuffer.o(.rrx_text), (6 bytes).
+    Removing circularbuffer.o(i.bufferPush), (78 bytes).
 
-30 unused section(s) (total 782 bytes) removed from the image.
+31 unused section(s) (total 1110 bytes) removed from the image.
 
 ==============================================================================
 
@@ -225,82 +215,36 @@ Image Symbol Table
 
     Symbol Name                              Value     Ov Type        Size  Object(Section)
 
-    ../clib/angel/boardlib.s                 0x00000000   Number         0  boardshut.o ABSOLUTE
-    ../clib/angel/boardlib.s                 0x00000000   Number         0  boardinit2.o ABSOLUTE
-    ../clib/angel/boardlib.s                 0x00000000   Number         0  boardinit3.o ABSOLUTE
-    ../clib/angel/boardlib.s                 0x00000000   Number         0  boardinit1.o ABSOLUTE
-    ../clib/angel/handlers.s                 0x00000000   Number         0  __scatter_zi.o ABSOLUTE
-    ../clib/angel/handlers.s                 0x00000000   Number         0  __scatter_copy.o ABSOLUTE
-    ../clib/angel/kernel.s                   0x00000000   Number         0  rtexit2.o ABSOLUTE
-    ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry.o ABSOLUTE
-    ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry4.o ABSOLUTE
-    ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry2.o ABSOLUTE
-    ../clib/angel/kernel.s                   0x00000000   Number         0  rtexit.o ABSOLUTE
-    ../clib/angel/rt.s                       0x00000000   Number         0  rt_raise.o ABSOLUTE
-    ../clib/angel/scatter.s                  0x00000000   Number         0  __scatter.o ABSOLUTE
-    ../clib/angel/startup.s                  0x00000000   Number         0  __main.o ABSOLUTE
-    ../clib/angel/sys.s                      0x00000000   Number         0  indicate_semi.o ABSOLUTE
-    ../clib/angel/sys.s                      0x00000000   Number         0  sys_stackheap_outer.o ABSOLUTE
-    ../clib/angel/sys.s                      0x00000000   Number         0  use_no_semi.o ABSOLUTE
-    ../clib/angel/sys.s                      0x00000000   Number         0  libspace.o ABSOLUTE
-    ../clib/angel/sysapp.c                   0x00000000   Number         0  sys_command.o ABSOLUTE
-    ../clib/angel/sysapp.c                   0x00000000   Number         0  sys_exit.o ABSOLUTE
-    ../clib/angel/sysapp.c                   0x00000000   Number         0  sys_wrch.o ABSOLUTE
-    ../clib/armsys.c                         0x00000000   Number         0  argv_veneer.o ABSOLUTE
-    ../clib/armsys.c                         0x00000000   Number         0  _get_argv_nomalloc.o ABSOLUTE
-    ../clib/armsys.c                         0x00000000   Number         0  argv_veneer.o ABSOLUTE
-    ../clib/armsys.c                         0x00000000   Number         0  no_argv.o ABSOLUTE
-    ../clib/heapalloc.c                      0x00000000   Number         0  hrguard.o ABSOLUTE
-    ../clib/heapaux.c                        0x00000000   Number         0  heapauxi.o ABSOLUTE
-    ../clib/libinit.s                        0x00000000   Number         0  libshutdown2.o ABSOLUTE
-    ../clib/libinit.s                        0x00000000   Number         0  libinit.o ABSOLUTE
-    ../clib/libinit.s                        0x00000000   Number         0  libshutdown.o ABSOLUTE
-    ../clib/libinit.s                        0x00000000   Number         0  libinit2.o ABSOLUTE
-    ../clib/misc.s                           0x00000000   Number         0  printf_stubs.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  __printf_flags_ss_wp.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  _sputc.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  __printf_wp.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  __printf_nopercent.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  __printf_ss_wp.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  __printf_flags_wp.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  __printf_flags_ss.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  __printf_ss.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  __printf_flags.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  _printf_dec.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  noretval__2snprintf.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  __2snprintf.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  __printf.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  _snputc.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  _printf_intcommon.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  _printf_char_common.o ABSOLUTE
-    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_percent.o ABSOLUTE
-    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_percent_end.o ABSOLUTE
-    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_u.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_rtred_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_outer.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_pvfn_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_formal.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_segv_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_other.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_cppl_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_abrt_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  __raise.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_fpe_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_general.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_stak_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_exit.o ABSOLUTE
-    ../clib/signal.s                         0x00000000   Number         0  defsig.o ABSOLUTE
-    ../clib/stdlib.c                         0x00000000   Number         0  exit.o ABSOLUTE
-    ../fplib/fpinit.s                        0x00000000   Number         0  fpinit.o ABSOLUTE
+    ../clib/microlib/errno.c                 0x00000000   Number         0  errno.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry2.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry5.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11a.o ABSOLUTE
+    ../clib/microlib/string/memcmp.c         0x00000000   Number         0  memcmp.o ABSOLUTE
+    ../clib/microlib/stubs.s                 0x00000000   Number         0  iusefp.o ABSOLUTE
+    ../mathlib/sqrtf.c                       0x00000000   Number         0  sqrtf_x.o ABSOLUTE
+    ../mathlib/sqrtf.c                       0x00000000   Number         0  sqrtf.o ABSOLUTE
+    circularBuffer.c                         0x00000000   Number         0  circularbuffer.o ABSOLUTE
     circularBuffer.c                         0x00000000   Number         0  circularbuffer.o ABSOLUTE
     dc.s                                     0x00000000   Number         0  dc.o ABSOLUTE
     fsmc.c                                   0x00000000   Number         0  fsmc.o ABSOLUTE
     fsmc.c                                   0x00000000   Number         0  fsmc.o ABSOLUTE
+    handlers.s                               0x00000000   Number         0  handlers.o ABSOLUTE
+    init.s                                   0x00000000   Number         0  init.o ABSOLUTE
     main.c                                   0x00000000   Number         0  main.o ABSOLUTE
     main.c                                   0x00000000   Number         0  main.o ABSOLUTE
     motor.c                                  0x00000000   Number         0  motor.o ABSOLUTE
     motor.c                                  0x00000000   Number         0  motor.o ABSOLUTE
+    pid.c                                    0x00000000   Number         0  pid.o ABSOLUTE
     serial.c                                 0x00000000   Number         0  serial.o ABSOLUTE
     startup_stm32f40_41xxx.s                 0x00000000   Number         0  startup_stm32f40_41xxx.o ABSOLUTE
     system_stm32f4xx.c                       0x00000000   Number         0  system_stm32f4xx.o ABSOLUTE
@@ -310,346 +254,290 @@ Image Symbol Table
     usart.c                                  0x00000000   Number         0  usart.o ABSOLUTE
     usart.c                                  0x00000000   Number         0  usart.o ABSOLUTE
     RESET                                    0x08000000   Section      392  startup_stm32f40_41xxx.o(RESET)
-    !!!main                                  0x08000188   Section        8  __main.o(!!!main)
-    !!!scatter                               0x08000190   Section       52  __scatter.o(!!!scatter)
-    !!handler_copy                           0x080001c4   Section       26  __scatter_copy.o(!!handler_copy)
-    !!handler_zi                             0x080001e0   Section       28  __scatter_zi.o(!!handler_zi)
-    .ARM.Collect$$_printf_percent$$00000000  0x080001fc   Section        0  _printf_percent.o(.ARM.Collect$$_printf_percent$$00000000)
-    .ARM.Collect$$_printf_percent$$0000000A  0x080001fc   Section        6  _printf_u.o(.ARM.Collect$$_printf_percent$$0000000A)
-    .ARM.Collect$$_printf_percent$$00000017  0x08000202   Section        4  _printf_percent_end.o(.ARM.Collect$$_printf_percent$$00000017)
-    .ARM.Collect$$libinit$$00000000          0x08000206   Section        2  libinit.o(.ARM.Collect$$libinit$$00000000)
-    .ARM.Collect$$libinit$$00000001          0x08000208   Section        4  libinit2.o(.ARM.Collect$$libinit$$00000001)
-    .ARM.Collect$$libinit$$00000004          0x0800020c   Section        0  libinit2.o(.ARM.Collect$$libinit$$00000004)
-    .ARM.Collect$$libinit$$0000000A          0x0800020c   Section        0  libinit2.o(.ARM.Collect$$libinit$$0000000A)
-    .ARM.Collect$$libinit$$0000000C          0x0800020c   Section        0  libinit2.o(.ARM.Collect$$libinit$$0000000C)
-    .ARM.Collect$$libinit$$0000000E          0x0800020c   Section        0  libinit2.o(.ARM.Collect$$libinit$$0000000E)
-    .ARM.Collect$$libinit$$00000011          0x0800020c   Section        0  libinit2.o(.ARM.Collect$$libinit$$00000011)
-    .ARM.Collect$$libinit$$00000013          0x0800020c   Section        0  libinit2.o(.ARM.Collect$$libinit$$00000013)
-    .ARM.Collect$$libinit$$00000015          0x0800020c   Section        0  libinit2.o(.ARM.Collect$$libinit$$00000015)
-    .ARM.Collect$$libinit$$00000017          0x0800020c   Section        0  libinit2.o(.ARM.Collect$$libinit$$00000017)
-    .ARM.Collect$$libinit$$00000019          0x0800020c   Section        0  libinit2.o(.ARM.Collect$$libinit$$00000019)
-    .ARM.Collect$$libinit$$0000001B          0x0800020c   Section        0  libinit2.o(.ARM.Collect$$libinit$$0000001B)
-    .ARM.Collect$$libinit$$0000001D          0x0800020c   Section        0  libinit2.o(.ARM.Collect$$libinit$$0000001D)
-    .ARM.Collect$$libinit$$0000001F          0x0800020c   Section        0  libinit2.o(.ARM.Collect$$libinit$$0000001F)
-    .ARM.Collect$$libinit$$00000021          0x0800020c   Section        0  libinit2.o(.ARM.Collect$$libinit$$00000021)
-    .ARM.Collect$$libinit$$00000023          0x0800020c   Section        0  libinit2.o(.ARM.Collect$$libinit$$00000023)
-    .ARM.Collect$$libinit$$00000025          0x0800020c   Section        0  libinit2.o(.ARM.Collect$$libinit$$00000025)
-    .ARM.Collect$$libinit$$0000002C          0x0800020c   Section        0  libinit2.o(.ARM.Collect$$libinit$$0000002C)
-    .ARM.Collect$$libinit$$0000002E          0x0800020c   Section        0  libinit2.o(.ARM.Collect$$libinit$$0000002E)
-    .ARM.Collect$$libinit$$00000030          0x0800020c   Section        0  libinit2.o(.ARM.Collect$$libinit$$00000030)
-    .ARM.Collect$$libinit$$00000032          0x0800020c   Section        0  libinit2.o(.ARM.Collect$$libinit$$00000032)
-    .ARM.Collect$$libinit$$00000033          0x0800020c   Section        2  libinit2.o(.ARM.Collect$$libinit$$00000033)
-    .ARM.Collect$$libshutdown$$00000000      0x0800020e   Section        2  libshutdown.o(.ARM.Collect$$libshutdown$$00000000)
-    .ARM.Collect$$libshutdown$$00000002      0x08000210   Section        0  libshutdown2.o(.ARM.Collect$$libshutdown$$00000002)
-    .ARM.Collect$$libshutdown$$00000004      0x08000210   Section        0  libshutdown2.o(.ARM.Collect$$libshutdown$$00000004)
-    .ARM.Collect$$libshutdown$$00000007      0x08000210   Section        0  libshutdown2.o(.ARM.Collect$$libshutdown$$00000007)
-    .ARM.Collect$$libshutdown$$0000000A      0x08000210   Section        0  libshutdown2.o(.ARM.Collect$$libshutdown$$0000000A)
-    .ARM.Collect$$libshutdown$$0000000C      0x08000210   Section        0  libshutdown2.o(.ARM.Collect$$libshutdown$$0000000C)
-    .ARM.Collect$$libshutdown$$0000000F      0x08000210   Section        0  libshutdown2.o(.ARM.Collect$$libshutdown$$0000000F)
-    .ARM.Collect$$libshutdown$$00000010      0x08000210   Section        2  libshutdown2.o(.ARM.Collect$$libshutdown$$00000010)
-    .ARM.Collect$$rtentry$$00000000          0x08000212   Section        0  __rtentry.o(.ARM.Collect$$rtentry$$00000000)
-    .ARM.Collect$$rtentry$$00000002          0x08000212   Section        0  __rtentry2.o(.ARM.Collect$$rtentry$$00000002)
-    .ARM.Collect$$rtentry$$00000004          0x08000212   Section        6  __rtentry4.o(.ARM.Collect$$rtentry$$00000004)
-    .ARM.Collect$$rtentry$$00000009          0x08000218   Section        0  __rtentry2.o(.ARM.Collect$$rtentry$$00000009)
-    .ARM.Collect$$rtentry$$0000000A          0x08000218   Section        4  __rtentry2.o(.ARM.Collect$$rtentry$$0000000A)
-    .ARM.Collect$$rtentry$$0000000C          0x0800021c   Section        0  __rtentry2.o(.ARM.Collect$$rtentry$$0000000C)
-    .ARM.Collect$$rtentry$$0000000D          0x0800021c   Section        8  __rtentry2.o(.ARM.Collect$$rtentry$$0000000D)
-    .ARM.Collect$$rtexit$$00000000           0x08000224   Section        2  rtexit.o(.ARM.Collect$$rtexit$$00000000)
-    .ARM.Collect$$rtexit$$00000002           0x08000226   Section        0  rtexit2.o(.ARM.Collect$$rtexit$$00000002)
-    .ARM.Collect$$rtexit$$00000003           0x08000226   Section        4  rtexit2.o(.ARM.Collect$$rtexit$$00000003)
-    .ARM.Collect$$rtexit$$00000004           0x0800022a   Section        6  rtexit2.o(.ARM.Collect$$rtexit$$00000004)
-    .text                                    0x08000230   Section       64  startup_stm32f40_41xxx.o(.text)
-    $v0                                      0x08000230   Number         0  startup_stm32f40_41xxx.o(.text)
-    .text                                    0x08000270   Section        0  __2snprintf.o(.text)
-    .text                                    0x080002a8   Section        0  __printf.o(.text)
-    .text                                    0x08000310   Section        0  _printf_dec.o(.text)
-    .text                                    0x08000388   Section        0  heapauxi.o(.text)
-    .text                                    0x0800038e   Section        0  _printf_intcommon.o(.text)
-    .text                                    0x08000440   Section        0  _printf_char_common.o(.text)
-    _printf_input_char                       0x08000441   Thumb Code    10  _printf_char_common.o(.text)
-    .text                                    0x08000470   Section        0  _sputc.o(.text)
-    .text                                    0x0800047a   Section        0  _snputc.o(.text)
-    .text                                    0x0800048a   Section       74  sys_stackheap_outer.o(.text)
-    .text                                    0x080004d4   Section        0  exit.o(.text)
-    .text                                    0x080004e8   Section        8  libspace.o(.text)
-    .text                                    0x080004f0   Section        0  sys_exit.o(.text)
-    .text                                    0x080004fc   Section        2  use_no_semi.o(.text)
-    .text                                    0x080004fe   Section        0  indicate_semi.o(.text)
-    i.DMA2_Stream7_IRQHandler                0x08000500   Section        0  usart.o(i.DMA2_Stream7_IRQHandler)
-    i.FSMC_GPIO_Init                         0x08000578   Section        0  fsmc.o(i.FSMC_GPIO_Init)
-    FSMC_GPIO_Init                           0x08000579   Thumb Code   176  fsmc.o(i.FSMC_GPIO_Init)
-    i.FSMC_Init                              0x08000638   Section        0  fsmc.o(i.FSMC_Init)
-    i.GPIO_AF12_Config                       0x08000690   Section        0  fsmc.o(i.GPIO_AF12_Config)
-    GPIO_AF12_Config                         0x08000691   Thumb Code   126  fsmc.o(i.GPIO_AF12_Config)
-    i.MotorInit                              0x08000710   Section        0  motor.o(i.MotorInit)
-    i.SerialInit                             0x0800075c   Section        0  serial.o(i.SerialInit)
-    i.SerialWrite                            0x08000778   Section        0  serial.o(i.SerialWrite)
-    i.SetSysClock                            0x080007c4   Section        0  system_stm32f4xx.o(i.SetSysClock)
-    SetSysClock                              0x080007c5   Thumb Code   220  system_stm32f4xx.o(i.SetSysClock)
-    i.SystemInit                             0x080008b0   Section        0  system_stm32f4xx.o(i.SystemInit)
-    i.USART1_IRQHandler                      0x08000918   Section        0  usart.o(i.USART1_IRQHandler)
-    i.USART_DMA_RX_Init                      0x0800093c   Section        0  usart.o(i.USART_DMA_RX_Init)
-    i.USART_DMA_Receive                      0x080009d0   Section        0  usart.o(i.USART_DMA_Receive)
-    USART_DMA_Receive                        0x080009d1   Thumb Code   158  usart.o(i.USART_DMA_Receive)
-    i.USART_DMA_TX_Init                      0x08000a80   Section        0  usart.o(i.USART_DMA_TX_Init)
-    i.USART_DMA_TX_IsBusy                    0x08000aec   Section        0  usart.o(i.USART_DMA_TX_IsBusy)
-    i.USART_DMA_Transmit                     0x08000af8   Section        0  usart.o(i.USART_DMA_Transmit)
-    i.USART_Init                             0x08000b70   Section        0  usart.o(i.USART_Init)
-    i.USART_SendBuffer                       0x08000c0c   Section        0  usart.o(i.USART_SendBuffer)
-    i.__NVIC_EnableIRQ                       0x08000c44   Section        0  usart.o(i.__NVIC_EnableIRQ)
-    __NVIC_EnableIRQ                         0x08000c45   Thumb Code    34  usart.o(i.__NVIC_EnableIRQ)
-    i.bufferPushArray                        0x08000c66   Section        0  circularbuffer.o(i.bufferPushArray)
-    i.init_buffer                            0x08000cbc   Section        0  circularbuffer.o(i.init_buffer)
-    i.main                                   0x08000ccc   Section        0  main.o(i.main)
-    x$fpl$fpinit                             0x08000d84   Section       10  fpinit.o(x$fpl$fpinit)
-    $v0                                      0x08000d84   Number         0  fpinit.o(x$fpl$fpinit)
-    .data                                    0x20000000   Section        9  usart.o(.data)
-    usart_tx_busy                            0x20000000   Data           1  usart.o(.data)
-    pRxBuff                                  0x20000004   Data           4  usart.o(.data)
-    old_pos                                  0x20000008   Data           1  usart.o(.data)
-    .bss                                     0x2000000c   Section     1027  main.o(.bss)
-    .bss                                     0x2000040f   Section       36  serial.o(.bss)
-    txPacket                                 0x2000040f   Data          18  serial.o(.bss)
-    .bss                                     0x20000433   Section      128  usart.o(.bss)
-    rxBuffer                                 0x20000433   Data         128  usart.o(.bss)
-    .bss                                     0x200004b4   Section       96  libspace.o(.bss)
-    HEAP                                     0x20000518   Section      512  startup_stm32f40_41xxx.o(HEAP)
-    Heap_Mem                                 0x20000518   Data         512  startup_stm32f40_41xxx.o(HEAP)
-    STACK                                    0x20000718   Section     1024  startup_stm32f40_41xxx.o(STACK)
-    Stack_Mem                                0x20000718   Data        1024  startup_stm32f40_41xxx.o(STACK)
-    __initial_sp                             0x20000b18   Data           0  startup_stm32f40_41xxx.o(STACK)
+    .ARM.Collect$$$$00000000                 0x08000188   Section        0  entry.o(.ARM.Collect$$$$00000000)
+    .ARM.Collect$$$$00000001                 0x08000188   Section        4  entry2.o(.ARM.Collect$$$$00000001)
+    .ARM.Collect$$$$00000004                 0x0800018c   Section        4  entry5.o(.ARM.Collect$$$$00000004)
+    .ARM.Collect$$$$00000008                 0x08000190   Section        0  entry7b.o(.ARM.Collect$$$$00000008)
+    .ARM.Collect$$$$0000000A                 0x08000190   Section        0  entry8b.o(.ARM.Collect$$$$0000000A)
+    .ARM.Collect$$$$0000000B                 0x08000190   Section        8  entry9a.o(.ARM.Collect$$$$0000000B)
+    .ARM.Collect$$$$0000000D                 0x08000198   Section        0  entry10a.o(.ARM.Collect$$$$0000000D)
+    .ARM.Collect$$$$0000000F                 0x08000198   Section        0  entry11a.o(.ARM.Collect$$$$0000000F)
+    .ARM.Collect$$$$00002712                 0x08000198   Section        4  entry2.o(.ARM.Collect$$$$00002712)
+    __lit__00000000                          0x08000198   Data           4  entry2.o(.ARM.Collect$$$$00002712)
+    .text                                    0x0800019c   Section       36  startup_stm32f40_41xxx.o(.text)
+    $v0                                      0x0800019c   Number         0  startup_stm32f40_41xxx.o(.text)
+    .text                                    0x080001c0   Section        0  memcmp.o(.text)
+    .text                                    0x080001da   Section        0  iusefp.o(.text)
+    .text                                    0x080001dc   Section       36  init.o(.text)
+    i.DMA2_Stream7_IRQHandler                0x08000200   Section        0  usart.o(i.DMA2_Stream7_IRQHandler)
+    i.FSMC_GPIO_Init                         0x08000278   Section        0  fsmc.o(i.FSMC_GPIO_Init)
+    FSMC_GPIO_Init                           0x08000279   Thumb Code   176  fsmc.o(i.FSMC_GPIO_Init)
+    i.FSMC_Init                              0x08000338   Section        0  fsmc.o(i.FSMC_Init)
+    i.GPIO_AF12_Config                       0x08000390   Section        0  fsmc.o(i.GPIO_AF12_Config)
+    GPIO_AF12_Config                         0x08000391   Thumb Code   126  fsmc.o(i.GPIO_AF12_Config)
+    i.MotorInit                              0x08000410   Section        0  motor.o(i.MotorInit)
+    i.Motor_ControlTick10ms                  0x08000574   Section        0  motor.o(i.Motor_ControlTick10ms)
+    i.Motor_GetRunSnapshot                   0x08000590   Section        0  motor.o(i.Motor_GetRunSnapshot)
+    i.Motor_GetTuningSnapshot                0x08000660   Section        0  motor.o(i.Motor_GetTuningSnapshot)
+    i.Motor_ResetHardware                    0x080006b0   Section        0  motor.o(i.Motor_ResetHardware)
+    i.Motor_SetDirection                     0x08000708   Section        0  motor.o(i.Motor_SetDirection)
+    i.Motor_SetPID                           0x0800073a   Section        0  motor.o(i.Motor_SetPID)
+    i.Motor_SetTargetVel                     0x08000780   Section        0  motor.o(i.Motor_SetTargetVel)
+    i.Motor_StartRun                         0x080007cc   Section        0  motor.o(i.Motor_StartRun)
+    i.Motor_StartTuning                      0x0800083c   Section        0  motor.o(i.Motor_StartTuning)
+    i.PID_Compute                            0x08000894   Section        0  pid.o(i.PID_Compute)
+    i.PID_Init                               0x080009e4   Section        0  pid.o(i.PID_Init)
+    i.PID_Reset                              0x08000a1c   Section        0  pid.o(i.PID_Reset)
+    i.PID_SetGains                           0x08000a48   Section        0  pid.o(i.PID_SetGains)
+    i.SerialInit                             0x08000a5c   Section        0  serial.o(i.SerialInit)
+    i.SerialParse                            0x08000a78   Section        0  serial.o(i.SerialParse)
+    i.SerialSendAck                          0x08000b4c   Section        0  serial.o(i.SerialSendAck)
+    i.SerialSendGraphPoint                   0x08000b64   Section        0  serial.o(i.SerialSendGraphPoint)
+    i.SerialSendNak                          0x08000c00   Section        0  serial.o(i.SerialSendNak)
+    i.SerialWriteFrame                       0x08000c1c   Section        0  serial.o(i.SerialWriteFrame)
+    i.SetSysClock                            0x08000c8c   Section        0  system_stm32f4xx.o(i.SetSysClock)
+    SetSysClock                              0x08000c8d   Thumb Code   364  system_stm32f4xx.o(i.SetSysClock)
+    i.SystemInit                             0x08000e0c   Section        0  system_stm32f4xx.o(i.SystemInit)
+    i.TIM1_UP_TIM10_IRQHandler               0x08000e74   Section        0  timer.o(i.TIM1_UP_TIM10_IRQHandler)
+    i.TIMER1_Init                            0x08000ea0   Section        0  timer.o(i.TIMER1_Init)
+    i.USART1_IRQHandler                      0x08000f3c   Section        0  usart.o(i.USART1_IRQHandler)
+    i.USART_DMA_RX_Init                      0x08000f5c   Section        0  usart.o(i.USART_DMA_RX_Init)
+    i.USART_DMA_Receive                      0x08000ffc   Section        0  usart.o(i.USART_DMA_Receive)
+    USART_DMA_Receive                        0x08000ffd   Thumb Code   156  usart.o(i.USART_DMA_Receive)
+    i.USART_DMA_TX_Init                      0x080010a8   Section        0  usart.o(i.USART_DMA_TX_Init)
+    i.USART_DMA_TX_IsBusy                    0x08001114   Section        0  usart.o(i.USART_DMA_TX_IsBusy)
+    i.USART_DMA_Transmit                     0x08001120   Section        0  usart.o(i.USART_DMA_Transmit)
+    i.USART_Init                             0x0800119c   Section        0  usart.o(i.USART_Init)
+    i.__NVIC_EnableIRQ                       0x08001254   Section        0  usart.o(i.__NVIC_EnableIRQ)
+    __NVIC_EnableIRQ                         0x08001255   Thumb Code    26  usart.o(i.__NVIC_EnableIRQ)
+    i.__hardfp_sqrtf                         0x0800126e   Section        0  sqrtf.o(i.__hardfp_sqrtf)
+    i.__scatterload_copy                     0x080012a8   Section       14  handlers.o(i.__scatterload_copy)
+    i.__scatterload_null                     0x080012b6   Section        2  handlers.o(i.__scatterload_null)
+    i.__scatterload_zeroinit                 0x080012b8   Section       14  handlers.o(i.__scatterload_zeroinit)
+    i.__set_errno                            0x080012c8   Section        0  errno.o(i.__set_errno)
+    i.bufferPeek                             0x080012d4   Section        0  circularbuffer.o(i.bufferPeek)
+    i.bufferPeekArray                        0x0800130a   Section        0  circularbuffer.o(i.bufferPeekArray)
+    i.bufferPop                              0x08001360   Section        0  circularbuffer.o(i.bufferPop)
+    i.bufferPopArray                         0x080013ae   Section        0  circularbuffer.o(i.bufferPopArray)
+    i.bufferPushArray                        0x08001416   Section        0  circularbuffer.o(i.bufferPushArray)
+    i.cb_enter_critical                      0x08001486   Section        0  circularbuffer.o(i.cb_enter_critical)
+    cb_enter_critical                        0x08001487   Thumb Code    12  circularbuffer.o(i.cb_enter_critical)
+    i.cb_exit_critical                       0x08001492   Section        0  circularbuffer.o(i.cb_exit_critical)
+    cb_exit_critical                         0x08001493   Thumb Code    10  circularbuffer.o(i.cb_exit_critical)
+    i.decode_kd_value                        0x0800149c   Section        0  main.o(i.decode_kd_value)
+    decode_kd_value                          0x0800149d   Thumb Code    72  main.o(i.decode_kd_value)
+    i.handle_command                         0x080014e4   Section        0  main.o(i.handle_command)
+    handle_command                           0x080014e5   Thumb Code   480  main.o(i.handle_command)
+    i.init_buffer                            0x08001704   Section        0  circularbuffer.o(i.init_buffer)
+    i.main                                   0x0800172c   Section        0  main.o(i.main)
+    i.motor_enter_critical                   0x08001768   Section        0  motor.o(i.motor_enter_critical)
+    motor_enter_critical                     0x08001769   Thumb Code    12  motor.o(i.motor_enter_critical)
+    i.motor_exit_critical                    0x08001774   Section        0  motor.o(i.motor_exit_critical)
+    motor_exit_critical                      0x08001775   Thumb Code    10  motor.o(i.motor_exit_critical)
+    i.motor_get_ctx                          0x08001780   Section        0  motor.o(i.motor_get_ctx)
+    motor_get_ctx                            0x08001781   Thumb Code    22  motor.o(i.motor_get_ctx)
+    i.motor_read_raw_encoder                 0x080017a0   Section        0  motor.o(i.motor_read_raw_encoder)
+    motor_read_raw_encoder                   0x080017a1   Thumb Code    22  motor.o(i.motor_read_raw_encoder)
+    i.motor_reset_vel_history                0x080017b8   Section        0  motor.o(i.motor_reset_vel_history)
+    motor_reset_vel_history                  0x080017b9   Thumb Code    56  motor.o(i.motor_reset_vel_history)
+    i.motor_step_10ms                        0x080017f4   Section        0  motor.o(i.motor_step_10ms)
+    motor_step_10ms                          0x080017f5   Thumb Code   390  motor.o(i.motor_step_10ms)
+    i.motor_update_velocity_rpm              0x08001980   Section        0  motor.o(i.motor_update_velocity_rpm)
+    motor_update_velocity_rpm                0x08001981   Thumb Code   304  motor.o(i.motor_update_velocity_rpm)
+    i.motor_write_pwm_hw                     0x08001ac4   Section        0  motor.o(i.motor_write_pwm_hw)
+    motor_write_pwm_hw                       0x08001ac5   Thumb Code    52  motor.o(i.motor_write_pwm_hw)
+    i.pid_clamp                              0x08001af8   Section        0  pid.o(i.pid_clamp)
+    pid_clamp                                0x08001af9   Thumb Code    42  pid.o(i.pid_clamp)
+    .constdata                               0x08001b22   Section       15  main.o(.constdata)
+    bootCmd                                  0x08001b22   Data           4  main.o(.constdata)
+    bootOpt                                  0x08001b26   Data           3  main.o(.constdata)
+    bootData                                 0x08001b29   Data           8  main.o(.constdata)
+    .data                                    0x20000000   Section       15  serial.o(.data)
+    .data                                    0x20000010   Section       10  usart.o(.data)
+    usart_tx_busy                            0x20000010   Data           1  usart.o(.data)
+    pRxBuff                                  0x20000014   Data           4  usart.o(.data)
+    old_pos                                  0x20000018   Data           2  usart.o(.data)
+    .data                                    0x2000001c   Section        4  timer.o(.data)
+    g_sys_tick_ms                            0x2000001c   Data           4  timer.o(.data)
+    .data                                    0x20000020   Section        4  errno.o(.data)
+    _errno                                   0x20000020   Data           4  errno.o(.data)
+    .bss                                     0x20000024   Section     1430  main.o(.bss)
+    CBuffer                                  0x20000024   Data        1030  main.o(.bss)
+    g_txSampleBuf                            0x2000042a   Data         400  main.o(.bss)
+    .bss                                     0x200005ba   Section       36  serial.o(.bss)
+    txPacket                                 0x200005ba   Data          18  serial.o(.bss)
+    rxPacket                                 0x200005cc   Data          18  serial.o(.bss)
+    .bss                                     0x200005e0   Section     1432  motor.o(.bss)
+    g_motors                                 0x200005e0   Data        1432  motor.o(.bss)
+    .bss                                     0x20000b78   Section      128  usart.o(.bss)
+    rxBuffer                                 0x20000b78   Data         128  usart.o(.bss)
+    STACK                                    0x20000bf8   Section     1024  startup_stm32f40_41xxx.o(STACK)
 
     Global Symbols
 
     Symbol Name                              Value     Ov Type        Size  Object(Section)
 
-    BuildAttributes$$THM_ISAv4$E$P$D$K$B$S$7EM$VFPi3$EXTD16$VFPS$VFMA$PE$A:L22UL41UL21$X:L11$S22US41US21$IEEE1$IW$USESV6$~STKCKD$USESV7$~SHL$OSPACE$ROPI$EBA8$UX$STANDARDLIB$REQ8$PRES8$EABIv2 0x00000000   Number         0  anon$$obj.o ABSOLUTE
+    BuildAttributes$$THM_ISAv4$E$P$D$K$B$S$7EM$VFPi3$EXTD16$VFPS$VFMA$PE$A:L22UL41UL21$X:L11$S22US41US21$IEEE1$IW$USESV6$~STKCKD$USESV7$~SHL$OTIME$ROPI$IEEEJ$EBA8$MICROLIB$REQ8$PRES8$EABIv2 0x00000000   Number         0  anon$$obj.o ABSOLUTE
     __ARM_use_no_argv                        0x00000000   Number         0  main.o ABSOLUTE
-    _printf_flags                            0x00000000   Number         0  printf_stubs.o ABSOLUTE
-    _printf_return_value                     0x00000000   Number         0  printf_stubs.o ABSOLUTE
-    _printf_sizespec                         0x00000000   Number         0  printf_stubs.o ABSOLUTE
-    _printf_widthprec                        0x00000000   Number         0  printf_stubs.o ABSOLUTE
-    __ARM_exceptions_init                     - Undefined Weak Reference
-    __alloca_initialize                       - Undefined Weak Reference
-    __arm_preinit_                            - Undefined Weak Reference
     __cpp_initialize__aeabi_                  - Undefined Weak Reference
     __cxa_finalize                            - Undefined Weak Reference
-    __rt_locale                               - Undefined Weak Reference
-    __sigvec_lookup                           - Undefined Weak Reference
-    _atexit_init                              - Undefined Weak Reference
-    _call_atexit_fns                          - Undefined Weak Reference
+    __decompress                              - Undefined Weak Reference
     _clock_init                               - Undefined Weak Reference
-    _fp_trap_init                             - Undefined Weak Reference
-    _fp_trap_shutdown                         - Undefined Weak Reference
-    _get_lc_collate                           - Undefined Weak Reference
-    _get_lc_ctype                             - Undefined Weak Reference
-    _get_lc_monetary                          - Undefined Weak Reference
-    _get_lc_numeric                           - Undefined Weak Reference
-    _get_lc_time                              - Undefined Weak Reference
-    _getenv_init                              - Undefined Weak Reference
-    _handle_redirection                       - Undefined Weak Reference
-    _init_alloc                               - Undefined Weak Reference
-    _init_user_alloc                          - Undefined Weak Reference
-    _initio                                   - Undefined Weak Reference
-    _printf_post_padding                      - Undefined Weak Reference
-    _printf_pre_padding                       - Undefined Weak Reference
-    _printf_truncate_signed                   - Undefined Weak Reference
-    _printf_truncate_unsigned                 - Undefined Weak Reference
-    _rand_init                                - Undefined Weak Reference
-    _signal_finish                            - Undefined Weak Reference
-    _signal_init                              - Undefined Weak Reference
-    _terminate_alloc                          - Undefined Weak Reference
-    _terminate_user_alloc                     - Undefined Weak Reference
-    _terminateio                              - Undefined Weak Reference
+    _microlib_exit                            - Undefined Weak Reference
     __Vectors_Size                           0x00000188   Number         0  startup_stm32f40_41xxx.o ABSOLUTE
     __Vectors                                0x08000000   Data           4  startup_stm32f40_41xxx.o(RESET)
     __Vectors_End                            0x08000188   Data           0  startup_stm32f40_41xxx.o(RESET)
-    __main                                   0x08000189   Thumb Code     8  __main.o(!!!main)
-    __scatterload                            0x08000191   Thumb Code     0  __scatter.o(!!!scatter)
-    __scatterload_rt2                        0x08000191   Thumb Code    44  __scatter.o(!!!scatter)
-    __scatterload_rt2_thumb_only             0x08000191   Thumb Code     0  __scatter.o(!!!scatter)
-    __scatterload_null                       0x0800019f   Thumb Code     0  __scatter.o(!!!scatter)
-    __scatterload_copy                       0x080001c5   Thumb Code    26  __scatter_copy.o(!!handler_copy)
-    __scatterload_zeroinit                   0x080001e1   Thumb Code    28  __scatter_zi.o(!!handler_zi)
-    _printf_percent                          0x080001fd   Thumb Code     0  _printf_percent.o(.ARM.Collect$$_printf_percent$$00000000)
-    _printf_u                                0x080001fd   Thumb Code     0  _printf_u.o(.ARM.Collect$$_printf_percent$$0000000A)
-    _printf_percent_end                      0x08000203   Thumb Code     0  _printf_percent_end.o(.ARM.Collect$$_printf_percent$$00000017)
-    __rt_lib_init                            0x08000207   Thumb Code     0  libinit.o(.ARM.Collect$$libinit$$00000000)
-    __rt_lib_init_fp_1                       0x08000209   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000001)
-    __rt_lib_init_alloca_1                   0x0800020d   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$0000002E)
-    __rt_lib_init_argv_1                     0x0800020d   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$0000002C)
-    __rt_lib_init_atexit_1                   0x0800020d   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$0000001B)
-    __rt_lib_init_clock_1                    0x0800020d   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000021)
-    __rt_lib_init_cpp_1                      0x0800020d   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000032)
-    __rt_lib_init_exceptions_1               0x0800020d   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000030)
-    __rt_lib_init_fp_trap_1                  0x0800020d   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$0000001F)
-    __rt_lib_init_getenv_1                   0x0800020d   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000023)
-    __rt_lib_init_heap_1                     0x0800020d   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$0000000A)
-    __rt_lib_init_lc_collate_1               0x0800020d   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000011)
-    __rt_lib_init_lc_ctype_1                 0x0800020d   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000013)
-    __rt_lib_init_lc_monetary_1              0x0800020d   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000015)
-    __rt_lib_init_lc_numeric_1               0x0800020d   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000017)
-    __rt_lib_init_lc_time_1                  0x0800020d   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000019)
-    __rt_lib_init_preinit_1                  0x0800020d   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000004)
-    __rt_lib_init_rand_1                     0x0800020d   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$0000000E)
-    __rt_lib_init_return                     0x0800020d   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000033)
-    __rt_lib_init_signal_1                   0x0800020d   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$0000001D)
-    __rt_lib_init_stdio_1                    0x0800020d   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$00000025)
-    __rt_lib_init_user_alloc_1               0x0800020d   Thumb Code     0  libinit2.o(.ARM.Collect$$libinit$$0000000C)
-    __rt_lib_shutdown                        0x0800020f   Thumb Code     0  libshutdown.o(.ARM.Collect$$libshutdown$$00000000)
-    __rt_lib_shutdown_cpp_1                  0x08000211   Thumb Code     0  libshutdown2.o(.ARM.Collect$$libshutdown$$00000002)
-    __rt_lib_shutdown_fp_trap_1              0x08000211   Thumb Code     0  libshutdown2.o(.ARM.Collect$$libshutdown$$00000007)
-    __rt_lib_shutdown_heap_1                 0x08000211   Thumb Code     0  libshutdown2.o(.ARM.Collect$$libshutdown$$0000000F)
-    __rt_lib_shutdown_return                 0x08000211   Thumb Code     0  libshutdown2.o(.ARM.Collect$$libshutdown$$00000010)
-    __rt_lib_shutdown_signal_1               0x08000211   Thumb Code     0  libshutdown2.o(.ARM.Collect$$libshutdown$$0000000A)
-    __rt_lib_shutdown_stdio_1                0x08000211   Thumb Code     0  libshutdown2.o(.ARM.Collect$$libshutdown$$00000004)
-    __rt_lib_shutdown_user_alloc_1           0x08000211   Thumb Code     0  libshutdown2.o(.ARM.Collect$$libshutdown$$0000000C)
-    __rt_entry                               0x08000213   Thumb Code     0  __rtentry.o(.ARM.Collect$$rtentry$$00000000)
-    __rt_entry_presh_1                       0x08000213   Thumb Code     0  __rtentry2.o(.ARM.Collect$$rtentry$$00000002)
-    __rt_entry_sh                            0x08000213   Thumb Code     0  __rtentry4.o(.ARM.Collect$$rtentry$$00000004)
-    __rt_entry_li                            0x08000219   Thumb Code     0  __rtentry2.o(.ARM.Collect$$rtentry$$0000000A)
-    __rt_entry_postsh_1                      0x08000219   Thumb Code     0  __rtentry2.o(.ARM.Collect$$rtentry$$00000009)
-    __rt_entry_main                          0x0800021d   Thumb Code     0  __rtentry2.o(.ARM.Collect$$rtentry$$0000000D)
-    __rt_entry_postli_1                      0x0800021d   Thumb Code     0  __rtentry2.o(.ARM.Collect$$rtentry$$0000000C)
-    __rt_exit                                0x08000225   Thumb Code     0  rtexit.o(.ARM.Collect$$rtexit$$00000000)
-    __rt_exit_ls                             0x08000227   Thumb Code     0  rtexit2.o(.ARM.Collect$$rtexit$$00000003)
-    __rt_exit_prels_1                        0x08000227   Thumb Code     0  rtexit2.o(.ARM.Collect$$rtexit$$00000002)
-    __rt_exit_exit                           0x0800022b   Thumb Code     0  rtexit2.o(.ARM.Collect$$rtexit$$00000004)
-    Reset_Handler                            0x08000231   Thumb Code     8  startup_stm32f40_41xxx.o(.text)
-    NMI_Handler                              0x08000239   Thumb Code     2  startup_stm32f40_41xxx.o(.text)
-    HardFault_Handler                        0x0800023b   Thumb Code     2  startup_stm32f40_41xxx.o(.text)
-    MemManage_Handler                        0x0800023d   Thumb Code     2  startup_stm32f40_41xxx.o(.text)
-    BusFault_Handler                         0x0800023f   Thumb Code     2  startup_stm32f40_41xxx.o(.text)
-    UsageFault_Handler                       0x08000241   Thumb Code     2  startup_stm32f40_41xxx.o(.text)
-    SVC_Handler                              0x08000243   Thumb Code     2  startup_stm32f40_41xxx.o(.text)
-    DebugMon_Handler                         0x08000245   Thumb Code     2  startup_stm32f40_41xxx.o(.text)
-    PendSV_Handler                           0x08000247   Thumb Code     2  startup_stm32f40_41xxx.o(.text)
-    SysTick_Handler                          0x08000249   Thumb Code     2  startup_stm32f40_41xxx.o(.text)
-    ADC_IRQHandler                           0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    CAN1_RX0_IRQHandler                      0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    CAN1_RX1_IRQHandler                      0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    CAN1_SCE_IRQHandler                      0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    CAN1_TX_IRQHandler                       0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    CAN2_RX0_IRQHandler                      0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    CAN2_RX1_IRQHandler                      0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    CAN2_SCE_IRQHandler                      0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    CAN2_TX_IRQHandler                       0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    CRYP_IRQHandler                          0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    DCMI_IRQHandler                          0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    DMA1_Stream0_IRQHandler                  0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    DMA1_Stream1_IRQHandler                  0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    DMA1_Stream2_IRQHandler                  0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    DMA1_Stream3_IRQHandler                  0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    DMA1_Stream4_IRQHandler                  0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    DMA1_Stream5_IRQHandler                  0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    DMA1_Stream6_IRQHandler                  0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    DMA1_Stream7_IRQHandler                  0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    DMA2_Stream0_IRQHandler                  0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    DMA2_Stream1_IRQHandler                  0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    DMA2_Stream2_IRQHandler                  0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    DMA2_Stream3_IRQHandler                  0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    DMA2_Stream4_IRQHandler                  0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    DMA2_Stream5_IRQHandler                  0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    DMA2_Stream6_IRQHandler                  0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    ETH_IRQHandler                           0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    ETH_WKUP_IRQHandler                      0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    EXTI0_IRQHandler                         0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    EXTI15_10_IRQHandler                     0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    EXTI1_IRQHandler                         0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    EXTI2_IRQHandler                         0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    EXTI3_IRQHandler                         0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    EXTI4_IRQHandler                         0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    EXTI9_5_IRQHandler                       0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    FLASH_IRQHandler                         0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    FPU_IRQHandler                           0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    FSMC_IRQHandler                          0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    HASH_RNG_IRQHandler                      0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    I2C1_ER_IRQHandler                       0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    I2C1_EV_IRQHandler                       0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    I2C2_ER_IRQHandler                       0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    I2C2_EV_IRQHandler                       0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    I2C3_ER_IRQHandler                       0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    I2C3_EV_IRQHandler                       0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    OTG_FS_IRQHandler                        0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    OTG_FS_WKUP_IRQHandler                   0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    OTG_HS_EP1_IN_IRQHandler                 0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    OTG_HS_EP1_OUT_IRQHandler                0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    OTG_HS_IRQHandler                        0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    OTG_HS_WKUP_IRQHandler                   0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    PVD_IRQHandler                           0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    RCC_IRQHandler                           0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    RTC_Alarm_IRQHandler                     0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    RTC_WKUP_IRQHandler                      0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    SDIO_IRQHandler                          0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    SPI1_IRQHandler                          0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    SPI2_IRQHandler                          0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    SPI3_IRQHandler                          0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    TAMP_STAMP_IRQHandler                    0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    TIM1_BRK_TIM9_IRQHandler                 0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    TIM1_CC_IRQHandler                       0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    TIM1_TRG_COM_TIM11_IRQHandler            0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    TIM1_UP_TIM10_IRQHandler                 0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    TIM2_IRQHandler                          0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    TIM3_IRQHandler                          0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    TIM4_IRQHandler                          0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    TIM5_IRQHandler                          0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    TIM6_DAC_IRQHandler                      0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    TIM7_IRQHandler                          0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    TIM8_BRK_TIM12_IRQHandler                0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    TIM8_CC_IRQHandler                       0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    TIM8_TRG_COM_TIM14_IRQHandler            0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    TIM8_UP_TIM13_IRQHandler                 0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    UART4_IRQHandler                         0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    UART5_IRQHandler                         0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    USART2_IRQHandler                        0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    USART3_IRQHandler                        0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    USART6_IRQHandler                        0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    WWDG_IRQHandler                          0x0800024b   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    __user_initial_stackheap                 0x0800024d   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
-    __2snprintf                              0x08000271   Thumb Code    50  __2snprintf.o(.text)
-    __printf                                 0x080002a9   Thumb Code   104  __printf.o(.text)
-    _printf_int_dec                          0x08000311   Thumb Code   104  _printf_dec.o(.text)
-    __use_two_region_memory                  0x08000389   Thumb Code     2  heapauxi.o(.text)
-    __rt_heap_escrow$2region                 0x0800038b   Thumb Code     2  heapauxi.o(.text)
-    __rt_heap_expand$2region                 0x0800038d   Thumb Code     2  heapauxi.o(.text)
-    _printf_int_common                       0x0800038f   Thumb Code   178  _printf_intcommon.o(.text)
-    _printf_char_common                      0x0800044b   Thumb Code    32  _printf_char_common.o(.text)
-    _sputc                                   0x08000471   Thumb Code    10  _sputc.o(.text)
-    _snputc                                  0x0800047b   Thumb Code    16  _snputc.o(.text)
-    __user_setup_stackheap                   0x0800048b   Thumb Code    74  sys_stackheap_outer.o(.text)
-    exit                                     0x080004d5   Thumb Code    18  exit.o(.text)
-    __user_libspace                          0x080004e9   Thumb Code     8  libspace.o(.text)
-    __user_perproc_libspace                  0x080004e9   Thumb Code     0  libspace.o(.text)
-    __user_perthread_libspace                0x080004e9   Thumb Code     0  libspace.o(.text)
-    _sys_exit                                0x080004f1   Thumb Code     8  sys_exit.o(.text)
-    __I$use$semihosting                      0x080004fd   Thumb Code     0  use_no_semi.o(.text)
-    __use_no_semihosting_swi                 0x080004fd   Thumb Code     2  use_no_semi.o(.text)
-    __semihosting_library_function           0x080004ff   Thumb Code     0  indicate_semi.o(.text)
-    DMA2_Stream7_IRQHandler                  0x08000501   Thumb Code   106  usart.o(i.DMA2_Stream7_IRQHandler)
-    FSMC_Init                                0x08000639   Thumb Code    84  fsmc.o(i.FSMC_Init)
-    MotorInit                                0x08000711   Thumb Code    60  motor.o(i.MotorInit)
-    SerialInit                               0x0800075d   Thumb Code    26  serial.o(i.SerialInit)
-    SerialWrite                              0x08000779   Thumb Code    70  serial.o(i.SerialWrite)
-    SystemInit                               0x080008b1   Thumb Code    88  system_stm32f4xx.o(i.SystemInit)
-    USART1_IRQHandler                        0x08000919   Thumb Code    32  usart.o(i.USART1_IRQHandler)
-    USART_DMA_RX_Init                        0x0800093d   Thumb Code   128  usart.o(i.USART_DMA_RX_Init)
-    USART_DMA_TX_Init                        0x08000a81   Thumb Code    96  usart.o(i.USART_DMA_TX_Init)
-    USART_DMA_TX_IsBusy                      0x08000aed   Thumb Code     6  usart.o(i.USART_DMA_TX_IsBusy)
-    USART_DMA_Transmit                       0x08000af9   Thumb Code   106  usart.o(i.USART_DMA_Transmit)
-    USART_Init                               0x08000b71   Thumb Code   142  usart.o(i.USART_Init)
-    USART_SendBuffer                         0x08000c0d   Thumb Code    50  usart.o(i.USART_SendBuffer)
-    bufferPushArray                          0x08000c67   Thumb Code    86  circularbuffer.o(i.bufferPushArray)
-    init_buffer                              0x08000cbd   Thumb Code    16  circularbuffer.o(i.init_buffer)
-    main                                     0x08000ccd   Thumb Code   104  main.o(i.main)
-    _fp_init                                 0x08000d85   Thumb Code    10  fpinit.o(x$fpl$fpinit)
-    __fplib_config_fpu_vfp                   0x08000d8d   Thumb Code     0  fpinit.o(x$fpl$fpinit)
-    __fplib_config_pureend_doubles           0x08000d8d   Thumb Code     0  fpinit.o(x$fpl$fpinit)
-    Region$$Table$$Base                      0x08000d90   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x08000db0   Number         0  anon$$obj.o(Region$$Table)
-    CBuffer                                  0x2000000c   Data        1027  main.o(.bss)
-    rxPacket                                 0x20000421   Data          18  serial.o(.bss)
-    __libspace_start                         0x200004b4   Data          96  libspace.o(.bss)
-    __temporary_stack_top$libspace           0x20000514   Data           0  libspace.o(.bss)
+    __main                                   0x08000189   Thumb Code     0  entry.o(.ARM.Collect$$$$00000000)
+    _main_stk                                0x08000189   Thumb Code     0  entry2.o(.ARM.Collect$$$$00000001)
+    _main_scatterload                        0x0800018d   Thumb Code     0  entry5.o(.ARM.Collect$$$$00000004)
+    __main_after_scatterload                 0x08000191   Thumb Code     0  entry5.o(.ARM.Collect$$$$00000004)
+    _main_clock                              0x08000191   Thumb Code     0  entry7b.o(.ARM.Collect$$$$00000008)
+    _main_cpp_init                           0x08000191   Thumb Code     0  entry8b.o(.ARM.Collect$$$$0000000A)
+    _main_init                               0x08000191   Thumb Code     0  entry9a.o(.ARM.Collect$$$$0000000B)
+    __rt_final_cpp                           0x08000199   Thumb Code     0  entry10a.o(.ARM.Collect$$$$0000000D)
+    __rt_final_exit                          0x08000199   Thumb Code     0  entry11a.o(.ARM.Collect$$$$0000000F)
+    Reset_Handler                            0x0800019d   Thumb Code     8  startup_stm32f40_41xxx.o(.text)
+    NMI_Handler                              0x080001a5   Thumb Code     2  startup_stm32f40_41xxx.o(.text)
+    HardFault_Handler                        0x080001a7   Thumb Code     2  startup_stm32f40_41xxx.o(.text)
+    MemManage_Handler                        0x080001a9   Thumb Code     2  startup_stm32f40_41xxx.o(.text)
+    BusFault_Handler                         0x080001ab   Thumb Code     2  startup_stm32f40_41xxx.o(.text)
+    UsageFault_Handler                       0x080001ad   Thumb Code     2  startup_stm32f40_41xxx.o(.text)
+    SVC_Handler                              0x080001af   Thumb Code     2  startup_stm32f40_41xxx.o(.text)
+    DebugMon_Handler                         0x080001b1   Thumb Code     2  startup_stm32f40_41xxx.o(.text)
+    PendSV_Handler                           0x080001b3   Thumb Code     2  startup_stm32f40_41xxx.o(.text)
+    SysTick_Handler                          0x080001b5   Thumb Code     2  startup_stm32f40_41xxx.o(.text)
+    ADC_IRQHandler                           0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    CAN1_RX0_IRQHandler                      0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    CAN1_RX1_IRQHandler                      0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    CAN1_SCE_IRQHandler                      0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    CAN1_TX_IRQHandler                       0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    CAN2_RX0_IRQHandler                      0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    CAN2_RX1_IRQHandler                      0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    CAN2_SCE_IRQHandler                      0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    CAN2_TX_IRQHandler                       0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    CRYP_IRQHandler                          0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    DCMI_IRQHandler                          0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    DMA1_Stream0_IRQHandler                  0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    DMA1_Stream1_IRQHandler                  0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    DMA1_Stream2_IRQHandler                  0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    DMA1_Stream3_IRQHandler                  0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    DMA1_Stream4_IRQHandler                  0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    DMA1_Stream5_IRQHandler                  0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    DMA1_Stream6_IRQHandler                  0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    DMA1_Stream7_IRQHandler                  0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    DMA2_Stream0_IRQHandler                  0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    DMA2_Stream1_IRQHandler                  0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    DMA2_Stream2_IRQHandler                  0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    DMA2_Stream3_IRQHandler                  0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    DMA2_Stream4_IRQHandler                  0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    DMA2_Stream5_IRQHandler                  0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    DMA2_Stream6_IRQHandler                  0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    ETH_IRQHandler                           0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    ETH_WKUP_IRQHandler                      0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    EXTI0_IRQHandler                         0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    EXTI15_10_IRQHandler                     0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    EXTI1_IRQHandler                         0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    EXTI2_IRQHandler                         0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    EXTI3_IRQHandler                         0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    EXTI4_IRQHandler                         0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    EXTI9_5_IRQHandler                       0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    FLASH_IRQHandler                         0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    FPU_IRQHandler                           0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    FSMC_IRQHandler                          0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    HASH_RNG_IRQHandler                      0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    I2C1_ER_IRQHandler                       0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    I2C1_EV_IRQHandler                       0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    I2C2_ER_IRQHandler                       0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    I2C2_EV_IRQHandler                       0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    I2C3_ER_IRQHandler                       0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    I2C3_EV_IRQHandler                       0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    OTG_FS_IRQHandler                        0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    OTG_FS_WKUP_IRQHandler                   0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    OTG_HS_EP1_IN_IRQHandler                 0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    OTG_HS_EP1_OUT_IRQHandler                0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    OTG_HS_IRQHandler                        0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    OTG_HS_WKUP_IRQHandler                   0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    PVD_IRQHandler                           0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    RCC_IRQHandler                           0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    RTC_Alarm_IRQHandler                     0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    RTC_WKUP_IRQHandler                      0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    SDIO_IRQHandler                          0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    SPI1_IRQHandler                          0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    SPI2_IRQHandler                          0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    SPI3_IRQHandler                          0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    TAMP_STAMP_IRQHandler                    0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    TIM1_BRK_TIM9_IRQHandler                 0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    TIM1_CC_IRQHandler                       0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    TIM1_TRG_COM_TIM11_IRQHandler            0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    TIM2_IRQHandler                          0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    TIM3_IRQHandler                          0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    TIM4_IRQHandler                          0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    TIM5_IRQHandler                          0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    TIM6_DAC_IRQHandler                      0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    TIM7_IRQHandler                          0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    TIM8_BRK_TIM12_IRQHandler                0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    TIM8_CC_IRQHandler                       0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    TIM8_TRG_COM_TIM14_IRQHandler            0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    TIM8_UP_TIM13_IRQHandler                 0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    UART4_IRQHandler                         0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    UART5_IRQHandler                         0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    USART2_IRQHandler                        0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    USART3_IRQHandler                        0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    USART6_IRQHandler                        0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    WWDG_IRQHandler                          0x080001b7   Thumb Code     0  startup_stm32f40_41xxx.o(.text)
+    memcmp                                   0x080001c1   Thumb Code    26  memcmp.o(.text)
+    __I$use$fp                               0x080001db   Thumb Code     0  iusefp.o(.text)
+    __scatterload                            0x080001dd   Thumb Code    28  init.o(.text)
+    __scatterload_rt2                        0x080001dd   Thumb Code     0  init.o(.text)
+    DMA2_Stream7_IRQHandler                  0x08000201   Thumb Code   106  usart.o(i.DMA2_Stream7_IRQHandler)
+    FSMC_Init                                0x08000339   Thumb Code    84  fsmc.o(i.FSMC_Init)
+    MotorInit                                0x08000411   Thumb Code   312  motor.o(i.MotorInit)
+    Motor_ControlTick10ms                    0x08000575   Thumb Code    20  motor.o(i.Motor_ControlTick10ms)
+    Motor_GetRunSnapshot                     0x08000591   Thumb Code   208  motor.o(i.Motor_GetRunSnapshot)
+    Motor_GetTuningSnapshot                  0x08000661   Thumb Code    80  motor.o(i.Motor_GetTuningSnapshot)
+    Motor_ResetHardware                      0x080006b1   Thumb Code    82  motor.o(i.Motor_ResetHardware)
+    Motor_SetDirection                       0x08000709   Thumb Code    50  motor.o(i.Motor_SetDirection)
+    Motor_SetPID                             0x0800073b   Thumb Code    70  motor.o(i.Motor_SetPID)
+    Motor_SetTargetVel                       0x08000781   Thumb Code    76  motor.o(i.Motor_SetTargetVel)
+    Motor_StartRun                           0x080007cd   Thumb Code   106  motor.o(i.Motor_StartRun)
+    Motor_StartTuning                        0x0800083d   Thumb Code    88  motor.o(i.Motor_StartTuning)
+    PID_Compute                              0x08000895   Thumb Code   332  pid.o(i.PID_Compute)
+    PID_Init                                 0x080009e5   Thumb Code    50  pid.o(i.PID_Init)
+    PID_Reset                                0x08000a1d   Thumb Code    38  pid.o(i.PID_Reset)
+    PID_SetGains                             0x08000a49   Thumb Code    20  pid.o(i.PID_SetGains)
+    SerialInit                               0x08000a5d   Thumb Code    26  serial.o(i.SerialInit)
+    SerialParse                              0x08000a79   Thumb Code   194  serial.o(i.SerialParse)
+    SerialSendAck                            0x08000b4d   Thumb Code    22  serial.o(i.SerialSendAck)
+    SerialSendGraphPoint                     0x08000b65   Thumb Code   150  serial.o(i.SerialSendGraphPoint)
+    SerialSendNak                            0x08000c01   Thumb Code    26  serial.o(i.SerialSendNak)
+    SerialWriteFrame                         0x08000c1d   Thumb Code   102  serial.o(i.SerialWriteFrame)
+    SystemInit                               0x08000e0d   Thumb Code    88  system_stm32f4xx.o(i.SystemInit)
+    TIM1_UP_TIM10_IRQHandler                 0x08000e75   Thumb Code    36  timer.o(i.TIM1_UP_TIM10_IRQHandler)
+    TIMER1_Init                              0x08000ea1   Thumb Code   138  timer.o(i.TIMER1_Init)
+    USART1_IRQHandler                        0x08000f3d   Thumb Code    28  usart.o(i.USART1_IRQHandler)
+    USART_DMA_RX_Init                        0x08000f5d   Thumb Code   140  usart.o(i.USART_DMA_RX_Init)
+    USART_DMA_TX_Init                        0x080010a9   Thumb Code    96  usart.o(i.USART_DMA_TX_Init)
+    USART_DMA_TX_IsBusy                      0x08001115   Thumb Code     6  usart.o(i.USART_DMA_TX_IsBusy)
+    USART_DMA_Transmit                       0x08001121   Thumb Code   110  usart.o(i.USART_DMA_Transmit)
+    USART_Init                               0x0800119d   Thumb Code   172  usart.o(i.USART_Init)
+    __hardfp_sqrtf                           0x0800126f   Thumb Code    58  sqrtf.o(i.__hardfp_sqrtf)
+    __scatterload_copy                       0x080012a9   Thumb Code    14  handlers.o(i.__scatterload_copy)
+    __scatterload_null                       0x080012b7   Thumb Code     2  handlers.o(i.__scatterload_null)
+    __scatterload_zeroinit                   0x080012b9   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
+    __set_errno                              0x080012c9   Thumb Code     6  errno.o(i.__set_errno)
+    bufferPeek                               0x080012d5   Thumb Code    54  circularbuffer.o(i.bufferPeek)
+    bufferPeekArray                          0x0800130b   Thumb Code    86  circularbuffer.o(i.bufferPeekArray)
+    bufferPop                                0x08001361   Thumb Code    78  circularbuffer.o(i.bufferPop)
+    bufferPopArray                           0x080013af   Thumb Code   104  circularbuffer.o(i.bufferPopArray)
+    bufferPushArray                          0x08001417   Thumb Code   112  circularbuffer.o(i.bufferPushArray)
+    init_buffer                              0x08001705   Thumb Code    38  circularbuffer.o(i.init_buffer)
+    main                                     0x0800172d   Thumb Code    44  main.o(i.main)
+    Region$$Table$$Base                      0x08001b34   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x08001b54   Number         0  anon$$obj.o(Region$$Table)
+    Command                                  0x20000000   Data           4  serial.o(.data)
+    Option                                   0x20000004   Data           3  serial.o(.data)
+    Data                                     0x20000007   Data           8  serial.o(.data)
+    __initial_sp                             0x20000ff8   Data           0  startup_stm32f40_41xxx.o(STACK)
 
 
 
@@ -659,121 +547,117 @@ Memory Map of the image
 
   Image Entry point : 0x08000189
 
-  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00000dbc, Max: 0x00080000, ABSOLUTE)
+  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00001b78, Max: 0x00100000, ABSOLUTE)
 
-    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x00000db0, Max: 0x00080000, ABSOLUTE)
+    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x00001b54, Max: 0x00100000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
     0x08000000   0x08000000   0x00000188   Data   RO           69    RESET               startup_stm32f40_41xxx.o
-    0x08000188   0x08000188   0x00000008   Code   RO          429  * !!!main             c_w.l(__main.o)
-    0x08000190   0x08000190   0x00000034   Code   RO          597    !!!scatter          c_w.l(__scatter.o)
-    0x080001c4   0x080001c4   0x0000001a   Code   RO          599    !!handler_copy      c_w.l(__scatter_copy.o)
-    0x080001de   0x080001de   0x00000002   PAD
-    0x080001e0   0x080001e0   0x0000001c   Code   RO          601    !!handler_zi        c_w.l(__scatter_zi.o)
-    0x080001fc   0x080001fc   0x00000000   Code   RO          426    .ARM.Collect$$_printf_percent$$00000000  c_w.l(_printf_percent.o)
-    0x080001fc   0x080001fc   0x00000006   Code   RO          425    .ARM.Collect$$_printf_percent$$0000000A  c_w.l(_printf_u.o)
-    0x08000202   0x08000202   0x00000004   Code   RO          440    .ARM.Collect$$_printf_percent$$00000017  c_w.l(_printf_percent_end.o)
-    0x08000206   0x08000206   0x00000002   Code   RO          467    .ARM.Collect$$libinit$$00000000  c_w.l(libinit.o)
-    0x08000208   0x08000208   0x00000004   Code   RO          473    .ARM.Collect$$libinit$$00000001  c_w.l(libinit2.o)
-    0x0800020c   0x0800020c   0x00000000   Code   RO          476    .ARM.Collect$$libinit$$00000004  c_w.l(libinit2.o)
-    0x0800020c   0x0800020c   0x00000000   Code   RO          479    .ARM.Collect$$libinit$$0000000A  c_w.l(libinit2.o)
-    0x0800020c   0x0800020c   0x00000000   Code   RO          481    .ARM.Collect$$libinit$$0000000C  c_w.l(libinit2.o)
-    0x0800020c   0x0800020c   0x00000000   Code   RO          483    .ARM.Collect$$libinit$$0000000E  c_w.l(libinit2.o)
-    0x0800020c   0x0800020c   0x00000000   Code   RO          486    .ARM.Collect$$libinit$$00000011  c_w.l(libinit2.o)
-    0x0800020c   0x0800020c   0x00000000   Code   RO          488    .ARM.Collect$$libinit$$00000013  c_w.l(libinit2.o)
-    0x0800020c   0x0800020c   0x00000000   Code   RO          490    .ARM.Collect$$libinit$$00000015  c_w.l(libinit2.o)
-    0x0800020c   0x0800020c   0x00000000   Code   RO          492    .ARM.Collect$$libinit$$00000017  c_w.l(libinit2.o)
-    0x0800020c   0x0800020c   0x00000000   Code   RO          494    .ARM.Collect$$libinit$$00000019  c_w.l(libinit2.o)
-    0x0800020c   0x0800020c   0x00000000   Code   RO          496    .ARM.Collect$$libinit$$0000001B  c_w.l(libinit2.o)
-    0x0800020c   0x0800020c   0x00000000   Code   RO          498    .ARM.Collect$$libinit$$0000001D  c_w.l(libinit2.o)
-    0x0800020c   0x0800020c   0x00000000   Code   RO          500    .ARM.Collect$$libinit$$0000001F  c_w.l(libinit2.o)
-    0x0800020c   0x0800020c   0x00000000   Code   RO          502    .ARM.Collect$$libinit$$00000021  c_w.l(libinit2.o)
-    0x0800020c   0x0800020c   0x00000000   Code   RO          504    .ARM.Collect$$libinit$$00000023  c_w.l(libinit2.o)
-    0x0800020c   0x0800020c   0x00000000   Code   RO          506    .ARM.Collect$$libinit$$00000025  c_w.l(libinit2.o)
-    0x0800020c   0x0800020c   0x00000000   Code   RO          510    .ARM.Collect$$libinit$$0000002C  c_w.l(libinit2.o)
-    0x0800020c   0x0800020c   0x00000000   Code   RO          512    .ARM.Collect$$libinit$$0000002E  c_w.l(libinit2.o)
-    0x0800020c   0x0800020c   0x00000000   Code   RO          514    .ARM.Collect$$libinit$$00000030  c_w.l(libinit2.o)
-    0x0800020c   0x0800020c   0x00000000   Code   RO          516    .ARM.Collect$$libinit$$00000032  c_w.l(libinit2.o)
-    0x0800020c   0x0800020c   0x00000002   Code   RO          517    .ARM.Collect$$libinit$$00000033  c_w.l(libinit2.o)
-    0x0800020e   0x0800020e   0x00000002   Code   RO          537    .ARM.Collect$$libshutdown$$00000000  c_w.l(libshutdown.o)
-    0x08000210   0x08000210   0x00000000   Code   RO          550    .ARM.Collect$$libshutdown$$00000002  c_w.l(libshutdown2.o)
-    0x08000210   0x08000210   0x00000000   Code   RO          552    .ARM.Collect$$libshutdown$$00000004  c_w.l(libshutdown2.o)
-    0x08000210   0x08000210   0x00000000   Code   RO          555    .ARM.Collect$$libshutdown$$00000007  c_w.l(libshutdown2.o)
-    0x08000210   0x08000210   0x00000000   Code   RO          558    .ARM.Collect$$libshutdown$$0000000A  c_w.l(libshutdown2.o)
-    0x08000210   0x08000210   0x00000000   Code   RO          560    .ARM.Collect$$libshutdown$$0000000C  c_w.l(libshutdown2.o)
-    0x08000210   0x08000210   0x00000000   Code   RO          563    .ARM.Collect$$libshutdown$$0000000F  c_w.l(libshutdown2.o)
-    0x08000210   0x08000210   0x00000002   Code   RO          564    .ARM.Collect$$libshutdown$$00000010  c_w.l(libshutdown2.o)
-    0x08000212   0x08000212   0x00000000   Code   RO          431    .ARM.Collect$$rtentry$$00000000  c_w.l(__rtentry.o)
-    0x08000212   0x08000212   0x00000000   Code   RO          442    .ARM.Collect$$rtentry$$00000002  c_w.l(__rtentry2.o)
-    0x08000212   0x08000212   0x00000006   Code   RO          454    .ARM.Collect$$rtentry$$00000004  c_w.l(__rtentry4.o)
-    0x08000218   0x08000218   0x00000000   Code   RO          444    .ARM.Collect$$rtentry$$00000009  c_w.l(__rtentry2.o)
-    0x08000218   0x08000218   0x00000004   Code   RO          445    .ARM.Collect$$rtentry$$0000000A  c_w.l(__rtentry2.o)
-    0x0800021c   0x0800021c   0x00000000   Code   RO          447    .ARM.Collect$$rtentry$$0000000C  c_w.l(__rtentry2.o)
-    0x0800021c   0x0800021c   0x00000008   Code   RO          448    .ARM.Collect$$rtentry$$0000000D  c_w.l(__rtentry2.o)
-    0x08000224   0x08000224   0x00000002   Code   RO          471    .ARM.Collect$$rtexit$$00000000  c_w.l(rtexit.o)
-    0x08000226   0x08000226   0x00000000   Code   RO          519    .ARM.Collect$$rtexit$$00000002  c_w.l(rtexit2.o)
-    0x08000226   0x08000226   0x00000004   Code   RO          520    .ARM.Collect$$rtexit$$00000003  c_w.l(rtexit2.o)
-    0x0800022a   0x0800022a   0x00000006   Code   RO          521    .ARM.Collect$$rtexit$$00000004  c_w.l(rtexit2.o)
-    0x08000230   0x08000230   0x00000040   Code   RO           70    .text               startup_stm32f40_41xxx.o
-    0x08000270   0x08000270   0x00000038   Code   RO          397    .text               c_w.l(__2snprintf.o)
-    0x080002a8   0x080002a8   0x00000068   Code   RO          401    .text               c_w.l(__printf.o)
-    0x08000310   0x08000310   0x00000078   Code   RO          403    .text               c_w.l(_printf_dec.o)
-    0x08000388   0x08000388   0x00000006   Code   RO          427    .text               c_w.l(heapauxi.o)
-    0x0800038e   0x0800038e   0x000000b2   Code   RO          432    .text               c_w.l(_printf_intcommon.o)
-    0x08000440   0x08000440   0x00000030   Code   RO          434    .text               c_w.l(_printf_char_common.o)
-    0x08000470   0x08000470   0x0000000a   Code   RO          436    .text               c_w.l(_sputc.o)
-    0x0800047a   0x0800047a   0x00000010   Code   RO          438    .text               c_w.l(_snputc.o)
-    0x0800048a   0x0800048a   0x0000004a   Code   RO          458    .text               c_w.l(sys_stackheap_outer.o)
-    0x080004d4   0x080004d4   0x00000012   Code   RO          460    .text               c_w.l(exit.o)
-    0x080004e6   0x080004e6   0x00000002   PAD
-    0x080004e8   0x080004e8   0x00000008   Code   RO          468    .text               c_w.l(libspace.o)
-    0x080004f0   0x080004f0   0x0000000c   Code   RO          529    .text               c_w.l(sys_exit.o)
-    0x080004fc   0x080004fc   0x00000002   Code   RO          540    .text               c_w.l(use_no_semi.o)
-    0x080004fe   0x080004fe   0x00000000   Code   RO          542    .text               c_w.l(indicate_semi.o)
-    0x080004fe   0x080004fe   0x00000002   PAD
-    0x08000500   0x08000500   0x00000078   Code   RO          212    i.DMA2_Stream7_IRQHandler  usart.o
-    0x08000578   0x08000578   0x000000c0   Code   RO          316    i.FSMC_GPIO_Init    fsmc.o
-    0x08000638   0x08000638   0x00000058   Code   RO          317    i.FSMC_Init         fsmc.o
-    0x08000690   0x08000690   0x0000007e   Code   RO          318    i.GPIO_AF12_Config  fsmc.o
-    0x0800070e   0x0800070e   0x00000002   PAD
-    0x08000710   0x08000710   0x0000004c   Code   RO          177    i.MotorInit         motor.o
-    0x0800075c   0x0800075c   0x0000001a   Code   RO          135    i.SerialInit        serial.o
-    0x08000776   0x08000776   0x00000002   PAD
-    0x08000778   0x08000778   0x0000004c   Code   RO          137    i.SerialWrite       serial.o
-    0x080007c4   0x080007c4   0x000000ec   Code   RO            4    i.SetSysClock       system_stm32f4xx.o
-    0x080008b0   0x080008b0   0x00000068   Code   RO            6    i.SystemInit        system_stm32f4xx.o
-    0x08000918   0x08000918   0x00000024   Code   RO          213    i.USART1_IRQHandler  usart.o
-    0x0800093c   0x0800093c   0x00000094   Code   RO          214    i.USART_DMA_RX_Init  usart.o
-    0x080009d0   0x080009d0   0x000000b0   Code   RO          215    i.USART_DMA_Receive  usart.o
-    0x08000a80   0x08000a80   0x0000006c   Code   RO          216    i.USART_DMA_TX_Init  usart.o
-    0x08000aec   0x08000aec   0x0000000c   Code   RO          217    i.USART_DMA_TX_IsBusy  usart.o
-    0x08000af8   0x08000af8   0x00000078   Code   RO          218    i.USART_DMA_Transmit  usart.o
-    0x08000b70   0x08000b70   0x0000009c   Code   RO          219    i.USART_Init        usart.o
-    0x08000c0c   0x08000c0c   0x00000038   Code   RO          220    i.USART_SendBuffer  usart.o
-    0x08000c44   0x08000c44   0x00000022   Code   RO          221    i.__NVIC_EnableIRQ  usart.o
-    0x08000c66   0x08000c66   0x00000056   Code   RO          352    i.bufferPushArray   circularbuffer.o
-    0x08000cbc   0x08000cbc   0x00000010   Code   RO          353    i.init_buffer       circularbuffer.o
-    0x08000ccc   0x08000ccc   0x000000b8   Code   RO           77    i.main              main.o
-    0x08000d84   0x08000d84   0x0000000a   Code   RO          527    x$fpl$fpinit        fz_wm.l(fpinit.o)
-    0x08000d8e   0x08000d8e   0x00000002   PAD
-    0x08000d90   0x08000d90   0x00000020   Data   RO          595    Region$$Table       anon$$obj.o
+    0x08000188   0x08000188   0x00000000   Code   RO          625  * .ARM.Collect$$$$00000000  mc_w.l(entry.o)
+    0x08000188   0x08000188   0x00000004   Code   RO          630    .ARM.Collect$$$$00000001  mc_w.l(entry2.o)
+    0x0800018c   0x0800018c   0x00000004   Code   RO          633    .ARM.Collect$$$$00000004  mc_w.l(entry5.o)
+    0x08000190   0x08000190   0x00000000   Code   RO          635    .ARM.Collect$$$$00000008  mc_w.l(entry7b.o)
+    0x08000190   0x08000190   0x00000000   Code   RO          637    .ARM.Collect$$$$0000000A  mc_w.l(entry8b.o)
+    0x08000190   0x08000190   0x00000008   Code   RO          638    .ARM.Collect$$$$0000000B  mc_w.l(entry9a.o)
+    0x08000198   0x08000198   0x00000000   Code   RO          640    .ARM.Collect$$$$0000000D  mc_w.l(entry10a.o)
+    0x08000198   0x08000198   0x00000000   Code   RO          642    .ARM.Collect$$$$0000000F  mc_w.l(entry11a.o)
+    0x08000198   0x08000198   0x00000004   Code   RO          631    .ARM.Collect$$$$00002712  mc_w.l(entry2.o)
+    0x0800019c   0x0800019c   0x00000024   Code   RO           70    .text               startup_stm32f40_41xxx.o
+    0x080001c0   0x080001c0   0x0000001a   Code   RO          628    .text               mc_w.l(memcmp.o)
+    0x080001da   0x080001da   0x00000000   Code   RO          651    .text               mc_w.l(iusefp.o)
+    0x080001da   0x080001da   0x00000002   PAD
+    0x080001dc   0x080001dc   0x00000024   Code   RO          652    .text               mc_w.l(init.o)
+    0x08000200   0x08000200   0x00000078   Code   RO          381    i.DMA2_Stream7_IRQHandler  usart.o
+    0x08000278   0x08000278   0x000000c0   Code   RO          512    i.FSMC_GPIO_Init    fsmc.o
+    0x08000338   0x08000338   0x00000058   Code   RO          513    i.FSMC_Init         fsmc.o
+    0x08000390   0x08000390   0x0000007e   Code   RO          514    i.GPIO_AF12_Config  fsmc.o
+    0x0800040e   0x0800040e   0x00000002   PAD
+    0x08000410   0x08000410   0x00000164   Code   RO          204    i.MotorInit         motor.o
+    0x08000574   0x08000574   0x0000001c   Code   RO          205    i.Motor_ControlTick10ms  motor.o
+    0x08000590   0x08000590   0x000000d0   Code   RO          206    i.Motor_GetRunSnapshot  motor.o
+    0x08000660   0x08000660   0x00000050   Code   RO          207    i.Motor_GetTuningSnapshot  motor.o
+    0x080006b0   0x080006b0   0x00000058   Code   RO          208    i.Motor_ResetHardware  motor.o
+    0x08000708   0x08000708   0x00000032   Code   RO          210    i.Motor_SetDirection  motor.o
+    0x0800073a   0x0800073a   0x00000046   Code   RO          211    i.Motor_SetPID      motor.o
+    0x08000780   0x08000780   0x0000004c   Code   RO          212    i.Motor_SetTargetVel  motor.o
+    0x080007cc   0x080007cc   0x00000070   Code   RO          213    i.Motor_StartRun    motor.o
+    0x0800083c   0x0800083c   0x00000058   Code   RO          214    i.Motor_StartTuning  motor.o
+    0x08000894   0x08000894   0x00000150   Code   RO          343    i.PID_Compute       pid.o
+    0x080009e4   0x080009e4   0x00000038   Code   RO          344    i.PID_Init          pid.o
+    0x08000a1c   0x08000a1c   0x0000002c   Code   RO          345    i.PID_Reset         pid.o
+    0x08000a48   0x08000a48   0x00000014   Code   RO          346    i.PID_SetGains      pid.o
+    0x08000a5c   0x08000a5c   0x0000001a   Code   RO          146    i.SerialInit        serial.o
+    0x08000a76   0x08000a76   0x00000002   PAD
+    0x08000a78   0x08000a78   0x000000d4   Code   RO          147    i.SerialParse       serial.o
+    0x08000b4c   0x08000b4c   0x00000016   Code   RO          148    i.SerialSendAck     serial.o
+    0x08000b62   0x08000b62   0x00000002   PAD
+    0x08000b64   0x08000b64   0x0000009c   Code   RO          149    i.SerialSendGraphPoint  serial.o
+    0x08000c00   0x08000c00   0x0000001a   Code   RO          150    i.SerialSendNak     serial.o
+    0x08000c1a   0x08000c1a   0x00000002   PAD
+    0x08000c1c   0x08000c1c   0x00000070   Code   RO          152    i.SerialWriteFrame  serial.o
+    0x08000c8c   0x08000c8c   0x00000180   Code   RO            4    i.SetSysClock       system_stm32f4xx.o
+    0x08000e0c   0x08000e0c   0x00000068   Code   RO            6    i.SystemInit        system_stm32f4xx.o
+    0x08000e74   0x08000e74   0x0000002c   Code   RO          465    i.TIM1_UP_TIM10_IRQHandler  timer.o
+    0x08000ea0   0x08000ea0   0x0000009c   Code   RO          466    i.TIMER1_Init       timer.o
+    0x08000f3c   0x08000f3c   0x00000020   Code   RO          382    i.USART1_IRQHandler  usart.o
+    0x08000f5c   0x08000f5c   0x000000a0   Code   RO          383    i.USART_DMA_RX_Init  usart.o
+    0x08000ffc   0x08000ffc   0x000000ac   Code   RO          384    i.USART_DMA_Receive  usart.o
+    0x080010a8   0x080010a8   0x0000006c   Code   RO          385    i.USART_DMA_TX_Init  usart.o
+    0x08001114   0x08001114   0x0000000c   Code   RO          386    i.USART_DMA_TX_IsBusy  usart.o
+    0x08001120   0x08001120   0x0000007c   Code   RO          387    i.USART_DMA_Transmit  usart.o
+    0x0800119c   0x0800119c   0x000000b8   Code   RO          388    i.USART_Init        usart.o
+    0x08001254   0x08001254   0x0000001a   Code   RO          390    i.__NVIC_EnableIRQ  usart.o
+    0x0800126e   0x0800126e   0x0000003a   Code   RO          613    i.__hardfp_sqrtf    m_wm.l(sqrtf.o)
+    0x080012a8   0x080012a8   0x0000000e   Code   RO          656    i.__scatterload_copy  mc_w.l(handlers.o)
+    0x080012b6   0x080012b6   0x00000002   Code   RO          657    i.__scatterload_null  mc_w.l(handlers.o)
+    0x080012b8   0x080012b8   0x0000000e   Code   RO          658    i.__scatterload_zeroinit  mc_w.l(handlers.o)
+    0x080012c6   0x080012c6   0x00000002   PAD
+    0x080012c8   0x080012c8   0x0000000c   Code   RO          646    i.__set_errno       mc_w.l(errno.o)
+    0x080012d4   0x080012d4   0x00000036   Code   RO          546    i.bufferPeek        circularbuffer.o
+    0x0800130a   0x0800130a   0x00000056   Code   RO          547    i.bufferPeekArray   circularbuffer.o
+    0x08001360   0x08001360   0x0000004e   Code   RO          548    i.bufferPop         circularbuffer.o
+    0x080013ae   0x080013ae   0x00000068   Code   RO          549    i.bufferPopArray    circularbuffer.o
+    0x08001416   0x08001416   0x00000070   Code   RO          551    i.bufferPushArray   circularbuffer.o
+    0x08001486   0x08001486   0x0000000c   Code   RO          552    i.cb_enter_critical  circularbuffer.o
+    0x08001492   0x08001492   0x0000000a   Code   RO          553    i.cb_exit_critical  circularbuffer.o
+    0x0800149c   0x0800149c   0x00000048   Code   RO           77    i.decode_kd_value   main.o
+    0x080014e4   0x080014e4   0x00000220   Code   RO           78    i.handle_command    main.o
+    0x08001704   0x08001704   0x00000026   Code   RO          554    i.init_buffer       circularbuffer.o
+    0x0800172a   0x0800172a   0x00000002   PAD
+    0x0800172c   0x0800172c   0x0000003c   Code   RO           79    i.main              main.o
+    0x08001768   0x08001768   0x0000000c   Code   RO          216    i.motor_enter_critical  motor.o
+    0x08001774   0x08001774   0x0000000a   Code   RO          217    i.motor_exit_critical  motor.o
+    0x0800177e   0x0800177e   0x00000002   PAD
+    0x08001780   0x08001780   0x00000020   Code   RO          218    i.motor_get_ctx     motor.o
+    0x080017a0   0x080017a0   0x00000016   Code   RO          219    i.motor_read_raw_encoder  motor.o
+    0x080017b6   0x080017b6   0x00000002   PAD
+    0x080017b8   0x080017b8   0x0000003c   Code   RO          220    i.motor_reset_vel_history  motor.o
+    0x080017f4   0x080017f4   0x0000018c   Code   RO          221    i.motor_step_10ms   motor.o
+    0x08001980   0x08001980   0x00000144   Code   RO          222    i.motor_update_velocity_rpm  motor.o
+    0x08001ac4   0x08001ac4   0x00000034   Code   RO          223    i.motor_write_pwm_hw  motor.o
+    0x08001af8   0x08001af8   0x0000002a   Code   RO          347    i.pid_clamp         pid.o
+    0x08001b22   0x08001b22   0x0000000f   Data   RO           81    .constdata          main.o
+    0x08001b31   0x08001b31   0x00000003   PAD
+    0x08001b34   0x08001b34   0x00000020   Data   RO          654    Region$$Table       anon$$obj.o
 
 
-    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08000db0, Size: 0x00000b18, Max: 0x00020000, ABSOLUTE)
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08001b54, Size: 0x00000ff8, Max: 0x00020000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x20000000   0x08000db0   0x00000009   Data   RW          223    .data               usart.o
-    0x20000009   0x08000db9   0x00000003   PAD
-    0x2000000c        -       0x00000403   Zero   RW           78    .bss                main.o
-    0x2000040f        -       0x00000024   Zero   RW          138    .bss                serial.o
-    0x20000433        -       0x00000080   Zero   RW          222    .bss                usart.o
-    0x200004b3   0x08000db9   0x00000001   PAD
-    0x200004b4        -       0x00000060   Zero   RW          469    .bss                c_w.l(libspace.o)
-    0x20000514   0x08000db9   0x00000004   PAD
-    0x20000518        -       0x00000200   Zero   RW           68    HEAP                startup_stm32f40_41xxx.o
-    0x20000718        -       0x00000400   Zero   RW           67    STACK               startup_stm32f40_41xxx.o
+    0x20000000   0x08001b54   0x0000000f   Data   RW          154    .data               serial.o
+    0x2000000f   0x08001b63   0x00000001   PAD
+    0x20000010   0x08001b64   0x0000000a   Data   RW          392    .data               usart.o
+    0x2000001a   0x08001b6e   0x00000002   PAD
+    0x2000001c   0x08001b70   0x00000004   Data   RW          468    .data               timer.o
+    0x20000020   0x08001b74   0x00000004   Data   RW          647    .data               mc_w.l(errno.o)
+    0x20000024        -       0x00000596   Zero   RW           80    .bss                main.o
+    0x200005ba        -       0x00000024   Zero   RW          153    .bss                serial.o
+    0x200005de   0x08001b78   0x00000002   PAD
+    0x200005e0        -       0x00000598   Zero   RW          224    .bss                motor.o
+    0x20000b78        -       0x00000080   Zero   RW          391    .bss                usart.o
+    0x20000bf8        -       0x00000400   Zero   RW           67    STACK               startup_stm32f40_41xxx.o
 
 
 ==============================================================================
@@ -783,69 +667,54 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
 
-       102          0          0          0          0       1584   circularbuffer.o
-       406         20          0          0          0       2196   fsmc.o
-       184         80          0          0       1027       2256   main.o
-        76         16          0          0          0        448   motor.o
-       102          6          0          0         36       2102   serial.o
-        64         26        392          0       1536        812   startup_stm32f40_41xxx.o
-       340         32          0          0          0     233093   system_stm32f4xx.o
-       966        108          0          9        128       6209   usart.o
+       494          0          0          0          0       6600   circularbuffer.o
+       406         20          0          0          0       2472   fsmc.o
+       676         80         15          0       1430       6451   main.o
+      2064        104          0          0       1432      19933   motor.o
+       498         16          0          0          0       4388   pid.o
+       554         34          0         15         36       5683   serial.o
+        36          8        392          0       1024        872   startup_stm32f40_41xxx.o
+       488         36          0          0          0     233333   system_stm32f4xx.o
+       200         26          0          4          0      31800   timer.o
+       938         98          0         10        128      36133   usart.o
 
     ----------------------------------------------------------------------
-      2244        288        424         12       2728     248700   Object Totals
+      6368        422        442         32       4052     347665   Object Totals
          0          0         32          0          0          0   (incl. Generated)
-         4          0          0          3          1          0   (incl. Padding)
+        14          0          3          3          2          0   (incl. Padding)
 
     ----------------------------------------------------------------------
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Library Member Name
 
-        56          6          0          0          0         88   __2snprintf.o
-         8          0          0          0          0         68   __main.o
-       104          0          0          0          0         84   __printf.o
-         0          0          0          0          0          0   __rtentry.o
-        12          0          0          0          0          0   __rtentry2.o
-         6          0          0          0          0          0   __rtentry4.o
-        52          8          0          0          0          0   __scatter.o
-        26          0          0          0          0          0   __scatter_copy.o
-        28          0          0          0          0          0   __scatter_zi.o
-        48          6          0          0          0         96   _printf_char_common.o
-       120         16          0          0          0         92   _printf_dec.o
-       178          0          0          0          0         88   _printf_intcommon.o
-         0          0          0          0          0          0   _printf_percent.o
-         4          0          0          0          0          0   _printf_percent_end.o
-         6          0          0          0          0          0   _printf_u.o
-        16          0          0          0          0         68   _snputc.o
-        10          0          0          0          0         68   _sputc.o
-        18          0          0          0          0         80   exit.o
-         6          0          0          0          0        152   heapauxi.o
-         0          0          0          0          0          0   indicate_semi.o
-         2          0          0          0          0          0   libinit.o
-         6          0          0          0          0          0   libinit2.o
-         2          0          0          0          0          0   libshutdown.o
-         2          0          0          0          0          0   libshutdown2.o
-         8          4          0          0         96         68   libspace.o
-         2          0          0          0          0          0   rtexit.o
-        10          0          0          0          0          0   rtexit2.o
-        12          4          0          0          0         68   sys_exit.o
-        74          0          0          0          0         80   sys_stackheap_outer.o
-         2          0          0          0          0         68   use_no_semi.o
-        10          0          0          0          0        116   fpinit.o
+        58          0          0          0          0        136   sqrtf.o
+         0          0          0          0          0          0   entry.o
+         0          0          0          0          0          0   entry10a.o
+         0          0          0          0          0          0   entry11a.o
+         8          4          0          0          0          0   entry2.o
+         4          0          0          0          0          0   entry5.o
+         0          0          0          0          0          0   entry7b.o
+         0          0          0          0          0          0   entry8b.o
+         8          4          0          0          0          0   entry9a.o
+        12          6          0          4          0         68   errno.o
+        30          0          0          0          0          0   handlers.o
+        36          8          0          0          0         68   init.o
+         0          0          0          0          0          0   iusefp.o
+        26          0          0          0          0         80   memcmp.o
 
     ----------------------------------------------------------------------
-       836         44          0          0        100       1284   Library Totals
-         8          0          0          0          4          0   (incl. Padding)
+       186         22          0          4          0        352   Library Totals
+         4          0          0          0          0          0   (incl. Padding)
 
     ----------------------------------------------------------------------
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Library Name
 
-       818         44          0          0         96       1168   c_w.l
-        10          0          0          0          0        116   fz_wm.l
+        58          0          0          0          0        136   m_wm.l
+       124         22          0          4          0        216   mc_w.l
 
     ----------------------------------------------------------------------
-       836         44          0          0        100       1284   Library Totals
+       186         22          0          4          0        352   Library Totals
 
     ----------------------------------------------------------------------
 
@@ -854,15 +723,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-      3080        332        424         12       2828     247864   Grand Totals
-      3080        332        424         12       2828     247864   ELF Image Totals
-      3080        332        424         12          0          0   ROM Totals
+      6554        444        442         36       4052     343221   Grand Totals
+      6554        444        442         36       4052     343221   ELF Image Totals
+      6554        444        442         36          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)                 3504 (   3.42kB)
-    Total RW  Size (RW Data + ZI Data)              2840 (   2.77kB)
-    Total ROM Size (Code + RO Data + RW Data)       3516 (   3.43kB)
+    Total RO  Size (Code + RO Data)                 6996 (   6.83kB)
+    Total RW  Size (RW Data + ZI Data)              4088 (   3.99kB)
+    Total ROM Size (Code + RO Data + RW Data)       7032 (   6.87kB)
 
 ==============================================================================
 
